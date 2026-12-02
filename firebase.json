@@ -13,7 +13,14 @@
         "README.md",
         "tools/**",
         "store/**",
-        "firestore-debug.log"
+        "firestore-debug.log",
+        "SUMMARY.md",
+        "**/*.md",
+        "**/service-account*.json",
+        "**/.env",
+        "**/.env.*",
+        "**/key.properties",
+        "**/*.jks"
       ],
       "rewrites": [
         {
@@ -117,7 +124,14 @@
       "public": "store",
       "ignore": [
         "**/.*",
-        "**/node_modules/**"
+        "**/node_modules/**",
+        "SUMMARY.md",
+        "**/*.md",
+        "**/service-account*.json",
+        "**/.env",
+        "**/.env.*",
+        "**/key.properties",
+        "**/*.jks"
       ],
       "predeploy": [
         "node tools/sync-store.mjs"
