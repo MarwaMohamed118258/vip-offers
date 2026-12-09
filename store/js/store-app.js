@@ -2,7 +2,7 @@
 import { isFirebaseConfigured, STORE_URL } from "./firebase-config.js";
 import {
   esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle, mergeItems, distinctProducts,
-  lineQty, lineOffer, linePublic, randomId, toMillis
+  lineQty, lineOffer, linePublic, randomId, toMillis, sortByDiscount
 } from "./core.js";
 import {
   GOVERNORATES, GOVERNORATES_EN, storeSettings, waNumber, cleanEgPhone, EG_PHONE_RE,
@@ -98,7 +98,7 @@ function setCompanies(list) {
 function applyCache() {
   const c = readJSON(K.cache, null);
   if (!c || !Array.isArray(c.offers)) return;
-  state.offers = c.offers.map(normalizeOffer);
+  state.offers = sortByDiscount(c.offers.map(normalizeOffer));
   setProducts(Array.isArray(c.products) ? c.products : []);
   setCompanies(Array.isArray(c.companies) ? c.companies : []);
   state.names = { categories: {}, companies: {}, ...(c.names || {}) };
@@ -130,7 +130,7 @@ async function loadAll() {
     ]);
     // من غير نت Firestore بيرجّع نتيجة فاضية من الكاش: منعتبرهاش
     if ([offers, products, companies, settings, names].some((s) => s.metadata.fromCache)) throw new Error("offline");
-    state.offers = offers.docs.map((d) => {
+    state.offers = sortByDiscount(offers.docs.map((d) => {
       const x = d.data();
       return normalizeOffer({
         id: d.id, name: str(x.name), titleEn: str(x.titleEn), company: str(x.company), category: str(x.category),
@@ -138,7 +138,7 @@ async function loadAll() {
         showStore: x.showStore !== false, freeShipping: x.freeShipping === true,
         createdAt: x.createdAt?.toMillis?.() || 0
       });
-    });
+    }));
     setProducts(products.docs.map((d) => mapProduct(d.id, d.data())));
     setCompanies(companies.docs.map((d) => {
       const c = d.data();

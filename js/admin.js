@@ -2,7 +2,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
 import {
   allCategories, normTitle, mapImportedOffer, mapImportedProduct, splitOfferTotal, offerItem,
   SAMPLE_OFFER, esc, money, num, calcTotals, safeUrl, safeImage, offerStatus, endLabel, isDateStr, matchCategory, planEnglishNames,
-  aboutField, mergeItems, hasDuplicateLines
+  aboutField, mergeItems, hasDuplicateLines, sortByDiscount
 } from "./utils.js";
 import { compressImage, imageKB } from "./image.js";
 import { initAdminExtras, onAdminTab } from "./admin-extra.js";
@@ -845,7 +845,7 @@ $("#merge-btn").addEventListener("click", async (e) => {
 async function loadOffers() {
   try {
     const snap = await getDocs(query(collection(db, "offers"), orderBy("createdAt", "desc")));
-    offers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    offers = sortByDiscount(snap.docs.map((d) => ({ id: d.id, ...d.data(), createdAt: d.data().createdAt?.toMillis?.() || 0 })));
   } catch (err) {
     console.error(err);
     $("#admin-offers").innerHTML = `<p class="error">${esc(errText(err))}</p>`;

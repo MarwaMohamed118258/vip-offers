@@ -2,7 +2,7 @@ import { isFirebaseConfigured, WHATSAPP_NUMBER } from "./firebase-config.js";
 import {
   allCategories, esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle,
   monthKey, levelInfo, sortLevels, ratingsIndex, MIN_RATINGS,
-  aboutField, aboutBodyHtml, mergeItems, distinctProducts, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
+  aboutField, aboutBodyHtml, mergeItems, sortByDiscount, distinctProducts, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
 } from "./utils.js";
 import {
   getCart, addToCart, setQty, removeFromCart, clearCart, cartCount,
@@ -93,17 +93,17 @@ const normalizeOffer = (o) => ({ ...o, products: mergeItems(o.products) });
 
 async function loadOffers() {
   const cached = readJSON(CACHE_KEY, null);
-  if (Array.isArray(cached)) { state.offers = cached.map(normalizeOffer); state.loaded = true; rerender(); }
+  if (Array.isArray(cached)) { state.offers = sortByDiscount(cached.map(normalizeOffer)); state.loaded = true; rerender(); }
   try {
     const { db, collection, getDocs, query, orderBy } = await firestore();
     const snap = await getDocs(query(collection(db, "offers"), orderBy("createdAt", "desc")));
     // من غير نت، Firestore بيرجّع نتيجة فاضية من الكاش بتاعه بدل ما يدّي error:
     // منعتبرهاش، ونفضل على النسخة المحفوظة عندنا
     if (snap.metadata.fromCache) throw new Error("offline");
-    state.offers = snap.docs.map((d) => {
+    state.offers = sortByDiscount(snap.docs.map((d) => {
       const data = d.data();
       return normalizeOffer({ id: d.id, ...data, createdAt: data.createdAt?.toMillis?.() || 0, updatedAt: undefined });
-    });
+    }));
     state.loaded = true;
     state.fresh = true;
     store.set(CACHE_KEY, JSON.stringify(state.offers));
