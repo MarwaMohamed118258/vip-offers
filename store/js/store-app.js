@@ -5,7 +5,7 @@ import {
   lineQty, lineOffer, linePublic, randomId, toMillis, sortByDiscount
 } from "./core.js";
 import {
-  GOVERNORATES, GOVERNORATES_EN, storeSettings, waNumber, cleanEgPhone, EG_PHONE_RE,
+  GOVERNORATES, GOVERNORATES_EN, storeSettings, DEFAULT_STORE_SETTINGS, waNumber, cleanEgPhone, EG_PHONE_RE,
   companyIndex, companyDoc, companyVisible, offerInStore, calcShipping, buildStoreMessage,
   askAssistant, fillAnswer, STARTER_FAQ, PRODUCT_INFO, FOLLOWUP_DAYS
 } from "./store-shared.js";
@@ -15,6 +15,7 @@ import {
 } from "./notifications.js";
 import { t, isEn, fmtMoney as money, applyStatic, toggleLang } from "./i18n.js";
 import { setupVoiceSearch } from "./voice.js";
+import { multiCompany, SINGLE_ABOUT, SINGLE_ABOUT_EN, SINGLE_ORIGINAL_ANSWER } from "./store-config.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -30,12 +31,23 @@ const state = {
   products: [], productsLoaded: false, productById: new Map(), productByName: new Map(),
   companies: [], cidx: companyIndex([]),
   names: { categories: {}, companies: {} },
-  settings: storeSettings(null),
+  settings: brandSettings(null),
   faqs: null,
   company: "", category: ALL, search: "", productSearch: "", kind: null,
   installPrompt: null, followup: null,
   chat: [], chatSuggestions: [], pendingAsk: ""
 };
+
+// إعدادات المتجر + نص «من نحن» الافتراضي لوضع الشركة الواحدة (لو الأدمن ما كتبتش نص بنفسها)
+function brandSettings(raw) {
+  const s = storeSettings(raw);
+  if (multiCompany) return s;
+  // النص الافتراضي القديم (متعدد الشركات) بيتعامل كأنه مش مكتوب، حتى لو جاي من نسخة محفوظة
+  const custom = (v, def) => typeof v === "string" && v.trim() && v.trim() !== def.trim();
+  if (!custom(raw?.about, DEFAULT_STORE_SETTINGS.about)) s.about = SINGLE_ABOUT;
+  if (!custom(raw?.aboutEn, DEFAULT_STORE_SETTINGS.aboutEn)) s.aboutEn = SINGLE_ABOUT_EN;
+  return s;
+}
 
 // ---------- تخزين محلي آمن ----------
 const store = {
@@ -66,6 +78,8 @@ const companyName = (c) => {
   const d = companyDoc(state.cidx, c);
   return (isEn() && (str(d?.nameEn) || str(state.names.companies[c]))) || str(d?.name) || c || "";
 };
+// اسم الشركة اللي بيظهر للعميل (فاضي في وضع الشركة الواحدة: باريشيا فارما بس)
+const shownCompany = (c) => (multiCompany ? companyName(c) : "");
 const companyLogo = (c) => safeImage(companyDoc(state.cidx, c)?.logo);
 const categoryName = (c) => (isEn() && str(state.names.categories[c])) || c || "";
 const productFor = (it) => state.productById.get(it.productId) || state.productByName.get(normTitle(it.name));
@@ -75,6 +89,7 @@ const itemImage = (it) => safeImage(it.image) || safeImage(productFor(it)?.image
 const govName = (g) => (isEn() && GOVERNORATES_EN[g]) || g;
 
 function companyBadge(c, cls = "company") {
+  if (!multiCompany) return "";
   const logo = companyLogo(c);
   return `<div class="${cls}">${logo ? `<img class="co-logo" src="${esc(logo)}" alt="" loading="lazy">` : `<svg><use href="#i-check"/></svg>`}${esc(companyName(c))}</div>`;
 }
@@ -102,7 +117,7 @@ function applyCache() {
   setProducts(Array.isArray(c.products) ? c.products : []);
   setCompanies(Array.isArray(c.companies) ? c.companies : []);
   state.names = { categories: {}, companies: {}, ...(c.names || {}) };
-  state.settings = storeSettings(c.settings);
+  state.settings = brandSettings(c.settings);
   if (Array.isArray(c.faqs)) state.faqs = c.faqs;
   state.loaded = state.productsLoaded = true;
 }
@@ -144,7 +159,7 @@ async function loadAll() {
       const c = d.data();
       return { id: d.id, name: str(c.name), nameEn: str(c.nameEn), logo: safeImage(c.logo), showVip: c.showVip !== false, showStore: c.showStore !== false, order: num(c.order) };
     }));
-    state.settings = storeSettings(settings.exists() ? settings.data() : null);
+    state.settings = brandSettings(settings.exists() ? settings.data() : null);
     const n = names.exists() ? names.data() : {};
     state.names = {
       categories: n.categories && typeof n.categories === "object" ? n.categories : {},
@@ -294,9 +309,9 @@ function offerCard(o) {
 function renderHome() {
   const offers = visibleOffers();
   const companies = sortCompanies(offers.map((o) => o.company));
-  if (state.company && !companies.includes(state.company)) state.company = "";
-  $("#company-chips").innerHTML = companies.length > 1 ? companyChips(companies, state.company, "data-company") : "";
-  $("#company-chips").hidden = companies.length <= 1;
+  if (state.company && (!multiCompany || !companies.includes(state.company))) state.company = "";
+  $("#company-chips").innerHTML = multiCompany && companies.length > 1 ? companyChips(companies, state.company, "data-company") : "";
+  $("#company-chips").hidden = !multiCompany || companies.length <= 1;
 
   const byCompany = offers.filter((o) => !state.company || o.company === state.company);
   const cats = [...new Set(byCompany.map((o) => o.category).filter(Boolean))].sort((a, b) => categoryName(a).localeCompare(categoryName(b), isEn() ? "en" : "ar"));
@@ -346,7 +361,7 @@ function renderOffer(id) {
   const tt = calcTotals(o.products);
   const img = safeUrl(o.imageUrl);
   $("#d-name").textContent = offerTitle(o) || t("offerDetails");
-  $("#d-company").textContent = [companyName(o.company), categoryName(o.category)].filter(Boolean).join(" · ");
+  $("#d-company").textContent = [shownCompany(o.company), categoryName(o.category)].filter(Boolean).join(" · ");
   const rows = (o.products || []).map((p) => {
     const q = lineQty(p);
     const pr = productFor(p);
@@ -418,7 +433,7 @@ function productCard(p) {
     <div class="pimg">${img ? lazyImg(img, "", productName(p), 200) : `<svg width="40" height="40"><use href="#i-box"/></svg>`}</div>
     <div class="pbody">
       <b>${esc(productName(p))}</b>
-      <span class="meta">${esc(companyName(p.company))}</span>
+      ${multiCompany ? `<span class="meta">${esc(companyName(p.company))}</span>` : ""}
       ${num(p.publicPrice) ? `<span class="pprice">${money(p.publicPrice)}</span>` : ""}
       ${offersWithProduct(p).length ? `<span class="badge badge-free" style="align-self:flex-start">${t("hasOffer")}</span>` : ""}
     </div>
@@ -430,9 +445,9 @@ function renderCatalog() {
   if (!state.productsLoaded) { body.innerHTML = `<div class="skeleton" style="margin-top:16px"></div>`; return; }
   const all = visibleProducts();
   const companies = sortCompanies(all.map((p) => p.company));
-  if (state.company && !companies.includes(state.company)) state.company = "";
-  $("#products-company-chips").innerHTML = companies.length > 1 ? companyChips(companies, state.company, "data-company") : "";
-  $("#products-company-chips").hidden = companies.length <= 1;
+  if (state.company && (!multiCompany || !companies.includes(state.company))) state.company = "";
+  $("#products-company-chips").innerHTML = multiCompany && companies.length > 1 ? companyChips(companies, state.company, "data-company") : "";
+  $("#products-company-chips").hidden = !multiCompany || companies.length <= 1;
   const list = all.filter((p) => (!state.company || p.company === state.company) &&
     matches(normTitle([p.name, p.nameEn, p.company, companyName(p.company), p.category, state.names.categories[p.category]].filter(Boolean).join(" | ")), state.productSearch));
   if (!list.length) {
@@ -469,7 +484,7 @@ function renderProduct(id) {
   const img = safeImage(p.image);
   const offers = offersWithProduct(p);
   $("#p-title").textContent = productName(p);
-  $("#p-sub").textContent = [companyName(p.company), p.category ? categoryName(p.category) : ""].filter(Boolean).join(" · ");
+  $("#p-sub").textContent = [shownCompany(p.company), p.category ? categoryName(p.category) : ""].filter(Boolean).join(" · ");
   const infos = INFO_ORDER.map((k) => PRODUCT_INFO.find((i) => i.key === k)).filter((i) => p[i.key]);
   body.innerHTML = `
     <div class="panel product-hero">
@@ -550,7 +565,7 @@ function renderCart() {
             ${img ? lazyImg(img, "thumb", "", 56) : ""}
             <div class="info">
               <b>${esc(offerTitle(l.offer))}</b>
-              <div class="meta">${esc(companyName(l.offer.company))} · ${esc(t("perUnit", { x: money(l.unitPrice) }))}${l.unitPublic > l.unitPrice ? ` <s>${money(l.unitPublic)}</s>` : ""}</div>
+              <div class="meta">${esc([shownCompany(l.offer.company), t("perUnit", { x: money(l.unitPrice) })].filter(Boolean).join(" · "))}${l.unitPublic > l.unitPrice ? ` <s>${money(l.unitPublic)}</s>` : ""}</div>
               ${l.freeShipping ? `<span class="badge badge-free">🚚 ${t("freeShipping")}</span>` : ""}
             </div>
             <button type="button" class="remove-btn" data-remove="${esc(l.id)}">${t("remove")}</button>
@@ -621,7 +636,7 @@ function submitOrder(form) {
   const ship = calcShipping(lines, state.settings);
   const orderId = randomId(20);
   const code = orderId.slice(0, 6).toUpperCase();
-  const msgLines = lines.map((l) => ({ name: l.offer.name, company: l.offer.company, qty: l.qty, unitPrice: l.unitPrice }));
+  const msgLines = lines.map((l) => ({ name: l.offer.name, company: multiCompany ? l.offer.company : "", qty: l.qty, unitPrice: l.unitPrice }));
   // واتساب الأول (لازم في نفس الضغطة)، وبعدين نسجّل الطلب
   openWhatsApp(buildStoreMessage(customer, msgLines, ship, code));
   saveCustomer(customer);
@@ -705,7 +720,11 @@ function followupReorder() {
 
 // ---------- المساعد ----------
 function assistantFaqs() {
-  const list = state.faqs && state.faqs.length ? state.faqs : STARTER_FAQ.map((f, i) => ({ ...f, id: "s" + i, product: "عام", company: "" }));
+  const list = state.faqs && state.faqs.length ? state.faqs : STARTER_FAQ.map((f, i) => ({
+    ...f, id: "s" + i, product: "عام", company: "",
+    // وضع الشركة الواحدة: إجابة «المنتجات أصلية؟» بتقول إنها من باريشيا فارما مباشرةً
+    ...(!multiCompany && f.question === "المنتجات أصلية؟" ? { answer: SINGLE_ORIGINAL_ANSWER } : {})
+  }));
   return list.filter((f) => !f.company || companyVisible(state.cidx, f.company, "showStore"));
 }
 
@@ -732,7 +751,7 @@ function ask(text) {
   const res = askAssistant(q, assistantFaqs(), visibleProducts());
   if (res.answer) {
     const a = res.answer;
-    const tags = [a.company && companyName(a.company), a.product].filter(Boolean);
+    const tags = [a.company && shownCompany(a.company), a.product].filter(Boolean);
     state.chat.push({
       from: "bot",
       html: `${a.title ? `<b>${esc(a.title)}</b><br>` : ""}${nl2br(fillAnswer(a.text, state.settings))}${tags.length ? `<div class="msg-tags">${tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}`

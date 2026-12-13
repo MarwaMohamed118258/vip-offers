@@ -1,5 +1,7 @@
 // ترجمة واجهة متجر العروض: العربي (الافتراضي، RTL) والإنجليزي (LTR)
 // رسالة الطلب على واتساب بتفضل بالعربي دايماً (store-shared.js)
+import { multiCompany } from "./store-config.js";
+
 const LANG_KEY = "store_lang";
 
 const STR = {
@@ -330,6 +332,22 @@ const STR = {
   }
 };
 
+// نصوص وضع الشركة الواحدة (باريشيا فارما): بتغطي على STR لما multiCompany = false
+const SINGLE = {
+  ar: {
+    tagline: "منتجات باريشيا فارما الأصلية من المصنع مباشرةً",
+    feat1: "منتجات أصلية 100% من باريشيا فارما",
+    searchProductsPh: "دوّر على منتج",
+    searchPh: "دوّر على عرض أو منتج"
+  },
+  en: {
+    tagline: "Original Parishia Pharma products, direct from the manufacturer",
+    feat1: "100% original products from Parishia Pharma",
+    searchProductsPh: "Search a product",
+    searchPh: "Search an offer or product"
+  }
+};
+
 let lang = "ar";
 try { if (localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch {}
 
@@ -338,7 +356,7 @@ export const isEn = () => lang === "en";
 
 export function t(key, vars = {}) {
   if (lang === "en" && key === "endsIn" && Number(vars.n) === 1) key = "endsIn1";
-  const s = STR[lang][key] ?? STR.ar[key] ?? key;
+  const s = (!multiCompany && (SINGLE[lang][key] ?? SINGLE.ar[key])) || (STR[lang][key] ?? STR.ar[key] ?? key);
   return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 }
 
