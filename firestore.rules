@@ -186,6 +186,48 @@ service cloud.firestore {
       allow list, write: if isAdmin();
     }
 
+    // ---------- مراجعات المنتجات في المتجر (تقييم 1-5 + تعليق) ----------
+    // moderators/{email بالحروف الصغيرة}: الأدمن بس بتضيف وتشيل. المشرف يقدر يقرا مستنده هو بس.
+    // المشرف لازم يكون مأكّد إيميله (عشان محدش يعمل حساب بإيميل مشرف مش بتاعه)
+    function isModerator() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/moderators/$(request.auth.token.email.lower()));
+    }
+    match /moderators/{email} {
+      allow get: if isAdmin() || (request.auth != null && request.auth.token.email is string && request.auth.token.email.lower() == email);
+      allow list, write: if isAdmin();
+    }
+
+    // المراجعة الجديدة دايماً «pending» ومحدش يشوفها غير المشرفين والأدمن.
+    // الجمهور يقرا «approved» بس (والاستعلام لازم يكون where status == "approved").
+    function validReview(d) {
+      return d.keys().hasAll(["productId", "stars", "status", "createdAt"])
+        && d.keys().hasOnly(["productId", "productName", "stars", "comment", "name", "customerId", "lang", "status", "createdAt"])
+        && isStr(d.productId, 1, 64)
+        && (!("productName" in d) || isStr(d.productName, 0, 200))
+        && d.stars is int && d.stars >= 1 && d.stars <= 5
+        && (!("comment" in d) || isStr(d.comment, 0, 1000))
+        && (!("name" in d) || isStr(d.name, 0, 60))
+        && (!("customerId" in d) || (d.customerId is string && d.customerId.matches("^[A-Za-z0-9]{24,64}$")))
+        && (!("lang" in d) || d.lang in ["ar", "en"])
+        && d.status == "pending"
+        && d.createdAt == request.time;
+    }
+    match /storeReviews/{id} {
+      allow read: if resource.data.status == "approved" || isAdmin() || isModerator();
+      allow create: if validReview(request.resource.data);
+      // المشرف: من «pending» لـ approved أو rejected بس، ومن غير ما يغيّر المحتوى
+      allow update: if (isModerator() || isAdmin())
+        && resource.data.status == "pending"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "moderatedBy", "moderatedAt"])
+        && request.resource.data.status in ["approved", "rejected"]
+        && request.resource.data.moderatedBy == request.auth.token.email
+        && request.resource.data.moderatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     // ---------- عدّاد مشاهدات العروض: زيادة 1 بس كل مرة، والأدمن بس يقرأ ----------
     match /views/{offerId} {
       allow create: if request.resource.data.keys().hasOnly(["count"]) && request.resource.data.count == 1;

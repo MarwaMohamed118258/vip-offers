@@ -50,6 +50,7 @@
         <button class="btn btn-ghost" data-tab="faq">أسئلة وإجابات</button>
         <button class="btn btn-ghost" data-tab="companies">الشركات</button>
         <button class="btn btn-ghost" data-tab="ssettings">إعدادات Offers Store</button>
+        <button class="btn btn-ghost" data-tab="moderators">مشرفين التقييمات</button>
       </div>
 
       <!-- Offers Store: الطلبات -->
@@ -148,6 +149,23 @@
           <h2 class="section-title">الشركات</h2>
           <p class="meta" style="margin:0 0 10px">الشركة اللي مش متسجّلة هنا بتظهر في التطبيقين عادي. سجّليها عشان تحطي لوجو أو تخفيها من واحد منهم.</p>
           <div id="co-list" class="admin-list"><p class="state-msg">جاري التحميل…</p></div>
+        </div>
+      </div>
+
+      <!-- Offers Store: مشرفين التقييمات -->
+      <div id="tab-moderators" hidden>
+        <div class="panel">
+          <h2 class="section-title">⭐ مشرفين التقييمات</h2>
+          <p class="meta" style="margin:0 0 10px">المشرف بيدخل من صفحة <a href="https://offers-store-961c8.web.app/moderate" target="_blank" rel="noopener" dir="ltr">offers-store-961c8.web.app/moderate</a> ويوافق على تقييمات المنتجات أو يرفضها. مايقدرش يدخل أي حاجة تانية في لوحة التحكم. أول مرة بيضغط «أول مرة؟ اعمل باسورد» وبيأكّد إيميله من اللينك اللي بيوصله.</p>
+          <form id="mod-form" class="form-grid">
+            <div class="field"><label for="mod-email">إيميل المشرف</label><input id="mod-email" class="input" type="email" dir="ltr" required maxlength="200" autocomplete="off" placeholder="name@example.com"></div>
+            <button type="submit" class="btn btn-purple btn-block">إدّي صلاحية المراجعة</button>
+            <p id="mod-msg" class="error" hidden></p>
+          </form>
+        </div>
+        <div class="panel">
+          <h2 class="section-title">المشرفين الحاليين <span class="meta" id="mod-pending"></span></h2>
+          <div id="mod-list" class="admin-list"><p class="state-msg">جاري التحميل…</p></div>
         </div>
       </div>
 

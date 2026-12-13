@@ -1,0 +1,18 @@
+/* صفحة المشرفين (/moderate) */
+.moderate main { padding-bottom: 40px; }
+.moderate .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.mod-badge-wrap { position: relative; font-size: 24px; }
+.mod-badge-wrap .nav-badge { top: -8px; inset-inline-end: -8px; min-width: 24px; height: 24px; font-size: 13px; }
+.moderate #who { overflow-wrap: anywhere; }
+.mod-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mod-center { text-align: center; display: grid; gap: 12px; }
+.mod-center h2, .mod-center p { margin: 0; }
+.mod-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 14px 16px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); font-weight: 800; font-size: 17px; }
+.mod-count { min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px; display: grid; place-items: center; background: var(--red); color: #fff; font-size: 18px; }
+.mod-count.zero { background: var(--green); }
+.mod-card { display: grid; gap: 8px; }
+.mod-card h3 { margin: 0; font-size: 17px; color: var(--purple-dark); overflow-wrap: anywhere; }
+.mod-card .comment { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mod-card .comment.empty { color: var(--muted); font-style: italic; }
+.mod-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mod-actions .btn { min-height: 52px; }

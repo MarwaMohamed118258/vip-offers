@@ -6,7 +6,7 @@ try {
 }
 
 // غيّري الرقم ده مع كل تحديث عشان الكاش القديم يتمسح
-const VERSION = "store-v4";
+const VERSION = "store-v5";
 const SHELL = [
   "/",
   "/index.html",

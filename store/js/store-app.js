@@ -23,7 +23,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const ALL = "__all";
 const K = {
   welcome: "store_welcomed", cache: "store_cache_v1", kind: "store_kind", cart: "store_cart",
-  customer: "store_customer", last: "store_last_order", followSeen: "store_followup_seen"
+  customer: "store_customer", last: "store_last_order", followSeen: "store_followup_seen",
+  reviewed: "store_reviewed"
 };
 const DAY = 86400000;
 
@@ -36,7 +37,8 @@ const state = {
   faqs: null,
   company: "", category: ALL, search: "", productSearch: "", kind: null,
   installPrompt: null, followup: null,
-  chat: [], chatSuggestions: [], pendingAsk: ""
+  chat: [], chatSuggestions: [], pendingAsk: "",
+  reviews: new Map(), reviewStars: 0
 };
 
 // إعدادات المتجر + نص «من نحن» الافتراضي لوضع الشركة الواحدة (لو الأدمن ما كتبتش نص بنفسها)
@@ -534,6 +536,7 @@ function renderProduct(id) {
   $("#p-title").textContent = productName(p);
   $("#p-sub").textContent = [shownCompany(p.company), p.category ? categoryName(p.category) : ""].filter(Boolean).join(" · ");
   const { d: detail, secs } = productSections(p);
+  if (body.dataset.pid !== p.id) { body.dataset.pid = p.id; state.reviewStars = 0; }
   body.innerHTML = `
     <div class="panel product-hero">
       ${img ? lazyImg(img, "big", productName(p), 400) : ""}
@@ -553,11 +556,105 @@ function renderProduct(id) {
       <p class="health-note">${t("healthNote")}</p>
     </div>` : ""}
     <button type="button" class="btn btn-ghost btn-block" style="margin-top:12px" data-ask-product="${esc(p.id)}"><svg><use href="#i-chat"/></svg>${t("askAbout")}</button>
+    <div id="reviews-box" data-pid="${esc(p.id)}"></div>
     <h2 class="section-title" style="margin-top:18px">${t("productOffers")} <span class="meta">(${offers.length})</span></h2>
     ${offers.length ? `<div class="offers-list">${offers.map(offerCard).join("")}</div>` : `<p class="state-msg">${t("noProductOffers")}</p>`}`;
+  renderReviews(p.id);
 }
 
 const nl2br = (s) => esc(s).replace(/\n/g, "<br>");
+
+// ---------- مراجعات المنتجات ----------
+// المراجعة الجديدة بتتبعت «pending» ومبتظهرش لحد غير المشرفين؛ هنا بنعرض «approved» بس
+const starsHtml = (n, cls = "") => `<span class="stars ${cls}" aria-label="${esc(t("revStarN", { n }))}">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+const myReviews = () => readJSON(K.reviewed, {});
+
+async function loadReviews(pid) {
+  try {
+    const { db, collection, getDocs, query, where, limit } = await firestore();
+    const snap = await getDocs(query(collection(db, "storeReviews"), where("productId", "==", pid), where("status", "==", "approved"), limit(100)));
+    const list = snap.docs.map((d) => d.data())
+      .map((r) => ({ stars: Math.min(5, Math.max(1, Math.round(num(r.stars)))), comment: str(r.comment), name: str(r.name), at: toMillis(r.createdAt) }))
+      .sort((a, b) => b.at - a.at);
+    state.reviews.set(pid, list);
+  } catch (e) {
+    console.warn("reviews not loaded", e);
+    if (!state.reviews.has(pid)) state.reviews.set(pid, []);
+  }
+  renderReviews(pid);
+}
+
+function renderReviews(pid) {
+  const box = $("#reviews-box");
+  if (!box || box.dataset.pid !== pid) return;
+  const list = state.reviews.get(pid);
+  if (!list) { box.innerHTML = ""; loadReviews(pid); return; }
+  const avg = list.length ? list.reduce((s, r) => s + r.stars, 0) / list.length : 0;
+  const mine = myReviews()[pid];
+  const fmtDay = (ms) => ms ? new Date(ms).toLocaleDateString(isEn() ? "en-GB" : "ar-EG", { day: "numeric", month: "short", year: "numeric" }) : "";
+  // لو الصفحة اترسمت تاني (تحميل البيانات أو تغيير اللغة) منضيّعش اللي العميل كتبه
+  const old = box.querySelector(".rev-form");
+  const kept = old && old.dataset.review === pid
+    ? { open: old.closest("details").open, name: old.elements.name.value, comment: old.elements.comment.value } : null;
+  box.innerHTML = `
+    <div class="panel prod-reviews">
+      <div class="rev-head">
+        <h2 class="section-title" style="margin:0">${t("revTitle")}</h2>
+        ${list.length ? `<div class="rev-avg"><b>${avg.toLocaleString(isEn() ? "en-US" : "ar-EG", { maximumFractionDigits: 1 })}</b>${starsHtml(Math.round(avg))}<span class="meta">${esc(t("revCount", { n: list.length.toLocaleString(isEn() ? "en-US" : "ar-EG") }))}</span></div>` : ""}
+      </div>
+      ${list.length ? `<ul class="rev-list">${list.map((r) => `
+        <li><div class="rev-meta">${starsHtml(r.stars, "sm")}<b>${esc(r.name || t("revAnon"))}</b><span class="meta">${esc(fmtDay(r.at))}</span></div>
+        ${r.comment ? `<p dir="auto">${nl2br(r.comment)}</p>` : ""}</li>`).join("")}</ul>`
+        : `<p class="meta">${t("revNone")}</p>`}
+      ${mine ? `<p class="rev-pending">${t("revPendingMine")}</p>` : `
+      <details class="pd-sec rev-form-wrap">
+        <summary>${t("revWrite")}</summary>
+        <form class="form-grid rev-form" data-review="${esc(pid)}" autocomplete="off">
+          <div class="field"><label>${t("revStars")}</label>
+            <div class="star-pick" role="radiogroup" aria-label="${esc(t("revStars"))}">
+              ${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${state.reviewStars === n}" data-star="${n}" class="${n <= state.reviewStars ? "on" : ""}" aria-label="${esc(t("revStarN", { n }))}">★</button>`).join("")}
+            </div>
+          </div>
+          <div class="field"><label for="rev-name">${t("revName")}</label><input id="rev-name" name="name" class="input" maxlength="60" value="${esc(getCustomer().name)}"></div>
+          <div class="field"><label for="rev-comment">${t("revComment")}</label><textarea id="rev-comment" name="comment" class="textarea" maxlength="1000" placeholder="${esc(t("revCommentPh"))}"></textarea></div>
+          <button type="submit" class="btn btn-purple btn-block">${t("revSend")}</button>
+        </form>
+      </details>`}
+    </div>`;
+  const form = box.querySelector(".rev-form");
+  if (kept && form) {
+    form.closest("details").open = kept.open;
+    form.elements.name.value = kept.name;
+    form.elements.comment.value = kept.comment;
+  }
+}
+
+async function submitReview(form) {
+  const pid = form.dataset.review;
+  const p = state.productById.get(pid);
+  if (!p) return;
+  if (!state.reviewStars) { toast(t("revPickStars")); return; }
+  const btn = form.querySelector("[type=submit]");
+  btn.disabled = true;
+  const name = str(form.elements.name.value).slice(0, 60);
+  const comment = str(form.elements.comment.value).slice(0, 1000);
+  try {
+    const { db, collection, addDoc, serverTimestamp } = await firestore();
+    await addDoc(collection(db, "storeReviews"), {
+      productId: pid, productName: String(p.name || "").slice(0, 200), stars: state.reviewStars,
+      comment, name, customerId: getCustomer().id, lang: isEn() ? "en" : "ar",
+      status: "pending", createdAt: serverTimestamp()
+    });
+    writeJSON(K.reviewed, { ...myReviews(), [pid]: Date.now() });
+    state.reviewStars = 0;
+    toast(t("revThanks"));
+    renderReviews(pid);
+  } catch (e) {
+    console.warn("review not sent", e);
+    toast(t("revError"));
+    btn.disabled = false;
+  }
+}
 
 // ---------- السلة والطلب ----------
 const draft = { name: null, phone: null, governorate: null, address: null, notes: "" };
@@ -1062,6 +1159,17 @@ document.addEventListener("click", async (e) => {
   const rm = e.target.closest("[data-remove]");
   if (rm) { removeFromCart(rm.dataset.remove); renderCart(); return; }
 
+  const star = e.target.closest("[data-star]");
+  if (star) {
+    state.reviewStars = Number(star.dataset.star);
+    star.parentElement.querySelectorAll("[data-star]").forEach((b) => {
+      const n = Number(b.dataset.star);
+      b.classList.toggle("on", n <= state.reviewStars);
+      b.setAttribute("aria-checked", String(n === state.reviewStars));
+    });
+    return;
+  }
+
   const askBtn = e.target.closest("[data-ask]");
   if (askBtn) { ask(askBtn.dataset.ask); return; }
   const askProduct = e.target.closest("[data-ask-product]");
@@ -1079,6 +1187,11 @@ document.addEventListener("click", async (e) => {
 });
 
 $("#cart-body").addEventListener("submit", (e) => { e.preventDefault(); submitOrder(e.target); });
+$("#product-body").addEventListener("submit", (e) => {
+  if (!e.target.matches("[data-review]")) return;
+  e.preventDefault();
+  submitReview(e.target);
+});
 $("#chat-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const input = $("#chat-input");

@@ -2,7 +2,7 @@
 import { db } from "./firebase.js";
 import {
   collection, getDocs, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, writeBatch, query, orderBy, limit,
-  serverTimestamp, deleteField
+  serverTimestamp, deleteField, where, getCountFromServer
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { esc, money, num, normTitle, toMillis, safeUrl, safeImage } from "./core.js";
 import {
@@ -523,6 +523,65 @@ function initSettings() {
 }
 
 // =====================================================================
+// مشرفين التقييمات: moderators/{email بالحروف الصغيرة} — المشرف بيراجع storeReviews من /moderate
+// =====================================================================
+const MOD_EMAIL_RE = /^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/;
+let moderators = [];
+
+async function loadModerators() {
+  try {
+    const snap = await getDocs(collection(db, "moderators"));
+    moderators = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => toMillis(a.addedAt) - toMillis(b.addedAt));
+  } catch (e) {
+    console.error(e);
+    $("#mod-list").innerHTML = `<p class="error">${esc(errText(e))}</p>`;
+    return;
+  }
+  renderModerators();
+  getCountFromServer(query(collection(db, "storeReviews"), where("status", "==", "pending")))
+    .then((c) => { const n = c.data().count; $("#mod-pending").textContent = n ? `· ${n} تقييم مستني المراجعة` : "· مفيش تقييمات مستنية"; })
+    .catch(() => {});
+}
+
+function renderModerators() {
+  $("#mod-list").innerHTML = moderators.length ? moderators.map((m) => `
+    <div class="admin-item">
+      <div class="info"><b dir="ltr" style="text-align:start">${esc(m.id)}</b>${m.addedAt ? `<small>اتضاف ${esc(fmtDate(toMillis(m.addedAt)))}</small>` : ""}</div>
+      <button type="button" class="btn btn-sm btn-red" data-mod-remove="${esc(m.id)}">شيلي الصلاحية</button>
+    </div>`).join("") : `<p class="state-msg">مفيش مشرفين لسه</p>`;
+}
+
+function initModerators() {
+  $("#mod-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $("#mod-msg");
+    const email = $("#mod-email").value.trim().toLowerCase();
+    if (!MOD_EMAIL_RE.test(email)) { showMsg(msg, "اكتبي إيميل صحيح"); return; }
+    if (moderators.some((m) => m.id === email)) { showMsg(msg, "الإيميل ده مشرف بالفعل"); return; }
+    const btn = e.submitter; btn.disabled = true;
+    try {
+      await setDoc(doc(db, "moderators", email), { email, addedAt: serverTimestamp() });
+      $("#mod-email").value = "";
+      showMsg(msg, "اتضاف ✅ ابعتيله رابط صفحة المراجعة", true);
+      await loadModerators();
+    } catch (err) { console.error(err); showMsg(msg, errText(err)); }
+    finally { btn.disabled = false; }
+  });
+  $("#mod-list").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-mod-remove]");
+    if (!b) return;
+    const email = b.dataset.modRemove;
+    if (!confirm(`تشيلي صلاحية المراجعة من ${email}؟`)) return;
+    b.disabled = true;
+    try {
+      await deleteDoc(doc(db, "moderators", email));
+      await loadModerators();
+    } catch (err) { console.error(err); alert(errText(err)); b.disabled = false; }
+  });
+}
+
+// =====================================================================
 // التشغيل
 // =====================================================================
 export function initAdminStore(context) {
@@ -530,6 +589,7 @@ export function initAdminStore(context) {
   initCompanies();
   initFaq();
   initSettings();
+  initModerators();
 
   $("#so-refresh").addEventListener("click", loadStoreOrders);
   $("#fu-refresh").addEventListener("click", loadStoreOrders);
@@ -569,4 +629,5 @@ export function onStoreTab(tab) {
   if (tab === "companies") loadCompanies();
   if (tab === "faq") { if (!companiesLoaded) loadCompanies().then(() => fillFaqSelects()); else fillFaqSelects(); loadSettings(); loadFaq(); resetFaqForm(); }
   if (tab === "ssettings") loadSettings();
+  if (tab === "moderators") loadModerators();
 }

@@ -136,6 +136,12 @@
       "predeploy": [
         "node tools/sync-store.mjs"
       ],
+      "rewrites": [
+        {
+          "source": "/moderate",
+          "destination": "/moderate.html"
+        }
+      ],
       "headers": [
         {
           "source": "/",
@@ -196,6 +202,19 @@
             {
               "key": "Content-Type",
               "value": "application/manifest+json"
+            }
+          ]
+        },
+        {
+          "source": "/moderate*",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
             }
           ]
         },

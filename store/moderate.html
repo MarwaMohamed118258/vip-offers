@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Review moderation</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14a394">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/store.css">
+  <link rel="stylesheet" href="/css/moderate.css">
+</head>
+<body class="store moderate">
+  <header class="app-header">
+    <div class="container row">
+      <div class="brand-badge mod-badge-wrap">★<span id="pending-badge" class="nav-badge" hidden>0</span></div>
+      <div class="grow"><h1 data-t="title">Review moderation</h1><p id="who" data-t="signInFirst">Sign in first</p></div>
+      <button type="button" class="lang-btn" id="lang">ع</button>
+      <button type="button" id="logout" class="btn btn-sm btn-yellow" data-t="logout" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- تسجيل الدخول -->
+    <section id="login-view" class="panel" hidden>
+      <form id="login-form" class="form-grid" novalidate>
+        <div class="field"><label for="email" data-t="email">Email</label><input id="email" class="input" type="email" autocomplete="username" required dir="ltr" inputmode="email"></div>
+        <div class="field"><label for="password" data-t="password">Password</label><input id="password" class="input" type="password" autocomplete="current-password" required dir="ltr" minlength="6"></div>
+        <button class="btn btn-purple btn-block" type="submit" data-t="signIn">Sign in</button>
+        <div class="mod-links">
+          <button type="button" class="btn btn-sm btn-ghost" id="signup" data-t="firstTime">First time? Create a password</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset" data-t="forgot">Forgot password</button>
+        </div>
+        <p id="login-msg" class="error" hidden role="status"></p>
+      </form>
+    </section>
+
+    <!-- تأكيد الإيميل -->
+    <section id="verify-view" class="panel mod-center" hidden>
+      <h2 data-t="verifyTitle">Confirm your email</h2>
+      <p data-t="verifyText">We sent a link to your email. Open it, then come back and tap “I confirmed”.</p>
+      <button type="button" class="btn btn-purple btn-block" id="verified" data-t="verifiedBtn">I confirmed</button>
+      <button type="button" class="btn btn-ghost btn-block" id="resend" data-t="resend">Send the link again</button>
+      <p id="verify-msg" class="error" hidden role="status"></p>
+    </section>
+
+    <!-- مفيش صلاحية -->
+    <section id="denied-view" class="panel mod-center" hidden>
+      <h2 data-t="deniedTitle">No access</h2>
+      <p data-t="deniedText">This email is not a moderator. Ask the store owner to add it.</p>
+    </section>
+
+    <!-- المراجعات المعلّقة -->
+    <section id="mod-view" hidden>
+      <div class="mod-summary">
+        <span data-t="pending">Pending reviews</span>
+        <span id="pending-count" class="mod-count">0</span>
+      </div>
+      <div id="reviews" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script type="module" src="/js/moderate.js"></script>
+</body>
+</html>
