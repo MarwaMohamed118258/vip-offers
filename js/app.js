@@ -1,7 +1,7 @@
 import { isFirebaseConfigured, WHATSAPP_NUMBER } from "./firebase-config.js";
 import {
   allCategories, esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle,
-  monthKey, levelInfo, sortLevels, ratingsIndex, MIN_RATINGS,
+  YEAR_LEVELS, yearKey, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
   aboutField, aboutBodyHtml, mergeItems, sortByDiscount, distinctProducts, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
 } from "./utils.js";
 import {
@@ -29,6 +29,7 @@ const KIND_KEY = "vip_kind";
 const RATINGS_KEY = "vip_ratings";
 const LOYALTY_KEY = "vip_loyalty";
 const LEVELS_KEY = "vip_levels";
+const SEEN_LEVEL_KEY = "vip_seen_level"; // آخر مستوى العميل شاف احتفاله: { year, n }
 const RATED_KEY = "vip_rated";
 const COMPANIES_KEY = "vip_companies";
 const APP_URL = "https://vip-offers-961c8.web.app";
@@ -41,7 +42,6 @@ const state = {
   productById: new Map(), productByName: new Map(),
   savedCategories: [],
   names: { categories: {}, companies: {} }, // الأسماء الإنجليزي للأقسام والشركات
-  levels: [], levelsLoaded: false,      // مستويات برنامج المكافآت (settings/loyalty)
   bestsellers: [],                      // أكتر 5 عروض اتطلبت (settings/bestsellers)
   ratingFor: ratingsIndex([]),          // تقييمات حقيقية بس (ratings)
   loyalty: null, loyaltyLoaded: false,  // loyalty/{customerId}
@@ -122,22 +122,19 @@ async function loadSettings() {
   state.savedCategories = readJSON(CATS_KEY, []);
   state.names = { categories: {}, companies: {}, ...readJSON(NAMES_KEY, {}) };
   const savedLv = readJSON(LEVELS_KEY, {});
-  state.levels = sortLevels(savedLv.levels);
   state.bestsellers = Array.isArray(savedLv.bestsellers) ? savedLv.bestsellers : [];
   state.cidx = companyIndex(readJSON(COMPANIES_KEY, []));
   loadCompanies();
   try {
     const { db, doc, getDoc } = await firestore();
-    const [cats, names, loyalty, best] = await Promise.all([
+    const [cats, names, best] = await Promise.all([
       getDoc(doc(db, "settings", "categories")),
       getDoc(doc(db, "settings", "names")),
-      getDoc(doc(db, "settings", "loyalty")),
       getDoc(doc(db, "settings", "bestsellers"))
     ]);
-    if ([cats, names, loyalty, best].some((d) => d.metadata.fromCache)) throw new Error("offline");
-    state.levels = sortLevels(loyalty.exists() ? loyalty.data().levels : []);
+    if ([cats, names, best].some((d) => d.metadata.fromCache)) throw new Error("offline");
     state.bestsellers = best.exists() && Array.isArray(best.data().offerIds) ? best.data().offerIds.slice(0, 5) : [];
-    store.set(LEVELS_KEY, JSON.stringify({ levels: state.levels, bestsellers: state.bestsellers }));
+    store.set(LEVELS_KEY, JSON.stringify({ bestsellers: state.bestsellers }));
     const list = cats.exists() && Array.isArray(cats.data().list) ? cats.data().list.filter((c) => typeof c === "string") : [];
     const n = names.exists() ? names.data() : {};
     state.savedCategories = list;
@@ -150,7 +147,6 @@ async function loadSettings() {
   } catch (e) {
     console.warn("settings", e);
   }
-  state.levelsLoaded = true;
   rerender();
 }
 
@@ -205,9 +201,12 @@ async function loadLoyalty() {
     const d = snap.exists() ? snap.data() : {};
     state.loyalty = {
       months: d.months && typeof d.months === "object" ? d.months : {},
+      paid: d.paid && typeof d.paid === "object" ? d.paid : {},   // { "2026": { "1": وقت الصرف } }
       toRate: Array.isArray(d.toRate) ? d.toRate.filter((x) => x && x.orderId && x.key) : []
     };
     store.set(LOYALTY_KEY, JSON.stringify({ id: c.id, data: state.loyalty }));
+    state.loyaltyFresh = true;
+    maybeCelebrate(yearKey(), yearLevelInfo(yearTotal(state.loyalty.months)));
   } catch (e) {
     console.warn("loyalty", e.message || e);
   }
@@ -891,70 +890,118 @@ function productReviews(p) {
     </div>`;
 }
 
-// ---------- صفحة المكافآت ----------
-function monthLabel(key) {
-  const [y, mo] = key.split("-").map(Number);
-  return new Date(y, mo - 1, 1).toLocaleDateString(isEn() ? "en-US" : "ar-EG", { month: "long", year: "numeric" });
+// ---------- صفحة المكافآت: برنامج المستويات السنوي ----------
+const levelName = (l) => (isEn() ? l.en : l.ar);
+const ENCOURAGE_AR = [
+  "يلا بينا! أول طلب يتسلّم ويبدأ العدّاد 💪",
+  "بداية حلوة! كمّل كده 👏",
+  "إنت ماشي صح، المستوى الجاي قرّب 🔥",
+  "عاش! إنت في النص تقريباً، متقفش 🚀",
+  "خلاص قرّبت جداً، طلب كمان وتوصل 🎯"
+];
+const ENCOURAGE_EN = [
+  "Let's go! Your first delivered order starts the counter 💪",
+  "Nice start! Keep it up 👏",
+  "You're on track — the next level is getting close 🔥",
+  "Great job! You're about halfway there 🚀",
+  "So close! One more order and you're there 🎯"
+];
+function encouragement(total, info) {
+  const list = isEn() ? ENCOURAGE_EN : ENCOURAGE_AR;
+  if (!info.next) return t("lvTop");
+  if (total <= 0) return list[0];
+  const p = info.progress;
+  return list[p < 0.25 ? 1 : p < 0.5 ? 2 : p < 0.8 ? 3 : 4];
+}
+
+function badgeSvg(l, size = 56) {
+  const id = `bg${l.n}`;
+  return `<svg class="lv-badge" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l.c1}"/><stop offset="1" stop-color="${l.c2}"/></linearGradient></defs>
+    <path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="url(#${id})" stroke="#fff" stroke-width="3"/>
+    <text x="32" y="38" text-anchor="middle" font-size="22">${l.icon}</text>
+    <text x="32" y="55" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">${l.n}</text>
+  </svg>`;
 }
 
 function renderRewards() {
   const body = $("#rewards-body");
-  if (!state.levelsLoaded || !state.loyaltyLoaded) { body.innerHTML = `<div class="skeleton" style="margin-top:16px"></div>`; return; }
-  const levels = state.levels;
-  const months = state.loyalty?.months || {};
-  const cur = monthKey();
-  const total = Math.max(0, num(months[cur]));
-  const hasHistory = Object.values(months).some((v) => num(v) > 0);
-  const info = levelInfo(total, levels);
+  if (!state.loyaltyLoaded) { body.innerHTML = `<div class="skeleton" style="margin-top:16px"></div>`; return; }
+  const year = yearKey();
+  const total = yearTotal(state.loyalty?.months, year);
+  const info = yearLevelInfo(total);
+  const paid = state.loyalty?.paid?.[year] || {};
+  const pct = Math.floor(info.progress * 100);
+  const nx = info.next;
   const parts = [];
 
-  if (!levels.length) {
-    parts.push(`<div class="panel state-msg"><svg width="56" height="56" style="color:var(--purple)"><use href="#i-gift"/></svg><p>${t("noLevels")}</p></div>`);
-  } else if (!hasHistory) {
-    // لسه مفيش طلبات اتسلّمت: نعرض المستويات ونشجّعه
-    parts.push(`
-      <div class="panel rewards-hero">
-        <svg width="56" height="56"><use href="#i-gift"/></svg>
-        <p>${t("rewardsIntro")}</p>
-        <a class="btn btn-purple btn-block" href="#/">${t("seeOffers")}</a>
-      </div>`);
-  } else {
-    parts.push(`
-      <div class="panel rewards-hero">
-        <div class="meta">${t("thisMonth")} · ${esc(monthLabel(cur))}</div>
-        <div class="level-name">${info.current ? `🏆 ${esc(info.current.name)}` : esc(t("noLevelYet"))}</div>
-        ${info.current && info.current.reward ? `<div class="reward-box">🎁 ${t("rewardLabel")}: ${esc(info.current.reward)}</div>` : ""}
-        <p class="meta" style="margin:10px 0 6px">${esc(t("confirmedTotal", { x: money(total) }))}</p>
-        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(info.progress * 100)}">
-          <span style="width:${Math.round(info.progress * 100)}%"></span>
-        </div>
-        <p class="next-text">${info.next ? esc(t("nextLevel", { x: money(info.remaining), name: info.next.name })) : esc(t("topLevel"))}</p>
-      </div>`);
-  }
+  parts.push(`
+    <div class="panel lv-hero">
+      <div class="meta">${esc(t("lvYear", { y: year }))}</div>
+      ${info.current
+        ? `<div class="lv-current">${badgeSvg(info.current, 64)}<div><div class="meta">${t("currentLevel")}</div><div class="level-name">${esc(levelName(info.current))}</div></div></div>`
+        : `<div class="level-name">${esc(t("noLevelYet"))}</div>`}
+      <div class="lv-total">${esc(t("lvTotal", { x: money(total) }))}</div>
+      <div class="lv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+        <span style="width:${Math.max(pct, total > 0 ? 3 : 0)}%;background:linear-gradient(90deg, #ff4d7e, #FFC20E, #3ddc84, #4f8dff, #b07bff)"></span>
+        <em>${pct}%</em>
+      </div>
+      ${nx ? `<p class="next-text">${esc(t("lvRemaining", { x: money(info.remaining), name: levelName(nx), r: money(nx.reward) }))}</p>` : ""}
+      <p class="lv-cheer">${esc(encouragement(total, info))}</p>
+      ${info.earned ? `<div class="reward-box">🎁 ${esc(t("lvEarned", { x: money(info.earned) }))}</div>` : ""}
+      ${total <= 0 ? `<a class="btn btn-purple btn-block" href="#/" style="margin-top:10px">${t("seeOffers")}</a>` : ""}
+    </div>`);
 
-  if (levels.length) {
-    parts.push(`
-      <h2 class="section-title" style="margin-top:18px">${t("levelsTitle")}</h2>
-      <div class="levels">${levels.map((l) => `
-        <div class="level-card${info.current && info.current.name === l.name && hasHistory ? " current" : ""}">
-          <b>🏆 ${esc(l.name)}</b>
-          <div class="meta">${esc(t("monthlyTarget", { x: money(l.target) }))}</div>
-          ${l.reward ? `<div class="reward">🎁 ${esc(l.reward)}</div>` : ""}
-        </div>`).join("")}
-      </div>`);
-  }
-
-  const past = Object.entries(months).filter(([k, v]) => k < cur && num(v) > 0).sort((a, b) => (a[0] < b[0] ? 1 : -1));
-  if (past.length) {
-    parts.push(`
-      <h2 class="section-title" style="margin-top:18px">${t("historyTitle")}</h2>
-      <div class="panel history">${past.map(([k, v]) => {
-        const lv = levelInfo(num(v), levels).current;
-        return `<div class="history-row"><span>${esc(monthLabel(k))}</span><span>${money(num(v))}</span><span class="meta">${lv ? "🏆 " + esc(lv.name) : "—"}</span></div>`;
-      }).join("")}</div>`);
-  }
-  if (levels.length) parts.push(`<p class="meta" style="margin-top:12px">${t("countsNote")}</p>`);
+  parts.push(`
+    <h2 class="section-title" style="margin-top:18px">${t("levelsTitle")}</h2>
+    <div class="lv-grid">${YEAR_LEVELS.map((l) => {
+      const got = total >= l.target;
+      const isNext = nx && nx.n === l.n;
+      return `
+      <div class="lv-card${got ? " reached" : " locked"}${isNext ? " next" : ""}" style="--c1:${l.c1};--c2:${l.c2}">
+        ${badgeSvg(l, 52)}
+        <b>${esc(levelName(l))}</b>
+        <div class="lv-target">${esc(money(l.target))}</div>
+        <div class="lv-reward">🎁 ${esc(money(l.reward))}</div>
+        <div class="lv-state">${got ? (paid[l.n] ? t("lvPaid") : t("lvReached")) : isNext ? t("lvNext") : "🔒"}</div>
+      </div>`;
+    }).join("")}
+    </div>
+    <p class="meta" style="margin-top:12px">${t("lvNote")}</p>`);
   body.innerHTML = parts.join("");
+  maybeCelebrate(year, info);
+}
+
+// احتفال لما العميل يوصل لمستوى جديد (مرة واحدة لكل مستوى على الجهاز)
+function maybeCelebrate(year, info) {
+  if (!state.loyaltyFresh) return; // بس على بيانات جديدة من السيرفر، مش النسخة المحفوظة
+  const seen = readJSON(SEEN_LEVEL_KEY, {});
+  const seenN = seen.year === year ? num(seen.n) : 0;
+  const curN = info.current ? info.current.n : 0;
+  if (curN !== seenN) store.set(SEEN_LEVEL_KEY, JSON.stringify({ year, n: curN }));
+  if (curN <= seenN) return;
+  const fresh = info.reached.filter((l) => l.n > seenN);
+  const reward = fresh.reduce((s, l) => s + l.reward, 0);
+  celebrate(info.current, fresh, reward);
+}
+
+function celebrate(level, fresh, reward) {
+  const fx = document.createElement("div");
+  fx.className = "confetti";
+  const colors = [level.c1, level.c2, "#FFC20E", "#4B1F7A", "#0F7A40", "#ff4d7e"];
+  fx.innerHTML = Array.from({ length: 80 }, (_, i) =>
+    `<i style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-delay:${(Math.random() * 0.8).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s;transform:rotate(${Math.round(Math.random() * 360)}deg)"></i>`).join("");
+  document.body.appendChild(fx);
+  setTimeout(() => fx.remove(), 4500);
+  const names = fresh.map(levelName).join(isEn() ? ", " : "، ");
+  openModal(`
+    <div class="lv-celebrate">
+      <div class="lv-pop">${badgeSvg(level, 110)}</div>
+      <h2>${esc(t("lvCongrats"))}</h2>
+      <p>${esc(t(fresh.length > 1 ? "lvReachedMany" : "lvReachedOne", { name: names }))}</p>
+      <div class="reward-box">🎁 ${esc(t("lvYouGet", { x: money(reward) }))}</div>
+      <button type="button" class="btn btn-purple btn-block" data-close style="margin-top:12px">${t("lvYay")}</button>
+    </div>`);
 }
 
 // ---------- نوافذ ----------

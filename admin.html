@@ -37,7 +37,7 @@
         <button class="btn btn-purple" data-tab="offers">العروض</button>
         <button class="btn btn-ghost" data-tab="products">المنتجات</button>
         <button class="btn btn-ghost" data-tab="orders">الطلبات</button>
-        <button class="btn btn-ghost" data-tab="rewards">المكافآت</button>
+        <button class="btn btn-ghost" data-tab="rewards">المستويات</button>
         <button class="btn btn-ghost" data-tab="stats">الإحصائيات</button>
         <button class="btn btn-ghost" data-tab="suggestions">الاقتراحات</button>
         <button class="btn btn-ghost" data-tab="about">مانجر مروة</button>
@@ -190,26 +190,30 @@
           </div>
           <div id="orders-filters" class="chips"></div>
           <input id="orders-search" class="input" type="search" placeholder="ابحثي باسم الصيدلية أو المنطقة أو الموبايل" style="margin:6px 0 12px">
-          <p class="meta" style="margin:0 0 10px">لما تخلّي الطلب «اتسلّم»: بيتحسب في مكافآت العميل للشهر، وبيتفتح له تقييم المنتجات.</p>
+          <p class="meta" style="margin:0 0 10px">لما تخلّي الطلب «اتسلّم»: بيتحسب في مستويات العميل السنوية، وبيتفتح له تقييم المنتجات.</p>
           <div id="orders-list" class="admin-list"><p class="state-msg">جاري التحميل…</p></div>
         </div>
       </div>
 
-      <!-- برنامج المكافآت -->
+      <!-- برنامج المستويات السنوي -->
       <div id="tab-rewards" hidden>
         <div class="panel">
-          <h2 class="section-title">برنامج المكافآت: المستويات</h2>
-          <p class="meta" style="margin:0 0 12px">العميل بيوصل للمستوى لما مجموع طلباته اللي «اتسلّمت» في الشهر يوصل للهدف. تقدري تعدّلي في أي وقت.</p>
-          <div id="levels-list" class="form-grid"></div>
-          <div class="row-gap" style="margin-top:10px">
-            <button type="button" id="levels-add" class="btn btn-ghost">+ ضيفي مستوى</button>
-            <button type="button" id="levels-save" class="btn btn-purple" style="flex:1">حفظ المستويات</button>
-          </div>
-          <p id="levels-msg" class="error" hidden></p>
+          <h2 class="section-title">مستويات VIP السنوية</h2>
+          <p class="meta" style="margin:0 0 12px">مجموع العميل = طلباته اللي «اتسلّمت» من 1 يناير لـ 31 ديسمبر (بيبدأ من الصفر كل سنة). المكافآت تراكمية: كل مستوى يوصله ليه مكافأته، حتى لو طلب واحد عدّى كذا مستوى.</p>
+          <div id="levels-table"></div>
         </div>
         <div class="panel">
-          <h2 class="section-title">العملاء الشهر ده</h2>
-          <div id="month-customers" class="admin-list"></div>
+          <div class="lv-admin-head" style="margin-bottom:10px">
+            <h2 class="section-title" style="margin:0">العملاء والمكافآت</h2>
+            <span class="row-gap">
+              <select id="lv-year" class="select" style="width:auto" aria-label="السنة"></select>
+              <button type="button" id="lv-refresh" class="btn btn-sm btn-ghost">تحديث</button>
+            </span>
+          </div>
+          <div id="lv-summary" class="stat-tiles"></div>
+          <input id="lv-search" class="input" type="search" placeholder="ابحثي باسم الصيدلية أو المنطقة أو الموبايل" style="margin:10px 0 6px">
+          <label class="meta" style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" id="lv-due-only"> اللي ليهم مكافآت لسه متصرفتش بس</label>
+          <div id="year-customers" class="admin-list"></div>
         </div>
       </div>
 

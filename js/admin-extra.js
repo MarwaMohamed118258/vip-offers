@@ -2,10 +2,10 @@
 import { db } from "./firebase.js";
 import {
   collection, getDocs, doc, getDoc, setDoc, writeBatch, query, orderBy, limit,
-  serverTimestamp, increment, arrayUnion, arrayRemove, updateDoc
+  serverTimestamp, increment, arrayUnion, arrayRemove, updateDoc, deleteField, FieldPath
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
-  esc, money, num, normTitle, toMillis, monthKey, orderProducts, sortLevels, levelInfo, topOffers,
+  esc, money, num, normTitle, toMillis, monthKey, orderProducts, YEAR_LEVELS, yearKey, yearLevelInfo, topOffers,
   ORDER_STATUSES, DELIVERED, SUGGESTION_TYPES, SUGGESTION_STATUSES
 } from "./utils.js";
 
@@ -16,7 +16,8 @@ let ctx = null;            // { getOffers, getProducts }
 let orders = [];
 let ordersLoaded = false;
 let statusFilter = "الكل";
-let levels = [];
+let lvYear = "";           // السنة اللي معروضة في تبويب المستويات
+let paidBy = new Map();     // customerId → loyalty.paid
 
 function errText(e) {
   if (e?.code === "permission-denied") return "مفيش صلاحية. لازم تكوني داخلة بحساب الأدمن.";
@@ -136,73 +137,101 @@ async function maybeRefreshBestsellers() {
 }
 
 // =====================================================================
-// برنامج المكافآت (المستويات)
+// برنامج المستويات السنوي (ثابت: YEAR_LEVELS في utils.js)
+// مجموع السنة = الطلبات اللي «اتسلّمت» واتحسبت في السنة دي، والمكافآت تراكمية.
+// الصرف بيتسجّل في loyalty/{customerId}.paid.{year}.{level} (العميل بيشوفه «اتصرفت»)
 // =====================================================================
-async function loadLevels() {
+const orderYear = (o) => (o.countedMonth || monthKey(o.createdAt)).slice(0, 4);
+const validCid = (cid) => /^[A-Za-z0-9]{24,64}$/.test(String(cid || ""));
+
+function renderLevelsTable() {
+  let cum = 0;
+  $("#levels-table").innerHTML = `<table class="lv-table">
+    <tr><th>المستوى</th><th>المجموع السنوي</th><th>المكافأة</th><th>إجمالي المكافآت لحد المستوى</th></tr>
+    ${YEAR_LEVELS.map((l) => { cum += l.reward; return `<tr><td>${l.icon} ${l.n}. ${esc(l.ar)} <span class="meta">${esc(l.en)}</span></td><td>${money(l.target)}</td><td><b>${money(l.reward)}</b></td><td class="meta">${money(cum)}</td></tr>`; }).join("")}
+  </table>`;
+}
+
+async function loadPaid() {
   try {
-    const snap = await getDoc(doc(db, "settings", "loyalty"));
-    levels = sortLevels(snap.exists() ? snap.data().levels : []);
+    const snap = await getDocs(collection(db, "loyalty"));
+    paidBy = new Map(snap.docs.map((d) => [d.id, d.data().paid || {}]));
   } catch (e) { console.error(e); }
-  if (!levels.length) levels = [{ name: "", target: "", reward: "" }];
-  renderLevels();
 }
 
-function renderLevels() {
-  $("#levels-list").innerHTML = levels.map((l, i) => `
-    <div class="level-row" data-i="${i}">
-      <div class="field"><label>اسم المستوى</label><input class="input" data-l="name" value="${esc(l.name)}" placeholder="مثلاً: فضي"></div>
-      <div class="field"><label>الهدف الشهري (ج)</label><input class="input" data-l="target" type="number" min="1" inputmode="numeric" value="${esc(l.target)}" placeholder="5000"></div>
-      <div class="field"><label>المكافأة</label><input class="input" data-l="reward" value="${esc(l.reward)}" placeholder="مثلاً: كاش باك 2% أو علبة هدية"></div>
-      <button type="button" class="icon-btn" data-l-remove="${i}" aria-label="امسحي المستوى">×</button>
-    </div>`).join("");
+async function loadYearTab() {
+  renderLevelsTable();
+  const box = $("#year-customers");
+  box.innerHTML = `<p class="state-msg">جاري التحميل…</p>`;
+  if (!ordersLoaded && !(await loadOrders())) { box.innerHTML = `<p class="error">مقدرناش نحمّل الطلبات</p>`; return; }
+  await loadPaid();
+  renderYearCustomers();
 }
 
-function readLevels() {
-  return $$("#levels-list .level-row").map((row) => ({
-    name: $('[data-l="name"]', row).value.trim(),
-    target: num($('[data-l="target"]', row).value),
-    reward: $('[data-l="reward"]', row).value.trim()
-  }));
-}
-
-async function saveLevels() {
-  const msg = $("#levels-msg");
-  const raw = readLevels().filter((l) => l.name || l.target || l.reward);
-  if (raw.some((l) => !l.name || !(l.target > 0))) {
-    msg.hidden = false; msg.style.color = "var(--red)"; msg.textContent = "كل مستوى لازم يكون له اسم وهدف أكبر من صفر";
-    return;
-  }
-  const clean = sortLevels(raw);
-  try {
-    await setDoc(doc(db, "settings", "loyalty"), { levels: clean, updatedAt: serverTimestamp() });
-    levels = clean.length ? clean : [{ name: "", target: "", reward: "" }];
-    renderLevels();
-    msg.hidden = false; msg.style.color = "var(--green)"; msg.textContent = "اتحفظت المستويات ✅ (بتظهر للعملاء على طول)";
-    renderMonthCustomers();
-  } catch (e) {
-    msg.hidden = false; msg.style.color = "var(--red)"; msg.textContent = errText(e);
-  }
-}
-
-// العملاء الشهر ده: المجموع المؤكد (اتسلّم) والمستوى
-function renderMonthCustomers() {
-  const box = $("#month-customers");
-  if (!ordersLoaded) { box.innerHTML = `<p class="meta">افتحي تبويب «الطلبات» مرة عشان تظهر الأرقام هنا.</p>`; return; }
-  const cur = monthKey();
+function yearCustomers(year) {
   const by = new Map();
   for (const o of orders) {
-    if (o.status !== DELIVERED || (o.countedMonth || monthKey(o.createdAt)) !== cur) continue;
+    if (o.status !== DELIVERED || orderYear(o) !== year) continue;
     const k = o.customerId || o.phone;
-    const e = by.get(k) || { name: o.name, area: o.area, total: 0 };
-    e.total += num(o.total); by.set(k, e);
+    const e = by.get(k) || { cid: o.customerId || "", name: o.name, area: o.area, phone: o.phone, total: 0, count: 0 };
+    e.total += num(o.total); e.count++; by.set(k, e);
   }
-  const ls = sortLevels(levels);
-  const rows = [...by.values()].sort((a, b) => b.total - a.total);
+  return [...by.values()].map((r) => {
+    const info = yearLevelInfo(r.total);
+    const paid = (paidBy.get(r.cid) || {})[year] || {};
+    const paidSum = YEAR_LEVELS.filter((l) => paid[l.n]).reduce((s, l) => s + l.reward, 0);
+    const due = info.reached.filter((l) => !paid[l.n]).reduce((s, l) => s + l.reward, 0);
+    return { ...r, info, paid, paidSum, due };
+  });
+}
+
+function renderYearCustomers() {
+  const box = $("#year-customers");
+  const cur = yearKey();
+  const years = [...new Set([cur, ...orders.filter((o) => o.status === DELIVERED).map(orderYear)])].sort().reverse();
+  if (!lvYear) lvYear = cur;
+  $("#lv-year").innerHTML = years.map((y) => `<option value="${esc(y)}"${y === lvYear ? " selected" : ""}>${esc(y)}</option>`).join("");
+  const q = normTitle($("#lv-search").value);
+  const all = yearCustomers(lvYear);
+  const rows = all
+    .filter((r) => !q || normTitle(`${r.name} ${r.area} ${r.phone}`).includes(q))
+    .filter((r) => !$("#lv-due-only").checked || r.due > 0)
+    .sort((a, b) => b.due - a.due || b.total - a.total);
+  const totDue = all.reduce((s, r) => s + r.due, 0), totPaid = all.reduce((s, r) => s + r.paidSum, 0);
+  $("#lv-summary").innerHTML = `
+    <div class="stat-tile"><span>عملاء ليهم طلبات مؤكدة</span><b>${all.length}</b></div>
+    <div class="stat-tile"><span>وصلوا لمستوى أو أكتر</span><b>${all.filter((r) => r.info.current).length}</b></div>
+    <div class="stat-tile"><span>مكافآت لسه متصرفتش</span><b>${money(totDue)}</b></div>
+    <div class="stat-tile"><span>مكافآت اتصرفت</span><b>${money(totPaid)}</b></div>`;
   box.innerHTML = rows.length ? rows.map((r) => {
-    const info = levelInfo(r.total, ls);
-    return `<div class="admin-item"><div class="info"><b>${esc(r.name)}</b><small>${esc(r.area)} · ${money(r.total)}</small></div>
-      <span class="status-pill">${info.current ? "🏆 " + esc(info.current.name) : "—"}</span></div>`;
-  }).join("") : `<p class="meta">مفيش طلبات اتسلّمت الشهر ده لسه.</p>`;
+    const { info } = r;
+    const lost = YEAR_LEVELS.filter((l) => r.paid[l.n] && r.total < l.target);
+    const canPay = validCid(r.cid);
+    return `<div class="lv-admin-row">
+      <div class="lv-admin-head">
+        <div class="info"><b>${esc(r.name)}</b><div class="meta">${esc(r.area)} · <span dir="ltr">${esc(r.phone)}</span> · ${r.count} طلب</div></div>
+        <span class="status-pill">${info.current ? `${info.current.icon} ${esc(info.current.ar)} (${info.reached.length}/10)` : "لسه موصلش"}</span>
+      </div>
+      <div class="meta">المجموع السنوي المؤكد: <b>${money(r.total)}</b>${info.next ? ` · فاضل ${money(info.remaining)} لـ «${esc(info.next.ar)}»` : ""}</div>
+      <div>المكافآت المستحقة: <b>${money(info.earned)}</b> · اتصرف: <b style="color:var(--green)">${money(r.paidSum)}</b> · <b style="color:var(--red)">الباقي: ${money(r.due)}</b></div>
+      ${info.reached.length ? `<div class="lv-pay">${info.reached.map((l) => r.paid[l.n]
+        ? `<button type="button" class="btn btn-sm btn-green" data-unpay="${l.n}" data-cid="${esc(r.cid)}" title="اضغطي للتراجع">✅ ${l.icon} ${esc(l.ar)} اتصرف (${money(l.reward)})</button>`
+        : `<button type="button" class="btn btn-sm btn-purple" data-pay="${l.n}" data-cid="${esc(r.cid)}"${canPay ? "" : " disabled"}>${l.icon} صرف «${esc(l.ar)}» ${money(l.reward)}</button>`).join("")}</div>` : ""}
+      ${lost.length ? `<p class="error" style="margin:0">⚠️ اتصرف «${lost.map((l) => esc(l.ar)).join("، ")}» بس المجموع نزل تحت الهدف (طلب اترجع من «اتسلّم»).</p>` : ""}
+      ${canPay ? "" : `<p class="meta" style="margin:0">الطلبات دي من غير كود عميل، مينفعش نسجّل الصرف.</p>`}
+    </div>`;
+  }).join("") : `<p class="meta">مفيش طلبات اتسلّمت في ${esc(lvYear)}${q || $("#lv-due-only").checked ? " بالفلتر ده" : ""}.</p>`;
+}
+
+async function setPaid(cid, n, paid) {
+  const ref = doc(db, "loyalty", cid);
+  if (paid) await setDoc(ref, { paid: { [lvYear]: { [String(n)]: serverTimestamp() } }, updatedAt: serverTimestamp() }, { merge: true });
+  else await updateDoc(ref, new FieldPath("paid", lvYear, String(n)), deleteField(), "updatedAt", serverTimestamp());
+  const p = paidBy.get(cid) || {};
+  const y = { ...(p[lvYear] || {}) };
+  if (paid) y[n] = Date.now(); else delete y[n];
+  paidBy.set(cid, { ...p, [lvYear]: y });
+  renderYearCustomers();
 }
 
 // =====================================================================
@@ -432,21 +461,27 @@ export function initAdminExtras(context) {
     if (!order) return;
     const to = b.dataset.status;
     if (order.status === DELIVERED && to !== DELIVERED &&
-        !confirm("الطلب ده متحسوب في مكافآت العميل. لو غيّرتي حالته هيتشال من مجموع الشهر. تكمّلي؟")) return;
+        !confirm("الطلب ده متحسوب في مستويات العميل السنوية. لو غيّرتي حالته هيتشال من مجموع السنة. تكمّلي؟")) return;
     $$("[data-order]", b.closest(".order-card")).forEach((x) => { x.disabled = true; });
     try { await setStatus(order, to); }
     catch (err) { console.error(err); alert(errText(err)); renderOrders(); }
   });
 
-  $("#levels-add").addEventListener("click", () => { levels = [...readLevels(), { name: "", target: "", reward: "" }]; renderLevels(); });
-  $("#levels-list").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-l-remove]");
+  $("#lv-year").addEventListener("change", (e) => { lvYear = e.target.value; renderYearCustomers(); });
+  $("#lv-search").addEventListener("input", renderYearCustomers);
+  $("#lv-due-only").addEventListener("change", renderYearCustomers);
+  $("#lv-refresh").addEventListener("click", async () => { await loadOrders(); await loadPaid(); renderYearCustomers(); });
+  $("#year-customers").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-pay],[data-unpay]");
     if (!b) return;
-    levels = readLevels().filter((_, i) => i !== Number(b.dataset.lRemove));
-    if (!levels.length) levels = [{ name: "", target: "", reward: "" }];
-    renderLevels();
+    const pay = "pay" in b.dataset;
+    const l = YEAR_LEVELS.find((x) => x.n === Number(pay ? b.dataset.pay : b.dataset.unpay));
+    const name = b.closest(".lv-admin-row").querySelector("b").textContent;
+    if (!confirm(pay ? `تأكيد: اتصرفت مكافأة «${l.ar}» (${money(l.reward)}) لـ ${name}؟` : `تراجع: مكافأة «${l.ar}» لـ ${name} متصرفتش؟`)) return;
+    b.disabled = true;
+    try { await setPaid(b.dataset.cid, l.n, pay); }
+    catch (err) { console.error(err); alert(errText(err)); b.disabled = false; }
   });
-  $("#levels-save").addEventListener("click", saveLevels);
   $("#stats-refresh").addEventListener("click", loadStats);
 
   $("#ratings-admin").addEventListener("click", async (e) => {
@@ -462,7 +497,7 @@ export function initAdminExtras(context) {
 // بتتنادي لما التبويب يتفتح (تحميل كسول)
 export function onAdminTab(tab) {
   if (tab === "orders") loadOrders();
-  if (tab === "rewards") { loadLevels(); if (!ordersLoaded) loadOrders().then(renderMonthCustomers); else renderMonthCustomers(); }
+  if (tab === "rewards") loadYearTab();
   if (tab === "stats") loadStats();
   if (tab === "suggestions") loadSuggestions();
   if (tab === "products") loadRatingsAdmin();

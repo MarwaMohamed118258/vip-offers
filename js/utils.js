@@ -248,22 +248,43 @@ export function orderProducts(order) {
   return [...seen.values()];
 }
 
-// مستويات المكافآت: [{ name, target, reward }] مترتبة بالهدف
-export function sortLevels(levels) {
-  return (Array.isArray(levels) ? levels : [])
-    .filter((l) => l && String(l.name || "").trim() && num(l.target) > 0)
-    .map((l) => ({ name: String(l.name).trim(), target: num(l.target), reward: String(l.reward || "").trim() }))
-    .sort((a, b) => a.target - b.target);
+// ---------- برنامج المستويات السنوي ----------
+// مجموع طلبات العميل اللي «اتسلّمت» في السنة (من 1 يناير لـ 31 ديسمبر، وبيبدأ من الصفر كل سنة).
+// المكافآت تراكمية: كل مستوى بيوصله بياخد مكافأته، حتى لو طلب واحد عدّى كذا مستوى.
+export const YEAR_LEVELS = [
+  { n: 1,  target: 100000,  reward: 4000,  ar: "برونزي",   en: "Bronze",    icon: "🥉", c1: "#e0a068", c2: "#9a5a2a" },
+  { n: 2,  target: 200000,  reward: 4500,  ar: "فضّي",     en: "Silver",    icon: "🥈", c1: "#d9dee5", c2: "#7d8794" },
+  { n: 3,  target: 300000,  reward: 5000,  ar: "ذهبي",     en: "Gold",      icon: "🥇", c1: "#ffd75e", c2: "#c88a12" },
+  { n: 4,  target: 400000,  reward: 5500,  ar: "بلاتيني",  en: "Platinum",  icon: "💠", c1: "#b9dbe8", c2: "#4f7d93" },
+  { n: 5,  target: 500000,  reward: 6000,  ar: "زمرّدي",   en: "Emerald",   icon: "💚", c1: "#3ddc84", c2: "#0b7a45" },
+  { n: 6,  target: 600000,  reward: 7000,  ar: "ياقوتي",   en: "Ruby",      icon: "❤️", c1: "#ff4d7e", c2: "#9b0d3f" },
+  { n: 7,  target: 700000,  reward: 8000,  ar: "سفيري",    en: "Sapphire",  icon: "💙", c1: "#4f8dff", c2: "#163f91" },
+  { n: 8,  target: 800000,  reward: 9000,  ar: "ماسي",     en: "Diamond",   icon: "💎", c1: "#8ff0ff", c2: "#2f8fd0" },
+  { n: 9,  target: 900000,  reward: 10000, ar: "أسطوري",   en: "Legend",    icon: "🔥", c1: "#b07bff", c2: "#5b1fb8" },
+  { n: 10, target: 1000000, reward: 11000, ar: "تاج VIP",  en: "VIP Crown", icon: "👑", c1: "#ffe066", c2: "#ff7a00" }
+];
+
+export const yearKey = (ms = Date.now()) => String(new Date(ms).getFullYear());
+
+// مجموع السنة من loyalty.months ({ "2026-01": 12000, ... })
+export function yearTotal(months, year = yearKey()) {
+  let sum = 0;
+  for (const [k, v] of Object.entries(months || {})) if (k.startsWith(year + "-")) sum += num(v);
+  return Math.max(0, sum);
 }
 
-// المستوى الحالي واللي بعده ونسبة التقدّم لمجموع معيّن
-export function levelInfo(total, levels) {
-  const ls = sortLevels(levels);
-  let current = null, next = null;
-  for (const l of ls) { if (total >= l.target) current = l; else { next = l; break; } }
+// المستويات اللي وصلها + اللي بعده + التقدّم ليه + مجموع المكافآت المستحقة
+export function yearLevelInfo(total) {
+  const reached = YEAR_LEVELS.filter((l) => total >= l.target);
+  const current = reached[reached.length - 1] || null;
+  const next = YEAR_LEVELS.find((l) => total < l.target) || null;
   const from = current ? current.target : 0;
-  const progress = next ? Math.max(0, Math.min(1, (total - from) / (next.target - from))) : (current ? 1 : 0);
-  return { current, next, progress, remaining: next ? Math.max(0, next.target - total) : 0 };
+  const progress = next ? Math.max(0, Math.min(1, (total - from) / (next.target - from))) : 1;
+  return {
+    reached, current, next, progress,
+    remaining: next ? Math.max(0, next.target - total) : 0,
+    earned: reached.reduce((s, l) => s + l.reward, 0)
+  };
 }
 
 // ملخّص التقييمات: ratings [{ id, productId, productName, stars, comment, commentHidden }]
