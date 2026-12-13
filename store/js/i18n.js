@@ -1,6 +1,6 @@
 // ترجمة واجهة متجر العروض: العربي (الافتراضي، RTL) والإنجليزي (LTR)
 // رسالة الطلب على واتساب بتفضل بالعربي دايماً (store-shared.js)
-import { multiCompany, SINGLE_NAME, SINGLE_TAGLINE } from "./store-config.js";
+import { multiCompany, SINGLE_NAME, SINGLE_APP_NAME, SINGLE_TAGLINE } from "./store-config.js";
 
 const LANG_KEY = "store_lang";
 
@@ -419,7 +419,7 @@ export function fmtMoney(v) {
 export function applyStatic(root = document) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-  document.title = t("appTitle");
+  document.title = multiCompany ? t("appTitle") : SINGLE_APP_NAME;
   root.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   root.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   root.querySelectorAll("[data-i18n-ph]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
