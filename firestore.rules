@@ -42,15 +42,58 @@ service cloud.firestore {
         && d.status == "جديد"
         && d.createdAt == request.time;
     }
+    // ---------- «استلمت طلبي»: العميل بيأكّد استلام طلب «اتشحن» ----------
+    // في batch واحد: الطلب يبقى «اتسلّم» + loyalty بيزيد مجموع شهر الطلب بمجموع الطلب بالظبط.
+    // شهر الطلب بتوقيت مصر (UTC+2 أو +3 في الصيفي) من وقت إنشاء الطلب.
+    function monthOf(ts) {
+      return string(ts.year()) + "-" + (ts.month() < 10 ? "0" : "") + string(ts.month());
+    }
+    function orderPath(oid) { return /databases/$(database)/documents/orders/$(oid); }
+    function loyaltyPath(cid) { return /databases/$(database)/documents/loyalty/$(cid); }
+
+    function customerReceivesOrder(oid) {
+      let d = request.resource.data;
+      let old = resource.data;
+      return old.status == "اتشحن"
+        && d.diff(old).affectedKeys().hasOnly(["status", "statusAt", "countedMonth", "receivedBy"])
+        && d.status == "اتسلّم" && d.receivedBy == "customer" && d.statusAt == request.time
+        && d.countedMonth in [monthOf(old.createdAt + duration.value(2, "h")), monthOf(old.createdAt + duration.value(3, "h"))]
+        && getAfter(loyaltyPath(old.customerId)).data.lastReceived == oid;
+    }
+
+    function customerUpdatesLoyalty(cid) {
+      let d = request.resource.data;
+      let old = resource.data;
+      let oid = d.lastReceived;
+      let before = get(orderPath(oid)).data;
+      let after = getAfter(orderPath(oid)).data;
+      let m = after.countedMonth;
+      let oldMonths = old.get("months", {});
+      return oid is string && oid.matches("^[A-Za-z0-9]{10,40}$")
+        && d.diff(old).affectedKeys().hasOnly(["months", "orders", "lastReceived", "updatedAt"])
+        && before.customerId == cid && before.status == "اتشحن"
+        && after.status == "اتسلّم" && after.receivedBy == "customer"
+        && d.months.diff(oldMonths).affectedKeys().hasOnly([m])
+        && d.months[m] == oldMonths.get(m, 0) + before.total
+        && d.orders.diff(old.orders).affectedKeys().hasOnly([oid])
+        && d.orders[oid].keys().hasOnly(["s", "t", "at"])
+        && d.orders[oid].s == "اتسلّم" && d.orders[oid].t == before.total
+        && d.orders[oid].at == old.orders[oid].at
+        && d.updatedAt == request.time;
+    }
+
     match /orders/{orderId} {
       allow create: if validOrder(request.resource.data);
-      allow read, update, delete: if isAdmin();
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() || customerReceivesOrder(orderId);
     }
 
     // ---------- المكافآت: العميل يقرأ مستنده بالكود بتاعه بس (get مش list)، والأدمن بيحدّثه ----------
+    // orders.{orderId} = { s: الحالة, t: المجموع, at } — الأدمن بتنسخ فيه حالة كل طلب عشان العميل يشوفها
     match /loyalty/{customerId} {
       allow get: if true;
       allow list, write: if isAdmin();
+      allow update: if customerUpdatesLoyalty(customerId);
     }
 
     // ---------- التقييمات ----------

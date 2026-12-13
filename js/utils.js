@@ -217,8 +217,17 @@ export function planEnglishNames(json, products, offers, knownCategories = [], k
 // =====================================================================
 // الطلبات والمكافآت والتقييمات
 // =====================================================================
-export const ORDER_STATUSES = ["جديد", "تم التواصل", "اتسلّم", "ملغي"];
+export const ORDER_STATUSES = ["جديد", "تم التواصل", "اتشحن", "اتسلّم", "ملغي"];
+export const SHIPPED = "اتشحن";
 export const DELIVERED = "اتسلّم";
+export const CANCELLED = "ملغي";
+// حالة الطلب زي ما العميل بيشوفها: pending / shipped / delivered / cancelled
+export function customerOrderState(status) {
+  if (status === SHIPPED) return "shipped";
+  if (status === DELIVERED) return "delivered";
+  if (status === CANCELLED) return "cancelled";
+  return "pending";
+}
 
 
 // الشهر بالشكل 2026-11 (بالتوقيت المحلي)
@@ -266,8 +275,15 @@ export const YEAR_LEVELS = [
 
 export const yearKey = (ms = Date.now()) => String(new Date(ms).getFullYear());
 
-// مجموع السنة من loyalty.months ({ "2026-01": 12000, ... })
+// البرنامج بيبدأ 1 يناير 2027: الطلبات اللي قبل كده مش بتتحسب
+export const PROGRAM_START_YEAR = "2027";
+export const programStarted = (ms = Date.now()) => yearKey(ms) >= PROGRAM_START_YEAR;
+// السنة اللي بتتعرض في صفحة المستويات (2027 لحد ما البرنامج يبدأ)
+export const programYear = (ms = Date.now()) => (programStarted(ms) ? yearKey(ms) : PROGRAM_START_YEAR);
+
+// مجموع السنة من loyalty.months ({ "2027-01": 12000, ... }) — صفر لأي سنة قبل بداية البرنامج
 export function yearTotal(months, year = yearKey()) {
+  if (String(year) < PROGRAM_START_YEAR) return 0;
   let sum = 0;
   for (const [k, v] of Object.entries(months || {})) if (k.startsWith(year + "-")) sum += num(v);
   return Math.max(0, sum);

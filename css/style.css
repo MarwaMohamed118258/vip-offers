@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light; /* light only: phone dark mode never changes the colors */
   --purple: #4B1F7A;
   --purple-dark: #36145a;
   --purple-soft: #f1eaf9;
@@ -466,13 +467,14 @@ table.items tfoot td { font-weight: 900; background: #fbf8fe; border-bottom: 0; 
 .order-card { background: #fff; border: 1px solid var(--line); border-inline-start: 5px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
 .order-card.st-new { border-inline-start-color: var(--yellow); }
 .order-card.st-contacted { border-inline-start-color: #3b82f6; }
+.order-card.st-shipped { border-inline-start-color: #8b5cf6; }
 .order-card.st-done { border-inline-start-color: var(--green); }
 .order-card.st-cancel { border-inline-start-color: #999; opacity: .75; }
 .order-head { display: flex; gap: 8px; align-items: flex-start; }
 .status-pill { background: var(--purple-soft); color: var(--purple); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; white-space: nowrap; }
 .order-items { margin: 0; padding-inline-start: 20px; font-size: 15px; }
 .order-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.status-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.status-btns { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .status-btns .btn { padding: 4px 6px; font-size: 13px; }
 .status-btns .btn:disabled { opacity: 1; }
 .admin-item.muted { opacity: .6; }
@@ -537,3 +539,15 @@ table.items tfoot td { font-weight: 900; background: #fbf8fe; border-bottom: 0; 
 .tag-mini.off { background: #eee; color: #777; text-decoration: line-through; }
 .order-card .addr { margin: 6px 0 0; font-size: 15px; }
 .order-sums { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+
+/* ---------- Customer: my orders ---------- */
+.my-orders { display: grid; gap: 10px; }
+.my-order { background: #fff; border: 1px solid var(--line); border-inline-start: 5px solid var(--yellow); border-radius: 14px; padding: 12px; display: grid; gap: 6px; }
+.my-order.shipped { border-inline-start-color: #8b5cf6; }
+.my-order.delivered { border-inline-start-color: var(--green); }
+.my-order.cancelled { border-inline-start-color: #999; opacity: .75; }
+.my-order .order-head { align-items: center; }
+.mo-steps { display: flex; gap: 4px; font-size: 12px; font-weight: 800; }
+.mo-steps span { flex: 1; text-align: center; padding: 4px 2px; border-radius: 8px; background: #f1f1f4; color: #888; }
+.mo-steps span.on { background: var(--purple-soft); color: var(--purple); }
+.lv-soon { background: #fff8e1; border: 2px dashed var(--yellow); border-radius: 14px; padding: 12px; font-weight: 800; text-align: center; margin-bottom: 12px; }

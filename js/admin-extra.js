@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
   esc, money, num, normTitle, toMillis, monthKey, orderProducts, YEAR_LEVELS, yearKey, yearLevelInfo, topOffers,
-  ORDER_STATUSES, DELIVERED, SUGGESTION_TYPES, SUGGESTION_STATUSES
+  ORDER_STATUSES, SHIPPED, DELIVERED, PROGRAM_START_YEAR, SUGGESTION_TYPES, SUGGESTION_STATUSES
 } from "./utils.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -24,7 +24,8 @@ function errText(e) {
   return "حصلت مشكلة، جرّبي تاني";
 }
 const fmtDate = (ms) => ms ? new Date(ms).toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
-const statusClass = (s) => ({ "جديد": "st-new", "تم التواصل": "st-contacted", [DELIVERED]: "st-done", "ملغي": "st-cancel" }[s] || "");
+const statusClass = (s) => ({ "جديد": "st-new", "تم التواصل": "st-contacted", [SHIPPED]: "st-shipped", [DELIVERED]: "st-done", "ملغي": "st-cancel" }[s] || "");
+const validCid = (cid) => /^[A-Za-z0-9]{24,64}$/.test(String(cid || ""));
 // رقم موبايل مصري → صيغة واتساب الدولية
 function waNumber(phone) {
   let d = String(phone || "").replace(/\D/g, "");
@@ -49,6 +50,7 @@ async function loadOrders() {
   }
   renderOrders();
   maybeRefreshBestsellers();
+  syncCustomerReceipts();
   return true;
 }
 
@@ -77,6 +79,7 @@ function orderCard(o) {
       </div>
       <span class="status-pill">${esc(o.status)}</span>
     </div>
+    ${o.status === DELIVERED && o.receivedBy === "customer" ? `<div class="meta" style="color:var(--green);font-weight:800">✅ العميل أكّد الاستلام من التطبيق</div>` : ""}
     <ul class="order-items">${items}</ul>
     <div class="order-foot">
       <b class="price-new" style="font-size:18px">${money(o.total)}</b>
@@ -93,33 +96,61 @@ function orderCard(o) {
 
 // تغيير الحالة: لو بقى «اتسلّم» بنزوّد مجموع الشهر في loyalty ونفتح التقييم للمنتجات،
 // ولو اترجع من «اتسلّم» بنعكس ده. كله في batch واحد.
+// وكل تغيير حالة بيتنسخ في loyalty/{customerId}.orders.{orderId} = { s, t, at } عشان العميل يشوف حالة طلبه.
 async function setStatus(order, status) {
+  // نقرا الحالة من السيرفر الأول: يمكن العميل أكّد الاستلام من التطبيق والصفحة لسه قديمة
+  const fresh = await getDoc(doc(db, "orders", order.id));
+  if (fresh.exists()) Object.assign(order, fresh.data(), { createdAt: toMillis(fresh.data().createdAt) });
+  if (order.status === status) { renderOrders(); return; }
   const was = order.status === DELIVERED, will = status === DELIVERED;
   const batch = writeBatch(db);
   const month = order.countedMonth || monthKey(order.createdAt || Date.now());
   const total = num(order.total);
   const patch = { status, statusAt: serverTimestamp() };
-  if (!was && will) patch.countedMonth = month;
+  if (!was && will) { patch.countedMonth = month; patch.receivedBy = "admin"; patch.rateSynced = true; }
+  if (was && !will) { patch.receivedBy = deleteField(); patch.rateSynced = deleteField(); }
   batch.update(doc(db, "orders", order.id), patch);
 
   const cid = String(order.customerId || "");
-  if (/^[A-Za-z0-9]{24,64}$/.test(cid) && was !== will) {
-    const entries = orderProducts(order).map((p) => ({ orderId: order.id, key: p.key, name: p.name, productId: p.productId }));
-    const loyaltyRef = doc(db, "loyalty", cid);
-    const change = { months: { [month]: increment(will ? total : -total) }, updatedAt: serverTimestamp() };
-    if (entries.length) change.toRate = will ? arrayUnion(...entries) : arrayRemove(...entries);
-    batch.set(loyaltyRef, change, { merge: true });
-    for (const e of entries) {
-      const ref = doc(db, "rateable", `${order.id}_${e.key}`);
-      if (will) batch.set(ref, { orderId: order.id, productKey: e.key, createdAt: serverTimestamp() });
-      else batch.delete(ref);
+  if (validCid(cid)) {
+    const change = { orders: { [order.id]: { s: status, t: total, at: num(order.createdAt) } }, updatedAt: serverTimestamp() };
+    if (was !== will) {
+      const entries = orderProducts(order).map((p) => ({ orderId: order.id, key: p.key, name: p.name, productId: p.productId }));
+      change.months = { [month]: increment(will ? total : -total) };
+      if (entries.length) change.toRate = will ? arrayUnion(...entries) : arrayRemove(...entries);
+      for (const e of entries) {
+        const ref = doc(db, "rateable", `${order.id}_${e.key}`);
+        if (will) batch.set(ref, { orderId: order.id, productKey: e.key, createdAt: serverTimestamp() });
+        else batch.delete(ref);
+      }
     }
+    batch.set(doc(db, "loyalty", cid), change, { merge: true });
   }
   await batch.commit();
   order.status = status;
   if (patch.countedMonth) order.countedMonth = patch.countedMonth;
+  if (will && !was) { order.receivedBy = "admin"; order.rateSynced = true; }
+  if (was && !will) { delete order.receivedBy; delete order.rateSynced; }
   renderOrders();
   if (was !== will) await refreshBestsellers();
+}
+
+// الطلبات اللي العميل أكّد استلامها من التطبيق: اتحسبت في المستويات ساعتها،
+// والأدمن بتفتح التقييم لمنتجاتها هنا (العميل مالوش صلاحية يكتب rateable).
+async function syncCustomerReceipts() {
+  const todo = orders.filter((o) => o.status === DELIVERED && o.receivedBy === "customer" && !o.rateSynced && validCid(o.customerId));
+  for (const o of todo) {
+    try {
+      const batch = writeBatch(db);
+      const entries = orderProducts(o).map((p) => ({ orderId: o.id, key: p.key, name: p.name, productId: p.productId }));
+      for (const e of entries) batch.set(doc(db, "rateable", `${o.id}_${e.key}`), { orderId: o.id, productKey: e.key, createdAt: serverTimestamp() });
+      if (entries.length) batch.set(doc(db, "loyalty", o.customerId), { toRate: arrayUnion(...entries) }, { merge: true });
+      batch.update(doc(db, "orders", o.id), { rateSynced: true });
+      await batch.commit();
+      o.rateSynced = true;
+    } catch (e) { console.warn("sync receipt", o.id, e); }
+  }
+  if (todo.length) await refreshBestsellers().catch(() => {});
 }
 
 // «الأكثر طلباً»: أكتر 5 عروض في الطلبات اللي اتسلّمت آخر 30 يوم → settings/bestsellers (العملاء بيقروه)
@@ -142,7 +173,6 @@ async function maybeRefreshBestsellers() {
 // الصرف بيتسجّل في loyalty/{customerId}.paid.{year}.{level} (العميل بيشوفه «اتصرفت»)
 // =====================================================================
 const orderYear = (o) => (o.countedMonth || monthKey(o.createdAt)).slice(0, 4);
-const validCid = (cid) => /^[A-Za-z0-9]{24,64}$/.test(String(cid || ""));
 
 function renderLevelsTable() {
   let cum = 0;
@@ -171,7 +201,7 @@ async function loadYearTab() {
 function yearCustomers(year) {
   const by = new Map();
   for (const o of orders) {
-    if (o.status !== DELIVERED || orderYear(o) !== year) continue;
+    if (o.status !== DELIVERED || orderYear(o) !== year || year < PROGRAM_START_YEAR) continue;
     const k = o.customerId || o.phone;
     const e = by.get(k) || { cid: o.customerId || "", name: o.name, area: o.area, phone: o.phone, total: 0, count: 0 };
     e.total += num(o.total); e.count++; by.set(k, e);
@@ -187,8 +217,10 @@ function yearCustomers(year) {
 
 function renderYearCustomers() {
   const box = $("#year-customers");
-  const cur = yearKey();
-  const years = [...new Set([cur, ...orders.filter((o) => o.status === DELIVERED).map(orderYear)])].sort().reverse();
+  const cur = yearKey() < PROGRAM_START_YEAR ? PROGRAM_START_YEAR : yearKey();
+  // البرنامج بيبدأ 1 يناير 2027: السنين اللي قبل كده مش بتتعرض
+  const years = [...new Set([cur, ...orders.filter((o) => o.status === DELIVERED).map(orderYear)])]
+    .filter((y) => y >= PROGRAM_START_YEAR).sort().reverse();
   if (!lvYear) lvYear = cur;
   $("#lv-year").innerHTML = years.map((y) => `<option value="${esc(y)}"${y === lvYear ? " selected" : ""}>${esc(y)}</option>`).join("");
   const q = normTitle($("#lv-search").value);

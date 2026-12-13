@@ -1,7 +1,8 @@
 import { isFirebaseConfigured, WHATSAPP_NUMBER } from "./firebase-config.js";
 import {
   allCategories, esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle,
-  YEAR_LEVELS, yearKey, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
+  YEAR_LEVELS, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
+  programYear, programStarted, monthKey, customerOrderState, SHIPPED, DELIVERED,
   aboutField, aboutBodyHtml, mergeItems, sortByDiscount, distinctProducts, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
 } from "./utils.js";
 import {
@@ -28,6 +29,7 @@ const ALL = "__all";
 const KIND_KEY = "vip_kind";
 const RATINGS_KEY = "vip_ratings";
 const LOYALTY_KEY = "vip_loyalty";
+const MY_ORDERS_KEY = "vip_my_orders"; // طلباتي من الجهاز ده: [{ id, at, total, n }]
 const LEVELS_KEY = "vip_levels";
 const SEEN_LEVEL_KEY = "vip_seen_level"; // آخر مستوى العميل شاف احتفاله: { year, n }
 const RATED_KEY = "vip_rated";
@@ -201,12 +203,14 @@ async function loadLoyalty() {
     const d = snap.exists() ? snap.data() : {};
     state.loyalty = {
       months: d.months && typeof d.months === "object" ? d.months : {},
-      paid: d.paid && typeof d.paid === "object" ? d.paid : {},   // { "2026": { "1": وقت الصرف } }
+      paid: d.paid && typeof d.paid === "object" ? d.paid : {},   // { "2027": { "1": وقت الصرف } }
+      orders: d.orders && typeof d.orders === "object" ? d.orders : {}, // { orderId: { s: الحالة, t: المجموع, at } } (الأدمن بيحدّثه)
       toRate: Array.isArray(d.toRate) ? d.toRate.filter((x) => x && x.orderId && x.key) : []
     };
     store.set(LOYALTY_KEY, JSON.stringify({ id: c.id, data: state.loyalty }));
     state.loyaltyFresh = true;
-    maybeCelebrate(yearKey(), yearLevelInfo(yearTotal(state.loyalty.months)));
+    state.loyaltyAt = Date.now();
+    maybeCelebrate(programYear(), yearLevelInfo(yearTotal(state.loyalty.months, programYear())));
   } catch (e) {
     console.warn("loyalty", e.message || e);
   }
@@ -739,13 +743,99 @@ function saveOrder(customer, lines) {
     itemsCount: lines.reduce((s, l) => s + l.qty, 0),
     status: "جديد", createdAt: fs.serverTimestamp(), lang: isEn() ? "en" : "ar"
   });
+  const mine = {
+    total: lines.reduce((s, l) => s + l.qty * l.unitPrice, 0),
+    n: lines.reduce((s, l) => s + l.qty, 0)
+  };
   if (fb) {
     const ref = fb.doc(fb.collection(fb.db, "orders"));
     fb.setDoc(ref, data(fb)).catch((e) => console.warn("order not saved", e));
+    rememberOrder({ id: ref.id, ...mine });
     return ref.id;
   }
-  firestore().then((f) => f.addDoc(f.collection(f.db, "orders"), data(f))).catch((e) => console.warn("order not saved", e));
+  firestore().then((f) => {
+    const ref = f.doc(f.collection(f.db, "orders"));
+    rememberOrder({ id: ref.id, ...mine });
+    return f.setDoc(ref, data(f));
+  }).catch((e) => console.warn("order not saved", e));
   return "";
+}
+
+function rememberOrder(o) {
+  const list = readJSON(MY_ORDERS_KEY, []).filter((x) => x && x.id !== o.id);
+  list.unshift({ ...o, at: Date.now() });
+  store.set(MY_ORDERS_KEY, JSON.stringify(list.slice(0, 100)));
+}
+
+// ---------- طلباتي: من الجهاز ده + اللي الأدمن حدّثت حالته (loyalty.orders) ----------
+function myOrders() {
+  const remote = state.loyalty?.orders || {};
+  const by = new Map();
+  for (const o of readJSON(MY_ORDERS_KEY, [])) if (o && o.id) by.set(o.id, { id: o.id, at: num(o.at), total: num(o.total), n: num(o.n), status: "" });
+  for (const [id, r] of Object.entries(remote)) {
+    if (!r || typeof r !== "object") continue;
+    const cur = by.get(id) || { id, at: 0, total: 0, n: 0 };
+    by.set(id, { ...cur, at: num(r.at) || cur.at, total: num(r.t) || cur.total, status: String(r.s || "") });
+  }
+  return [...by.values()].sort((a, b) => b.at - a.at);
+}
+
+function myOrdersHtml() {
+  const list = myOrders().slice(0, 30);
+  if (!list.length) return "";
+  const fmt = (ms) => ms ? new Date(ms).toLocaleDateString(isEn() ? "en-GB" : "ar-EG", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const steps = ["pending", "shipped", "delivered"];
+  return `
+    <h2 class="section-title" style="margin-top:18px">${t("myOrders")}</h2>
+    <div class="my-orders">${list.map((o) => {
+      const st = customerOrderState(o.status);
+      const idx = steps.indexOf(st);
+      return `
+      <div class="my-order ${st}">
+        <div class="order-head">
+          <div class="grow"><b>${esc(money(o.total))}</b><div class="meta">🕒 ${esc(fmt(o.at))}${o.n ? ` · ${esc(t("moItems", { n: o.n }))}` : ""}</div></div>
+          <span class="status-pill">${esc(t("mo_" + st))}</span>
+        </div>
+        ${st === "cancelled" ? "" : `<div class="mo-steps">${steps.map((x, i) => `<span class="${i <= idx ? "on" : ""}">${esc(t("mo_" + x))}</span>`).join("")}</div>`}
+        ${st === "shipped" ? `<button type="button" class="btn btn-green btn-block" data-received="${esc(o.id)}">📦 ${esc(t("moReceived"))}</button>` : ""}
+      </div>`;
+    }).join("")}</div>`;
+}
+
+// العميل يأكّد إنه استلم طلب «اتشحن»: الطلب يبقى «اتسلّم» ويتحسب في المستويات في نفس اللحظة
+// (القواعد بتتأكد إن الطلب كان «اتشحن» وإن الزيادة = مجموع الطلب بالظبط)
+async function confirmReceived(orderId, btn) {
+  const c = getCustomer();
+  const r = state.loyalty?.orders?.[orderId];
+  if (!c || !r || r.s !== SHIPPED) return;
+  if (!confirm(t("moConfirmQ"))) return;
+  btn.disabled = true;
+  try {
+    const f = await firestore();
+    const month = monthKey(num(r.at) || Date.now());
+    const total = num(r.t);
+    const batch = f.writeBatch(f.db);
+    batch.update(f.doc(f.db, "orders", orderId), {
+      status: DELIVERED, receivedBy: "customer", countedMonth: month, statusAt: f.serverTimestamp()
+    });
+    batch.update(f.doc(f.db, "loyalty", c.id),
+      new f.FieldPath("months", month), f.increment(total),
+      new f.FieldPath("orders", orderId), { s: DELIVERED, t: total, at: num(r.at) },
+      "lastReceived", orderId,
+      "updatedAt", f.serverTimestamp());
+    await batch.commit();
+    state.loyalty.orders[orderId] = { ...r, s: DELIVERED };
+    state.loyalty.months[month] = num(state.loyalty.months[month]) + total;
+    store.set(LOYALTY_KEY, JSON.stringify({ id: c.id, data: state.loyalty }));
+    toast(t("moThanks"));
+    state.loyaltyFresh = true;
+    renderRewards();
+  } catch (e) {
+    console.warn("receive", e);
+    toast(t("moError"));
+    btn.disabled = false;
+    loadLoyalty(); // يمكن الأدمن غيّرت الحالة: نجيب آخر نسخة
+  }
 }
 
 // عدّاد المشاهدات: مرة واحدة لكل عرض في الجلسة (زيادة 1 في views/{offerId})
@@ -927,7 +1017,7 @@ function badgeSvg(l, size = 56) {
 function renderRewards() {
   const body = $("#rewards-body");
   if (!state.loyaltyLoaded) { body.innerHTML = `<div class="skeleton" style="margin-top:16px"></div>`; return; }
-  const year = yearKey();
+  const year = programYear();
   const total = yearTotal(state.loyalty?.months, year);
   const info = yearLevelInfo(total);
   const paid = state.loyalty?.paid?.[year] || {};
@@ -935,6 +1025,7 @@ function renderRewards() {
   const nx = info.next;
   const parts = [];
 
+  if (!programStarted()) parts.push(`<div class="lv-soon">🗓️ ${esc(t("lvStartsSoon"))}</div>`);
   parts.push(`
     <div class="panel lv-hero">
       <div class="meta">${esc(t("lvYear", { y: year }))}</div>
@@ -951,6 +1042,7 @@ function renderRewards() {
       ${info.earned ? `<div class="reward-box">🎁 ${esc(t("lvEarned", { x: money(info.earned) }))}</div>` : ""}
       ${total <= 0 ? `<a class="btn btn-purple btn-block" href="#/" style="margin-top:10px">${t("seeOffers")}</a>` : ""}
     </div>`);
+  parts.push(myOrdersHtml());
 
   parts.push(`
     <h2 class="section-title" style="margin-top:18px">${t("levelsTitle")}</h2>
@@ -1276,7 +1368,7 @@ function route() {
   if (r.name === "products") renderCatalog();
   if (r.name === "product") renderProduct(r.id);
   if (r.name === "cart") renderCart();
-  if (r.name === "rewards") renderRewards();
+  if (r.name === "rewards") { renderRewards(); if (Date.now() - num(state.loyaltyAt) > 60000) loadLoyalty(); }
   if (r.name === "about" && !state.about) loadAbout();
   if (r.name === "suggest") renderSuggest();
   if (r.name === "notifications") renderNotif();
@@ -1303,6 +1395,8 @@ document.addEventListener("click", async (e) => {
   if (shareBtn) { shareOffer(shareBtn.dataset.share); return; }
   if (e.target.closest("[data-install]")) { installApp(); return; }
   if (e.target.closest("[data-rate]")) { openRatingModal(); return; }
+  const recv = e.target.closest("[data-received]");
+  if (recv) { confirmReceived(recv.dataset.received, recv); return; }
 
   const kindBtn = e.target.closest("[data-kind]");
   if (kindBtn) { state.kind = kindBtn.dataset.kind; store.set(KIND_KEY, state.kind); renderHome(); return; }
