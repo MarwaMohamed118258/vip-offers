@@ -6,7 +6,7 @@ try {
 }
 
 // غيّري الرقم ده مع كل تحديث عشان الكاش القديم يتمسح
-const VERSION = "store-v3";
+const VERSION = "store-v4";
 const SHELL = [
   "/",
   "/index.html",
@@ -20,6 +20,7 @@ const SHELL = [
   "/js/firebase.js",
   "/js/i18n.js",
   "/js/store-config.js",
+  "/js/product-details.js",
   "/js/voice.js",
   "/manifest.json",
   "/icons/icon.svg",

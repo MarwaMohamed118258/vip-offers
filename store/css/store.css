@@ -71,6 +71,26 @@ body.store { background: var(--bg); }
 .info-block p { margin: 0; line-height: 1.8; }
 .info-block { padding: 10px 12px; border-radius: 12px; background: #f7fbfa; border: 1px solid var(--line); }
 .info-warnings, .info-notFor { background: #fff7f0; border-color: #f6dcc5; }
+/* أقسام قابلة للفتح (من وصف المنتج على موقع الشركة) */
+.pd-panel { gap: 8px; }
+.pd-sec { border-radius: 12px; background: #f7fbfa; border: 1px solid var(--line); overflow: hidden; }
+.pd-sec > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; font-size: 17px; font-weight: 800; color: var(--purple-dark); min-height: 48px;
+}
+.pd-sec > summary::-webkit-details-marker { display: none; }
+.pd-sec > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg); transition: transform .2s; margin-top: -4px;
+}
+.pd-sec[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.pd-sec > summary:focus-visible { outline: 3px solid var(--purple); outline-offset: -3px; border-radius: 12px; }
+.pd-body { padding: 0 14px 12px; line-height: 1.8; }
+.pd-body p { margin: 0; }
+.pd-body ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
+.pd-warnings, .pd-notFor { background: #fff7f0; border-color: #f6dcc5; }
+.pd-source { margin: 4px 2px 0; font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .pd-sec > summary::after { transition: none; } }
 .health-note {
   margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.7;
   background: #fff8e6; color: #6a5420; border: 1px solid #f5e2b0;

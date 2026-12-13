@@ -7,8 +7,9 @@ import {
 import {
   GOVERNORATES, GOVERNORATES_EN, storeSettings, DEFAULT_STORE_SETTINGS, waNumber, cleanEgPhone, EG_PHONE_RE,
   companyIndex, companyDoc, companyVisible, offerInStore, calcShipping, buildStoreMessage,
-  askAssistant, fillAnswer, STARTER_FAQ, PRODUCT_INFO, FOLLOWUP_DAYS
+  askAssistant, fillAnswer, STARTER_FAQ, PRODUCT_INFO, FOLLOWUP_DAYS, normAr, arTokens
 } from "./store-shared.js";
+import { PRODUCT_DETAILS } from "./product-details.js";
 import {
   initNotifications, enableNotifications, getStatus, onNotifChange, needsIOSInstall,
   registerAppServiceWorker, reloadOnNewServiceWorker
@@ -470,6 +471,53 @@ function offersWithProduct(p) {
 }
 
 const INFO_ORDER = ["usage", "warnings", "notFor", "dietTips"];
+
+// ---------- معلومات المنتج من موقع الشركة (product-details.js) ----------
+const DETAIL_BY_ID = new Map(PRODUCT_DETAILS.flatMap((d) => d.ids.map((id) => [id, d])));
+const DETAIL_ALIASES = PRODUCT_DETAILS
+  .flatMap((d) => d.names.map((n) => ({ d, norm: normAr(n), toks: arTokens(n) })))
+  .filter((a) => a.norm);
+const DETAIL_SECTIONS = [
+  { key: "what", label: "pdWhat" },
+  { key: "ingredients", label: "pdIngredients" },
+  { key: "benefits", label: "pdBenefits" },
+  { key: "usage", label: "pdUsage" },
+  { key: "warnings", label: "pdWarnings" }
+];
+const asList = (v) => (Array.isArray(v) ? v : String(v || "").split("\n")).map((x) => String(x).trim()).filter(Boolean);
+
+function productDetail(p) {
+  if (!p) return null;
+  const byId = DETAIL_BY_ID.get(p.id);
+  if (byId) return byId;
+  const keys = [normAr(p.name), normAr(p.nameEn)].filter(Boolean);
+  return DETAIL_ALIASES.find((a) => keys.includes(a.norm))?.d || null;
+}
+
+const detailBody = (v) => {
+  const l = asList(v);
+  return l.length === 1 ? `<p>${esc(l[0])}</p>` : `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+};
+
+// أقسام صفحة المنتج: كلام الموقع، وكلام الأدمن (طريقة الاستخدام / التحذيرات) بيتعرض بداله لو اتكتب
+function productSections(p) {
+  const d = productDetail(p);
+  const secs = [];
+  if (d) {
+    for (const s of DETAIL_SECTIONS) {
+      const admin = (s.key === "usage" || s.key === "warnings") && str(p[s.key]).trim();
+      const v = admin || d[s.key];
+      if (asList(v).length) secs.push({ key: s.key, title: t(s.label), body: admin ? `<p>${nl2br(admin)}</p>` : detailBody(v) });
+    }
+  }
+  for (const k of INFO_ORDER) {
+    if (d && (k === "usage" || k === "warnings")) continue;
+    const i = PRODUCT_INFO.find((x) => x.key === k);
+    if (i && str(p[k]).trim()) secs.push({ key: k, title: isEn() ? i.labelEn : i.label, body: `<p>${nl2br(p[k])}</p>` });
+  }
+  return { d, secs };
+}
+
 function renderProduct(id) {
   const body = $("#product-body");
   const p = state.productById.get(id);
@@ -485,7 +533,7 @@ function renderProduct(id) {
   const offers = offersWithProduct(p);
   $("#p-title").textContent = productName(p);
   $("#p-sub").textContent = [shownCompany(p.company), p.category ? categoryName(p.category) : ""].filter(Boolean).join(" · ");
-  const infos = INFO_ORDER.map((k) => PRODUCT_INFO.find((i) => i.key === k)).filter((i) => p[i.key]);
+  const { d: detail, secs } = productSections(p);
   body.innerHTML = `
     <div class="panel product-hero">
       ${img ? lazyImg(img, "big", productName(p), 400) : ""}
@@ -494,9 +542,14 @@ function renderProduct(id) {
       ${companyBadge(p.company, "company center")}
       ${num(p.publicPrice) ? `<p class="pprice big">${t("publicPrice")}: ${money(p.publicPrice)}</p>` : ""}
     </div>
-    ${infos.length ? `
-    <div class="panel info-panel">
-      ${infos.map((i) => `<div class="info-block info-${i.key}"><h3>${esc(isEn() ? i.labelEn : i.label)}</h3><p dir="auto">${nl2br(p[i.key])}</p></div>`).join("")}
+    ${secs.length ? `
+    <div class="panel info-panel pd-panel">
+      ${secs.map((s, i) => `
+      <details class="pd-sec pd-${s.key}"${i === 0 ? " open" : ""}>
+        <summary>${esc(s.title)}</summary>
+        <div class="pd-body" dir="auto">${s.body}</div>
+      </details>`).join("")}
+      ${detail ? `<p class="pd-source">${t("pdSource")}</p>` : ""}
       <p class="health-note">${t("healthNote")}</p>
     </div>` : ""}
     <button type="button" class="btn btn-ghost btn-block" style="margin-top:12px" data-ask-product="${esc(p.id)}"><svg><use href="#i-chat"/></svg>${t("askAbout")}</button>
@@ -744,11 +797,76 @@ function renderChat() {
   requestAnimationFrame(() => { log.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" }); });
 }
 
+// المساعد بيرد على أسئلة المنتج (هو إيه، مكوناته، فوايده، طريقة استخدامه، تحذيراته) من product-details.js
+const DETAIL_INTENTS = [
+  { key: "warnings", label: "تحذيرات ومين ميستخدموش", q: (n) => `تحذيرات ${n}؟`,
+    words: ["تحذير", "تحذيرات", "اضرار", "ضرر", "اعراض", "جانبيه", "ممنوع", "مينفعش", "ميستخدمش", "ميستخدموش", "حامل", "حمل",
+      "رضاعه", "مرضعه", "امان", "امن", "خطر", "حساسيه", "مزمن", "مرضي", "مريض", "مريضه", "warning", "warnings", "side", "safe", "pregnant"] },
+  { key: "ingredients", label: "المكونات الأساسية", q: (n) => `مكونات ${n} إيه؟`,
+    words: ["مكونات", "مكون", "تركيبه", "محتوي", "يحتوي", "بيحتوي", "ingredients", "ingredient", "contains"] },
+  { key: "usage", label: "طريقة الاستخدام", q: (n) => `طريقة استخدام ${n}؟`,
+    words: PRODUCT_INFO.find((i) => i.key === "usage").words },
+  { key: "benefits", label: "الفوايد", q: (n) => `فوايد ${n} إيه؟`,
+    words: ["فايده", "فايدته", "فايدتها", "فوايد", "بيعمل", "يعمل", "مفيد", "بيفيد", "يفيد", "نتيجه", "نتايج", "benefits", "benefit"] }
+];
+const tokHit = (u, k) => u === k || (k.length >= 3 && u.length >= 3 && (u.startsWith(k) || k.startsWith(u)));
+const bullets = (v) => asList(v).map((x) => (asList(v).length > 1 ? `• ${x}` : x)).join("\n");
+
+function findDetail(text) {
+  const nt = ` ${normAr(text)} `, toks = arTokens(text);
+  // بس المنتجات اللي ظاهرة في المتجر، وأسماءها في Firestore كمان (زي «توربوسيتا تفاح»)
+  const shown = new Map();
+  const cands = [...DETAIL_ALIASES];
+  for (const p of visibleProducts()) {
+    const d = productDetail(p);
+    if (!d) continue;
+    if (!shown.has(d)) shown.set(d, p);
+    for (const n of [p.name, p.nameEn]) if (normAr(n)) cands.push({ d, norm: normAr(n), toks: arTokens(n) });
+  }
+  let best = null, bestLen = 0;
+  for (const a of cands) {
+    if (!shown.has(a.d)) continue;
+    const hit = nt.includes(` ${a.norm} `) || (a.toks.length > 0 && a.toks.every((k) => toks.some((u) => tokHit(u, k))));
+    if (hit && a.norm.length > bestLen) { best = a.d; bestLen = a.norm.length; }
+  }
+  return best ? { d: best, p: shown.get(best) } : null;
+}
+
+function detailAnswer(text) {
+  const m = findDetail(text);
+  if (!m) return null;
+  const { d, p } = m;
+  const toks = arTokens(text);
+  const intent = DETAIL_INTENTS.find((i) => i.words.some((w) => toks.some((u) => tokHit(u, w))));
+  let body;
+  if (intent) {
+    const admin = (intent.key === "usage" || intent.key === "warnings") && str(p[intent.key]).trim();
+    body = admin || bullets(d[intent.key]);
+    if (!body) body = "وصف المنتج على موقع الشركة مذكرش تحذيرات خاصة بيه.\nولو عندك حمل أو رضاعة أو مرض مزمن أو بتاخدي أدوية، يُفضّل تستشيري الدكتور.";
+  } else {
+    body = `${d.what}\n\n▪️ الفوايد:\n${bullets(d.benefits)}`;
+  }
+  const suggestions = DETAIL_INTENTS.filter((i) => i !== intent && (i.key !== "warnings" || asList(d.warnings).length || str(p.warnings).trim()))
+    .map((i) => i.q(d.name));
+  return {
+    intent: intent?.key || "",
+    answer: { text: body, title: intent ? `${intent.label}: ${d.name}` : d.name, company: p.company || "", product: d.name },
+    suggestions
+  };
+}
+
 function ask(text) {
   const q = String(text || "").trim().slice(0, 300);
   if (!q) return;
   state.chat.push({ from: "user", html: esc(q) });
-  const res = askAssistant(q, assistantFaqs(), visibleProducts());
+  let res = askAssistant(q, assistantFaqs(), visibleProducts());
+  const pd = detailAnswer(q);
+  // سؤال من الأسئلة اللي الأدمن كتبها بالظبط (ضغطة على سؤال مقترح) بيفضل بإجابة الأدمن
+  const exactFaq = res.answer && normAr(res.answer.question) === normAr(q);
+  if (pd && !exactFaq && (pd.intent || !res.answer)) {
+    const more = res.suggestions.filter((s) => !pd.suggestions.includes(s));
+    res = { answer: pd.answer, suggestions: [...pd.suggestions, ...more].slice(0, 4) };
+  }
   if (res.answer) {
     const a = res.answer;
     const tags = [a.company && shownCompany(a.company), a.product].filter(Boolean);
