@@ -1,6 +1,6 @@
 // ترجمة واجهة متجر العروض: العربي (الافتراضي، RTL) والإنجليزي (LTR)
 // رسالة الطلب على واتساب بتفضل بالعربي دايماً (store-shared.js)
-import { multiCompany } from "./store-config.js";
+import { multiCompany, SINGLE_NAME, SINGLE_TAGLINE } from "./store-config.js";
 
 const LANG_KEY = "store_lang";
 
@@ -377,13 +377,19 @@ const STR = {
 // نصوص وضع الشركة الواحدة (باريشيا فارما): بتغطي على STR لما multiCompany = false
 const SINGLE = {
   ar: {
-    tagline: "منتجات باريشيا فارما الأصلية من المصنع مباشرةً",
+    appTitle: SINGLE_NAME,
+    welcomeTitle: `أهلاً بيك في ${SINGLE_NAME}`,
+    // الشعار القديم لوضع الشركة الواحدة: "منتجات باريشيا فارما الأصلية من المصنع مباشرةً"
+    tagline: SINGLE_TAGLINE,
     feat1: "منتجات أصلية 100% من باريشيا فارما",
     searchProductsPh: "دوّر على منتج",
     searchPh: "دوّر على عرض أو منتج"
   },
   en: {
-    tagline: "Original Parishia Pharma products, direct from the manufacturer",
+    appTitle: SINGLE_NAME,
+    welcomeTitle: `Welcome to ${SINGLE_NAME}`,
+    // الشعار من about-store.txt عربي بس، فبيظهر زي ما هو (القديم: "Original Parishia Pharma products, direct from the manufacturer")
+    tagline: SINGLE_TAGLINE,
     feat1: "100% original products from Parishia Pharma",
     searchProductsPh: "Search a product",
     searchPh: "Search an offer or product"

@@ -16,7 +16,7 @@ import {
 } from "./notifications.js";
 import { t, isEn, fmtMoney as money, applyStatic, toggleLang } from "./i18n.js";
 import { setupVoiceSearch } from "./voice.js";
-import { multiCompany, SINGLE_ABOUT, SINGLE_ABOUT_EN, SINGLE_ORIGINAL_ANSWER } from "./store-config.js";
+import { multiCompany, SINGLE_ABOUT_TEXT, OLD_SINGLE_ABOUT, OLD_SINGLE_ABOUT_EN, SINGLE_ORIGINAL_ANSWER } from "./store-config.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -45,10 +45,11 @@ const state = {
 function brandSettings(raw) {
   const s = storeSettings(raw);
   if (multiCompany) return s;
-  // النص الافتراضي القديم (متعدد الشركات) بيتعامل كأنه مش مكتوب، حتى لو جاي من نسخة محفوظة
-  const custom = (v, def) => typeof v === "string" && v.trim() && v.trim() !== def.trim();
-  if (!custom(raw?.about, DEFAULT_STORE_SETTINGS.about)) s.about = SINGLE_ABOUT;
-  if (!custom(raw?.aboutEn, DEFAULT_STORE_SETTINGS.aboutEn)) s.aboutEn = SINGLE_ABOUT_EN;
+  // النصوص الافتراضية القديمة (متعدد الشركات أو باريشيا القديم) بتتعامل كأنها مش مكتوبة، حتى لو جاية من نسخة محفوظة
+  const custom = (v, ...defs) => typeof v === "string" && v.trim() && !defs.some((d) => v.trim() === d.trim());
+  // نص about-store.txt عربي بس، فبيظهر زي ما هو في الإنجليزي كمان (من غير ترجمة)
+  if (!custom(raw?.about, DEFAULT_STORE_SETTINGS.about, OLD_SINGLE_ABOUT)) s.about = SINGLE_ABOUT_TEXT;
+  if (!custom(raw?.aboutEn, DEFAULT_STORE_SETTINGS.aboutEn, OLD_SINGLE_ABOUT_EN)) s.aboutEn = SINGLE_ABOUT_TEXT;
   return s;
 }
 

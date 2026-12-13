@@ -8,8 +8,13 @@ export const multiCompany = false;
 
 export const BRAND = { ar: "باريشيا فارما", en: "Parishia Pharma" };
 
-// «من نحن» الافتراضي في وضع الشركة الواحدة (لو الأدمن كتبت نص من الإعدادات بيظهر نصها هي)
-export const SINGLE_ABOUT = [
+// اسم المتجر والشعار ونص «من نحن» في وضع الشركة الواحدة (منسوخة حرفياً من about-store.txt)
+export const SINGLE_NAME = "PF Clinic Medical Team";
+export const SINGLE_TAGLINE = "منتجات باريشيا فارما الأصلية.. من الشركة لباب بيتك 🤍";
+export const SINGLE_ABOUT_TEXT = "إحنا PF Clinic Medical Team، فريق تسويق شركة باريشيا فارما.\n\nكل منتج بتطلبوه من هنا بيوصلكم من الشركة مباشرةً، من غير أي وسيط، عشان تبقوا متطمنين إنه أصلي 100% ومحفوظ صح وبتاريخ صلاحية واضح.\n\nهدفنا إنكم تعيشوا بصحة أحسن وتحافظوا على جمالكم بأمان، وعشان كده بنوفرلكم كل اللي ممكن تحتاجوه لصحتكم وجمالكم في مكان واحد.. لأنكم تستحقوا الأفضل.\n\nليه تثقوا فينا؟\n✅ منتجات أصلية من الشركة المصنّعة مباشرة\n✅ أسعار واضحة: سعر الجمهور وسعر العرض قدامك\n✅ الدفع كاش عند الاستلام، يعني تشوف طلبك الأول\n✅ توصيل لكل محافظات مصر\n✅ فريق بيرد عليك ويتابع معاك حتى بعد الشراء\n\nصحتكم وجمالكم أمانة عندنا 🤍";
+
+// نصوص «من نحن» القديمة لوضع الشركة الواحدة (قبل about-store.txt): محفوظة، ولو الأدمن كانت حافظاها بتتعامل كأنها مش مكتوبة
+export const OLD_SINGLE_ABOUT = [
   "متجر العروض بيوصّلك منتجات باريشيا فارما الأصلية مباشرةً من الشركة المصنّعة نفسها.",
   "✔️ منتجات أصلية 100% من باريشيا فارما",
   "✔️ أسعار واضحة: سعر الجمهور وسعر العرض قدامك",
@@ -18,7 +23,7 @@ export const SINGLE_ABOUT = [
   "هدفنا إنك تاخد أحسن سعر وأحسن خدمة 🤍"
 ].join("\n");
 
-export const SINGLE_ABOUT_EN = [
+export const OLD_SINGLE_ABOUT_EN = [
   "Offers Store brings you original Parishia Pharma products directly from the manufacturer itself.",
   "✔️ 100% original Parishia Pharma products",
   "✔️ Clear prices: you see the public price and the offer price",
