@@ -31,10 +31,13 @@ export const pushIdFor = (customerId) => sha256Hex("store-push:" + customerId);
 const reminderIdFor = (orderId) => sha256Hex("store-reorder:" + orderId);
 
 const qtyOf = (q) => Math.min(99, Math.max(1, Math.round(Number(q) || 1)));
+// المنتج بالقطعة في السلة بيتكتب «p-» + id المنتج (والعرض بالـ id بتاعه زي ما هو)
+export const PRODUCT_KEY = "p-";
+export const cartKeyOf = (it) => (it.productId ? PRODUCT_KEY + String(it.productId) : String(it.offerId || ""));
 const followItems = (order) => (order.items || []).slice(0, 50)
-  .map((it) => ({ offerId: String(it.offerId || ""), qty: qtyOf(it.qty), name: String(it.name || "") }));
+  .map((it) => ({ offerId: cartKeyOf(it), qty: qtyOf(it.qty), name: String(it.name || "") }));
 const reorderItems = (order) => (order.items || []).slice(0, 50)
-  .map((it) => ({ offerId: String(it.offerId || "").slice(0, 64), qty: qtyOf(it.qty) }))
+  .map((it) => ({ offerId: cartKeyOf(it).slice(0, 66), qty: qtyOf(it.qty) }))
   .filter((it) => it.offerId);
 
 async function reminderFor(db, order) {

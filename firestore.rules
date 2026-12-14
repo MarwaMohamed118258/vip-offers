@@ -162,7 +162,7 @@ service cloud.firestore {
     // طلبات المتجر: أي حد يبعت طلب جديد بحقول متراجعة، والأدمن بس يشوف ويعدّل
     function validConsumerOrder(d) {
       return d.keys().hasAll(["customerId", "name", "phone", "governorate", "address", "items", "subtotal", "shipping", "total", "status", "createdAt"])
-        && d.keys().hasOnly(["customerId", "name", "phone", "governorate", "address", "notes", "items", "companies", "itemsCount", "subtotal", "shipping", "total", "status", "createdAt", "lang"])
+        && d.keys().hasOnly(["customerId", "name", "phone", "governorate", "address", "notes", "items", "companies", "itemsCount", "subtotal", "shipping", "total", "status", "createdAt", "lang", "discount"])
         && d.customerId is string && d.customerId.matches("^[A-Za-z0-9]{24,64}$")
         && isStr(d.name, 1, 100)
         && d.phone is string && d.phone.matches("^01[0125][0-9]{8}$")
@@ -177,6 +177,7 @@ service cloud.firestore {
         && isNum(d.subtotal, 0, 10000000)
         && isNum(d.shipping, 0, 100000)
         && isNum(d.total, 0, 10000000)
+        && (!("discount" in d) || isNum(d.discount, 0, 10000000))
         && (!("lang" in d) || d.lang in ["ar", "en"])
         && d.status == "جديد"
         && d.createdAt == request.time;

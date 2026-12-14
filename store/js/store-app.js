@@ -7,10 +7,11 @@ import {
 import {
   GOVERNORATES, GOVERNORATES_EN, storeSettings, DEFAULT_STORE_SETTINGS, waNumber, cleanEgPhone, EG_PHONE_RE,
   companyIndex, companyDoc, companyVisible, offerInStore, calcShipping, buildStoreMessage,
-  askAssistant, fillAnswer, STARTER_FAQ, PRODUCT_INFO, FOLLOWUP_DAYS, normAr, arTokens
+  askAssistant, fillAnswer, STARTER_FAQ, PRODUCT_INFO, FOLLOWUP_DAYS, normAr, arTokens,
+  PRODUCT_DEAL_MIN, PRODUCT_DEAL_PCT, productDealPrice
 } from "./store-shared.js";
 import { PRODUCT_DETAILS } from "./product-details.js";
-import { customerStage, customerReceived, pushIdFor } from "./store-orders.js";
+import { customerStage, customerReceived, pushIdFor, PRODUCT_KEY, cartKeyOf } from "./store-orders.js";
 import {
   initNotifications, enableNotifications, getStatus, onNotifChange, needsIOSInstall,
   registerAppServiceWorker, reloadOnNewServiceWorker
@@ -104,6 +105,14 @@ function companyBadge(c, cls = "company") {
 const visibleOffers = () => state.offers.filter((o) => !offerStatus(o).expired && offerInStore(o, state.cidx));
 const visibleProducts = () => state.products.filter((p) => companyVisible(state.cidx, p.company, "showStore"));
 const findAvailable = (id) => visibleOffers().find((o) => o.id === id) || null;
+// منتج بالقطعة: لازم يكون ظاهر في المتجر وليه سعر
+const productKey = (pid) => PRODUCT_KEY + pid;
+const isProductKey = (key) => String(key).startsWith(PRODUCT_KEY);
+function findBuyableProduct(pid) {
+  const p = state.productById.get(pid);
+  return p && num(p.publicPrice) > 0 && companyVisible(state.cidx, p.company, "showStore") ? p : null;
+}
+const findCartable = (key) => (isProductKey(key) ? findBuyableProduct(String(key).slice(PRODUCT_KEY.length)) : findAvailable(key));
 const normalizeOffer = (o) => ({ ...o, products: mergeItems(o.products) });
 
 function setProducts(list) {
@@ -218,7 +227,7 @@ function saveCache() {
 const clampQty = (q) => Math.min(99, Math.max(1, Math.round(Number(q) || 1)));
 function getCart() {
   const c = readJSON(K.cart, []);
-  return Array.isArray(c) ? c.filter((x) => x && typeof x.id === "string").map((x) => ({ id: x.id, qty: clampQty(x.qty) })) : [];
+  return Array.isArray(c) ? c.filter((x) => x && typeof x.id === "string" && x.id).map((x) => ({ id: x.id, qty: clampQty(x.qty) })) : [];
 }
 function saveCart(c) { writeJSON(K.cart, c); updateCartBadge(); }
 function addToCart(id, qty = 1) {
@@ -232,16 +241,25 @@ const removeFromCart = (...ids) => saveCart(getCart().filter((x) => !ids.include
 const cartCount = () => getCart().reduce((s, x) => s + x.qty, 0);
 
 function pruneCart() {
-  const gone = getCart().filter((x) => !findAvailable(x.id)).map((x) => x.id);
+  const gone = getCart().filter((x) => !findCartable(x.id)).map((x) => x.id);
   if (gone.length) { removeFromCart(...gone); toast(t("pruned")); }
 }
 
+// كل سطر: عرض (kind: "offer") أو منتج بالقطعة بسعر الجمهور (kind: "product")
 function cartLines(items = getCart()) {
   return items.map((x) => {
+    if (isProductKey(x.id)) {
+      const p = findCartable(x.id);
+      if (!p) return null;
+      const price = num(p.publicPrice);
+      return { id: x.id, kind: "product", qty: x.qty, product: p, unitPrice: price, unitPublic: price, freeShipping: false,
+        title: productName(p), name: p.name, company: p.company, image: safeImage(p.image) };
+    }
     const o = findAvailable(x.id);
     if (!o) return null;
     const tt = calcTotals(o.products);
-    return { id: o.id, qty: x.qty, offer: o, unitPrice: tt.totalOffer, unitPublic: tt.totalPublic, freeShipping: o.freeShipping === true };
+    return { id: o.id, kind: "offer", qty: x.qty, offer: o, unitPrice: tt.totalOffer, unitPublic: tt.totalPublic, freeShipping: o.freeShipping === true,
+      title: offerTitle(o), name: o.name, company: o.company, image: (o.products || []).map(itemImage).find(Boolean) || "" };
   }).filter(Boolean);
 }
 
@@ -451,17 +469,23 @@ function renderOffer(id) {
 // ---------- المنتجات ----------
 function productCard(p) {
   const img = safeImage(p.image);
+  const href = `#/product/${encodeURIComponent(p.id)}`;
   return `
-  <a class="product-card" href="#/product/${encodeURIComponent(p.id)}">
-    <div class="pimg">${img ? lazyImg(img, "", productName(p), 200) : `<svg width="40" height="40"><use href="#i-box"/></svg>`}</div>
-    <div class="pbody">
-      <b>${esc(productName(p))}</b>
-      ${multiCompany ? `<span class="meta">${esc(companyName(p.company))}</span>` : ""}
-      ${num(p.publicPrice) ? `<span class="pprice">${money(p.publicPrice)}</span>` : ""}
-      ${offersWithProduct(p).length ? `<span class="badge badge-free" style="align-self:flex-start">${t("hasOffer")}</span>` : ""}
-    </div>
-  </a>`;
+  <div class="product-card">
+    <a class="plink" href="${href}">
+      <div class="pimg">${img ? lazyImg(img, "", productName(p), 200) : `<svg width="40" height="40"><use href="#i-box"/></svg>`}</div>
+      <div class="pbody">
+        <b>${esc(productName(p))}</b>
+        ${multiCompany ? `<span class="meta">${esc(companyName(p.company))}</span>` : ""}
+        ${num(p.publicPrice) ? `<span class="pprice">${money(p.publicPrice)}</span>` : ""}
+        ${offersWithProduct(p).length ? `<span class="badge badge-free" style="align-self:flex-start">${t("hasOffer")}</span>` : ""}
+      </div>
+    </a>
+    ${findBuyableProduct(p.id) ? `<button type="button" class="btn btn-yellow btn-sm padd" data-add="${esc(productKey(p.id))}"><svg><use href="#i-cart"/></svg>${t("addToCart")}</button>` : ""}
+  </div>`;
 }
+
+const dealNote = () => `<p class="deal-note" role="note">🎁 ${esc(t("productDeal"))}</p>`;
 
 function renderCatalog() {
   const body = $("#catalog-body");
@@ -474,13 +498,13 @@ function renderCatalog() {
   const list = all.filter((p) => (!state.company || p.company === state.company) &&
     matches(normTitle([p.name, p.nameEn, p.company, companyName(p.company), p.category, state.names.categories[p.category]].filter(Boolean).join(" | ")), state.productSearch));
   if (!list.length) {
-    body.innerHTML = `<p class="state-msg">${state.productSearch.trim() ? t("noResults") : t("noProducts")}</p>`;
+    body.innerHTML = `${all.length ? dealNote() : ""}<p class="state-msg">${state.productSearch.trim() ? t("noResults") : t("noProducts")}</p>`;
     return;
   }
   const groups = new Map();
   for (const p of list) { const c = p.category || ""; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(p); }
   const sections = [...groups.entries()].sort((a, b) => (!a[0]) - (!b[0]) || categoryName(a[0]).localeCompare(categoryName(b[0]), isEn() ? "en" : "ar"));
-  body.innerHTML = sections.map(([c, ps]) => `
+  body.innerHTML = dealNote() + sections.map(([c, ps]) => `
     <section class="cat-section">
       <h2 class="section-title">${esc(c ? categoryName(c) : t("otherProducts"))} <span class="meta">(${ps.length})</span></h2>
       <div class="product-grid">${ps.map(productCard).join("")}</div>
@@ -563,6 +587,8 @@ function renderProduct(id) {
       ${isEn() && p.nameEn && p.name ? `<p class="meta" lang="ar" dir="rtl">${esc(p.name)}</p>` : ""}
       ${companyBadge(p.company, "company center")}
       ${num(p.publicPrice) ? `<p class="pprice big">${t("publicPrice")}: ${money(p.publicPrice)}</p>` : ""}
+      ${findBuyableProduct(p.id) ? `<button type="button" class="btn btn-yellow btn-block" style="margin-top:12px" data-add="${esc(productKey(p.id))}"><svg><use href="#i-cart"/></svg>${t("addToCart")}</button>
+      ${dealNote()}` : ""}
     </div>
     ${videoButton(p.videos, "product", p.id)}
     ${secs.length ? `
@@ -702,7 +728,7 @@ function readCartForm() {
 function shipBox(ship) {
   const s = state.settings;
   let hint = "";
-  if (ship.free) hint = `<p class="ship-note free">🎉 ${t(ship.allFree && !ship.byTotal ? "freeByOffer" : "freeByTotal")}</p>`;
+  if (ship.free) hint = `<p class="ship-note free">🎉 ${t(ship.byOffer ? "freeByOffer" : "freeByTotal")}</p>`;
   else if (ship.remaining > 0) {
     const pct = Math.round(Math.min(1, ship.subtotal / s.freeThreshold) * 100);
     hint = `<p class="ship-note">🚚 ${esc(t("freeRemaining", { x: money(ship.remaining) }))}</p>
@@ -710,6 +736,9 @@ function shipBox(ship) {
   }
   return `
     <div class="panel">
+      ${ship.discount > 0 ? `
+      <div class="sum-row"><span>${t("beforeDiscount")}</span><b>${money(ship.gross)}</b></div>
+      <div class="sum-row deal-row"><span>🎁 ${t("productDealRow", { n: PRODUCT_DEAL_PCT })}</span><b>−${money(ship.discount)}</b></div>` : ""}
       <div class="sum-row"><span>${t("subtotal")}</span><b>${money(ship.subtotal)}</b></div>
       <div class="sum-row"><span>${t("shipping")}</span><b>${ship.shipping > 0 ? money(ship.shipping) : `<span class="free-text">${t("free")}</span>`}</b></div>
       <div class="grand"><span>${t("total")}</span><span>${money(ship.total)}</span></div>
@@ -738,15 +767,21 @@ function renderCart() {
   const ship = calcShipping(lines, state.settings);
   body.innerHTML = `
     <div class="panel">
+      ${ship.productQty > 0 ? `<p class="deal-note${ship.productDeal ? " on" : ""}">🎁 ${esc(ship.productDeal ? t("productDealOn", { n: PRODUCT_DEAL_PCT }) : t("productDealMore", { n: PRODUCT_DEAL_MIN - ship.productQty, pct: PRODUCT_DEAL_PCT }))}</p>` : ""}
       ${lines.map((l) => {
-        const img = (l.offer.products || []).map(itemImage).find(Boolean);
+        const img = l.image;
+        const deal = l.kind === "product" && ship.productDeal;
+        const unit = deal ? productDealPrice(l.unitPrice) : l.unitPrice;
+        const old = deal ? l.unitPrice : l.unitPublic;
         return `
         <div class="cart-item">
           <div class="top">
             ${img ? lazyImg(img, "thumb", "", 56) : ""}
             <div class="info">
-              <b>${esc(offerTitle(l.offer))}</b>
-              <div class="meta">${esc([shownCompany(l.offer.company), t("perUnit", { x: money(l.unitPrice) })].filter(Boolean).join(" · "))}${l.unitPublic > l.unitPrice ? ` <s>${money(l.unitPublic)}</s>` : ""}</div>
+              <b>${esc(l.title)}</b>
+              <div class="meta">${esc([shownCompany(l.company), t("perUnit", { x: money(unit) })].filter(Boolean).join(" · "))}${old > unit ? ` <s>${money(old)}</s>` : ""}</div>
+              ${l.kind === "product" ? `<span class="badge">${t("singlePiece")}</span>` : ""}
+              ${deal ? `<span class="badge badge-hot">−${PRODUCT_DEAL_PCT}%</span>` : ""}
               ${l.freeShipping ? `<span class="badge badge-free">🚚 ${t("freeShipping")}</span>` : ""}
             </div>
             <button type="button" class="remove-btn" data-remove="${esc(l.id)}">${t("remove")}</button>
@@ -757,7 +792,7 @@ function renderCart() {
               <output>${l.qty}</output>
               <button type="button" data-cart-step="-1" data-id="${esc(l.id)}" aria-label="${esc(t("decrease"))}">−</button>
             </div>
-            <span class="price-new" style="font-size:20px">${money(l.qty * l.unitPrice)}</span>
+            <span class="price-new" style="font-size:20px">${deal ? `<s class="price-old" style="font-size:14px">${money(l.qty * l.unitPrice)}</s> ` : ""}${money(l.qty * unit)}</span>
           </div>
         </div>`;
       }).join("")}
@@ -817,7 +852,7 @@ function submitOrder(form) {
   const ship = calcShipping(lines, state.settings);
   const orderId = randomId(20);
   const code = orderId.slice(0, 6).toUpperCase();
-  const msgLines = lines.map((l) => ({ name: l.offer.name, company: multiCompany ? l.offer.company : "", qty: l.qty, unitPrice: l.unitPrice }));
+  const msgLines = lines.map((l) => ({ name: l.name, company: multiCompany ? l.company : "", qty: l.qty, unitPrice: l.unitPrice, kind: l.kind }));
   // واتساب الأول (لازم في نفس الضغطة)، وبعدين نسجّل الطلب
   openWhatsApp(buildStoreMessage(customer, msgLines, ship, code));
   saveCustomer(customer);
@@ -843,13 +878,13 @@ function saveOrder(orderId, customer, lines, ship) {
     customerId: cid,
     name: customer.name, phone: customer.phone, governorate: customer.governorate,
     address: customer.address, notes: customer.notes,
-    items: lines.slice(0, 50).map((l) => ({
-      offerId: l.id, name: l.offer.name, company: l.offer.company, qty: l.qty,
-      unitPrice: l.unitPrice, unitPublic: l.unitPublic, freeShipping: l.freeShipping
-    })),
-    companies: [...new Set(lines.map((l) => l.offer.company).filter(Boolean))].slice(0, 20),
+    items: lines.slice(0, 50).map((l) => l.kind === "product"
+      ? { productId: l.product.id, name: l.name, company: l.company, qty: l.qty, unitPrice: l.unitPrice, unitPublic: l.unitPublic, freeShipping: false }
+      : { offerId: l.id, name: l.name, company: l.company, qty: l.qty, unitPrice: l.unitPrice, unitPublic: l.unitPublic, freeShipping: l.freeShipping }),
+    companies: [...new Set(lines.map((l) => l.company).filter(Boolean))].slice(0, 20),
     itemsCount: lines.reduce((s, l) => s + l.qty, 0),
     subtotal: ship.subtotal, shipping: ship.shipping, total: ship.total,
+    ...(ship.discount > 0 ? { discount: ship.discount } : {}),
     status: "جديد", createdAt: serverTimestamp(), lang: isEn() ? "en" : "ar"
   })).catch((e) => console.warn("order not saved", e));
 }
@@ -894,7 +929,7 @@ function followupReorder() {
   $(".followup-modal")?.closest(".modal")?.remove();
   let added = 0;
   for (const it of f.items) {
-    if (it && typeof it.offerId === "string" && findAvailable(it.offerId)) { addToCart(it.offerId, clampQty(it.qty)); added++; }
+    if (it && typeof it.offerId === "string" && findCartable(it.offerId)) { addToCart(it.offerId, clampQty(it.qty)); added++; }
   }
   if (!added) { toast(t("reorderNone")); return; }
   toast(added < f.items.length ? t("reorderPartial") : t("reorderAdded"));
@@ -961,8 +996,10 @@ function myOrderCard(o) {
   const cancelled = stage === "cancelled";
   const at = STAGES.indexOf(stage);
   const items = (o.items || []).map((it) => {
-    const offer = findAvailable(String(it.offerId || ""));
-    return `<li>${esc(offer ? offerTitle(offer) : it.name)} <span class="meta">× ${num(it.qty)}</span></li>`;
+    const key = cartKeyOf(it);
+    const found = findCartable(key);
+    const title = found ? (isProductKey(key) ? productName(found) : offerTitle(found)) : it.name;
+    return `<li>${esc(title)} <span class="meta">× ${num(it.qty)}</span></li>`;
   }).join("");
   const steps = STAGES.map((s, i) => `
     <li class="${!cancelled && i <= at ? "done" : ""}${!cancelled && i === at ? " current" : ""}">
@@ -1012,10 +1049,10 @@ function applyReorder() {
   if (raw == null || !state.loaded) return;
   state.pendingReorder = null;
   const items = decodeURIComponent(raw).split(",").map((p) => p.split(":"))
-    .filter(([id]) => /^[A-Za-z0-9]{1,64}$/.test(id || "")).slice(0, 30)
+    .filter(([id]) => /^(p-)?[A-Za-z0-9]{1,64}$/.test(id || "")).slice(0, 30)
     .map(([id, q]) => ({ id, qty: clampQty(Number(q) || 1) }));
   let added = 0;
-  for (const it of items) if (findAvailable(it.id)) { addToCart(it.id, it.qty); added++; }
+  for (const it of items) if (findCartable(it.id)) { addToCart(it.id, it.qty); added++; }
   if (!items.length) return;
   if (!added) toast(t("reorderNone"));
   else toast(added < items.length ? t("reorderPartial") : t("reorderAdded"));

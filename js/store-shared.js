@@ -26,7 +26,7 @@ export const FOLLOWUP_TEXT = "إزيك؟ عامل إيه مع المنتج؟ م�
 // ---------- الإعدادات (settings/store) ----------
 export const DEFAULT_STORE_SETTINGS = {
   whatsapp: "01288237454",
-  shippingFee: 40,
+  shippingFee: 50,
   freeThreshold: 900,
   about: [
     "متجر العروض بيجمعلك أقوى العروض من شركات موثوقة في مكان واحد.",
@@ -87,27 +87,44 @@ export const companyVisible = (idx, name, where) => companyDoc(idx, name)?.[wher
 export const offerInStore = (o, idx) => o.showStore !== false && companyVisible(idx, o.company, "showStore");
 export const offerInVip = (o, idx) => o.showVip !== false && companyVisible(idx, o.company, "showVip");
 
-// ---------- الشحن ----------
-// lines: [{ qty, unitPrice, freeShipping }]
-// مجاني لو الإجمالي بعد الخصم >= الحد، أو كل العروض اللي في السلة عليها «شحن مجاني»
+// ---------- خصم المنتجات (القطع الفردي) ----------
+// لو السلة فيها قطعتين أو أكتر من المنتجات (نفس المنتج أو مختلفين)، كل المنتجات بخصم 20%. العروض مش داخلة في الخصم ده.
+export const PRODUCT_DEAL_MIN = 2;
+export const PRODUCT_DEAL_PCT = 20;
+const round2 = (x) => Math.round(x * 100) / 100;
+
+// ---------- الحساب والشحن ----------
+// lines: [{ qty, unitPrice, freeShipping, kind: "offer" | "product" }]
+// gross = قبل خصم المنتجات، subtotal = بعده
+// الشحن مجاني لو فيه أي عرض في السلة عليه «شحن مجاني» (الطلب كله)، أو لو subtotal >= الحد
 export function calcShipping(lines, settings) {
   const s = storeSettings(settings);
-  const subtotal = Math.round(lines.reduce((sum, l) => sum + num(l.qty) * num(l.unitPrice), 0) * 100) / 100;
-  const allFree = lines.length > 0 && lines.every((l) => l.freeShipping === true);
+  const gross = round2(lines.reduce((sum, l) => sum + num(l.qty) * num(l.unitPrice), 0));
+  const productLines = lines.filter((l) => l.kind === "product");
+  const productQty = productLines.reduce((sum, l) => sum + num(l.qty), 0);
+  const productDeal = productQty >= PRODUCT_DEAL_MIN;
+  const discount = productDeal
+    ? round2(productLines.reduce((sum, l) => sum + round2(num(l.qty) * num(l.unitPrice) * PRODUCT_DEAL_PCT / 100), 0))
+    : 0;
+  const subtotal = round2(gross - discount);
+  const byOffer = lines.some((l) => l.kind !== "product" && l.freeShipping === true);
   const byTotal = s.freeThreshold > 0 && subtotal >= s.freeThreshold;
-  const free = lines.length > 0 && (allFree || byTotal);
+  const free = lines.length > 0 && (byOffer || byTotal);
   const shipping = !lines.length || free ? 0 : s.shippingFee;
   return {
-    subtotal, shipping, total: subtotal + shipping, free, allFree, byTotal,
-    remaining: !free && s.freeThreshold > 0 ? Math.max(0, s.freeThreshold - subtotal) : 0
+    gross, discount, productQty, productDeal, subtotal, shipping, total: round2(subtotal + shipping),
+    free, byOffer, allFree: byOffer, byTotal,
+    remaining: !free && s.freeThreshold > 0 ? Math.max(0, round2(s.freeThreshold - subtotal)) : 0
   };
 }
+// سعر القطعة بعد خصم المنتجات (لو الخصم شغال)
+export const productDealPrice = (unitPrice) => round2(num(unitPrice) * (100 - PRODUCT_DEAL_PCT) / 100);
 
 // ---------- رسالة واتساب (بالعربي دايماً) ----------
-// customer: { name, phone, governorate, address, notes }, lines: [{ name, company, qty, unitPrice }]
+// customer: { name, phone, governorate, address, notes }, lines: [{ name, company, qty, unitPrice, kind }]
 export function buildStoreMessage(customer, lines, ship, orderCode = "") {
   const body = lines.map((l, i) =>
-    `${i + 1}) ${l.name}\n` +
+    `${i + 1}) ${l.kind === "product" ? "🧴 منتج (قطعة): " : ""}${l.name}\n` +
     (l.company ? `   🏢 الشركة: ${l.company}\n` : "") +
     `   الكمية: ${l.qty} × ${money(l.unitPrice)} = ${money(l.qty * l.unitPrice)}`
   ).join("\n\n");
@@ -126,6 +143,9 @@ export function buildStoreMessage(customer, lines, ship, orderCode = "") {
     body,
     "",
     "━━━━━━━━━━",
+    ...(ship.discount > 0
+      ? [`المجموع قبل الخصم: ${money(ship.gross)}`, `🎁 خصم ${PRODUCT_DEAL_PCT}% على المنتجات: -${money(ship.discount)}`]
+      : []),
     `المجموع: ${money(ship.subtotal)}`,
     `🚚 الشحن: ${ship.shipping > 0 ? money(ship.shipping) : "مجاني"}`,
     `💰 الإجمالي: ${money(ship.total)}`,
@@ -273,11 +293,15 @@ export function fillAnswer(text, settings) {
 export const STARTER_FAQ = [
   {
     question: "إزاي أطلب؟", keywords: "اطلب، طلب، اشتري، شراء، اوردر، طريقة الطلب، احجز",
-    answer: "الطلب سهل جداً 👌\n1) اختار العرض اللي يعجبك واضغط «أضف للسلة».\n2) افتح السلة واكتب اسمك وموبايلك ومحافظتك وعنوانك.\n3) اضغط «اطلب على واتساب» وهتتبعت رسالة الطلب جاهزة.\nوهنتواصل معاك نأكد الطلب."
+    answer: "الطلب سهل جداً 👌\n1) اختار العرض أو المنتج اللي يعجبك واضغط «أضف للسلة».\n2) افتح السلة واكتب اسمك وموبايلك ومحافظتك وعنوانك.\n3) اضغط «اطلب على واتساب» وهتتبعت رسالة الطلب جاهزة.\nوهنتواصل معاك نأكد الطلب."
   },
   {
     question: "الشحن بكام وبياخد قد إيه؟", keywords: "شحن، توصيل، مصاريف الشحن، يوصل امتى، مدة التوصيل، محافظات، دليفري",
-    answer: "بنوصل لكل محافظات مصر 🚚\nمصاريف الشحن {shippingFee} جنيه، والشحن مجاني لو طلبك {freeThreshold} جنيه أو أكتر بعد الخصم، أو لو كل العروض اللي في طلبك عليها «شحن مجاني».\nالتوصيل عادة من 2 لـ 5 أيام عمل حسب المحافظة."
+    answer: "بنوصل لكل محافظات مصر 🚚\nمصاريف الشحن {shippingFee} جنيه، والشحن مجاني لو طلبك {freeThreshold} جنيه أو أكتر بعد الخصم.\nولو في طلبك أي عرض عليه علامة «شحن مجاني»، الطلب كله بيتشحن مجاناً مهما كان المبلغ.\nالتوصيل عادة من 2 لـ 5 أيام عمل حسب المحافظة."
+  },
+  {
+    question: "فيه خصم لو اشتريت منتجات بالقطعة؟", keywords: "بالقطعة، قطعة، قطعتين، منتجين، خصم 20، خصم المنتجات، عشرين في الميه، منتج لوحده، اشتري اتنين",
+    answer: "أيوه 🎁 اشتري أي منتجين بالقطعة (نفس المنتج أو مختلفين) وتاخد خصم 20% على كل المنتجات اللي في سلتك، والخصم بيتحسب لوحده في السلة.\nالخصم ده على المنتجات بالقطعة بس، والعروض ليها أسعارها الخاصة."
   },
   {
     question: "الدفع إزاي؟", keywords: "دفع، ادفع، كاش، فيزا، الدفع عند الاستلام، فلوس، تحويل",

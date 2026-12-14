@@ -241,7 +241,7 @@ function renderStoreOrders() {
 
 function storeOrderCard(o) {
   const items = (o.items || []).map((it) =>
-    `<li>${esc(it.name)}${it.company ? ` <span class="meta">(${esc(it.company)})</span>` : ""} <span class="meta">× ${num(it.qty)} = ${money(num(it.qty) * num(it.unitPrice))}</span></li>`).join("");
+    `<li>${it.productId ? "🧴 قطعة: " : ""}${esc(it.name)}${it.company ? ` <span class="meta">(${esc(it.company)})</span>` : ""} <span class="meta">× ${num(it.qty)} = ${money(num(it.qty) * num(it.unitPrice))}</span></li>`).join("");
   const wa = waNumber(o.phone);
   return `
   <div class="order-card ${statusClass(o.status)}">
@@ -256,7 +256,7 @@ function storeOrderCard(o) {
     <p class="addr">🏠 ${esc(o.address)}</p>
     ${o.notes ? `<p class="addr">📝 ${esc(o.notes)}</p>` : ""}
     <ul class="order-items">${items}</ul>
-    <div class="order-sums"><span>المجموع: ${money(o.subtotal)}</span><span>الشحن: ${num(o.shipping) > 0 ? money(o.shipping) : "مجاني"}</span></div>
+    <div class="order-sums">${num(o.discount) > 0 ? `<span>🎁 خصم المنتجات: -${money(o.discount)}</span>` : ""}<span>المجموع: ${money(o.subtotal)}</span><span>الشحن: ${num(o.shipping) > 0 ? money(o.shipping) : "مجاني"}</span></div>
     <div class="order-foot">
       <b class="price-new" style="font-size:18px">${money(o.total)}</b>
       <span class="row-gap">

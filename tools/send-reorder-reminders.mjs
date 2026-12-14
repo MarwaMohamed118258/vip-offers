@@ -61,7 +61,7 @@ const rows = await fsPost(":runQuery", {
   }
 });
 
-const ID_RE = /^[A-Za-z0-9]{1,64}$/;
+const ID_RE = /^(p-)?[A-Za-z0-9]{1,64}$/; // p- = single product
 const reminders = rows.filter((r) => r.document).map(({ document: d }) => {
   const f = d.fields || {};
   const items = (f.items?.arrayValue?.values || []).map((v) => {
