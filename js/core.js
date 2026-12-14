@@ -152,3 +152,64 @@ export function randomId(len = 32) {
   crypto.getRandomValues(bytes);
   return [...bytes].map((b) => abc[b % abc.length]).join("");
 }
+
+// ---------- فيديوهات المنتجات والعروض (من موقع الشركة) ----------
+// بنقبل بس: فيديوهات فيسبوك، يوتيوب، وملفات mp4 على cdn.shopify.com
+function videoEmbed(u) {
+  let url;
+  try { url = new URL(String(u || "").trim()); } catch { return null; }
+  if (url.protocol !== "https:") return null;
+  const host = url.hostname.replace(/^(www|m|web)\./, "");
+  if (host === "facebook.com" || host === "fb.watch") {
+    return { kind: "iframe", vertical: /\/reel\//.test(url.pathname),
+      src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.href)}&show_text=false&autoplay=true&mute=0` };
+  }
+  let yt = "";
+  if (host === "youtu.be") yt = url.pathname.slice(1);
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    yt = url.searchParams.get("v") || (url.pathname.match(/^\/(?:embed|shorts)\/([\w-]+)/) || [])[1] || "";
+  }
+  if (/^[\w-]{6,20}$/.test(yt)) return { kind: "iframe", vertical: url.pathname.startsWith("/shorts/"), src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` };
+  if (host === "cdn.shopify.com" && /\.mp4$/i.test(url.pathname)) return { kind: "video", vertical: true, src: url.href };
+  return null;
+}
+export const cleanVideos = (list) => (Array.isArray(list) ? list : []).filter((u) => typeof u === "string" && videoEmbed(u)).slice(0, 20);
+
+// مشغّل جوّه التطبيق: فيديو واحد في المرة + السابق/التالي
+export function openVideoPlayer(list, labels = {}) {
+  const vids = cleanVideos(list).map(videoEmbed);
+  if (!vids.length) return;
+  const L = { close: "إغلاق", prev: "السابق", next: "التالي", of: "فيديو {i} من {n}", ...labels };
+  let i = 0;
+  const m = document.createElement("div");
+  m.className = "video-player";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  const draw = () => {
+    const v = vids[i];
+    const frame = v.kind === "video"
+      ? `<video src="${esc(v.src)}" controls autoplay playsinline></video>`
+      : `<iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="video"></iframe>`;
+    m.innerHTML = `
+      <div class="vp-top">
+        <span>${vids.length > 1 ? esc(L.of.replace("{i}", i + 1).replace("{n}", vids.length)) : ""}</span>
+        <button type="button" class="vp-close" data-vp="close" aria-label="${esc(L.close)}">✕</button>
+      </div>
+      <div class="vp-frame${v.vertical ? " vertical" : ""}">${frame}</div>
+      ${vids.length > 1 ? `<div class="vp-nav">
+        <button type="button" class="btn btn-ghost" data-vp="prev"${i === 0 ? " disabled" : ""}>${esc(L.prev)}</button>
+        <button type="button" class="btn btn-yellow" data-vp="next"${i === vids.length - 1 ? " disabled" : ""}>${esc(L.next)}</button>
+      </div>` : ""}`;
+  };
+  const close = () => { m.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  m.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-vp]");
+    if (e.target === m || b?.dataset.vp === "close") return close();
+    if (b?.dataset.vp === "prev" && i > 0) { i--; draw(); }
+    if (b?.dataset.vp === "next" && i < vids.length - 1) { i++; draw(); }
+  });
+  document.addEventListener("keydown", onKey);
+  draw();
+  document.body.appendChild(m);
+}

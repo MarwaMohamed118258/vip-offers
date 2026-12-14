@@ -6,7 +6,7 @@ try {
 }
 
 // غيّري الرقم ده مع كل تحديث عشان الكاش القديم يتمسح
-const VERSION = "vip-v18";
+const VERSION = "vip-v19";
 const SHELL = [
   "/",
   "/index.html",

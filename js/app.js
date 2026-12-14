@@ -3,7 +3,7 @@ import {
   allCategories, esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle,
   YEAR_LEVELS, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
   programYear, programStarted, monthKey, customerOrderState, SHIPPED, DELIVERED,
-  aboutField, aboutBodyHtml, mergeItems, sortByDiscount, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
+  aboutField, aboutBodyHtml, mergeItems, sortByDiscount, cleanVideos, openVideoPlayer, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
 } from "./utils.js";
 import {
   getCart, addToCart, setQty, removeFromCart, clearCart, cartCount,
@@ -269,7 +269,7 @@ async function loadProducts() {
       const p = d.data();
       return {
         id: d.id, name: str(p.name), nameEn: str(p.nameEn), company: str(p.company), category: str(p.category),
-        publicPrice: num(p.publicPrice), image: safeImage(p.image)
+        publicPrice: num(p.publicPrice), image: safeImage(p.image), videos: cleanVideos(p.videos)
       };
     }));
     state.productsLoaded = true;
@@ -327,6 +327,17 @@ function thumbs(o) {
   return `<div class="thumbs">${shown.map((src) => lazyImg(src, "", "", 58)).join("")}${imgs.length > 4 ? `<span class="more">+${imgs.length - 4}</span>` : ""}</div>`;
 }
 
+// زرار «شوف الفيديو» (الفيديوهات من موقع الشركة وبتشتغل جوّه التطبيق)
+function videoButton(list, kind, id) {
+  const n = cleanVideos(list).length;
+  if (!n) return "";
+  return `<button type="button" class="btn btn-ghost btn-block video-btn" style="margin-top:12px" data-videos="${kind}" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(n > 1 ? t("watchVideos", { n }) : t("watchVideo"))}</button>`;
+}
+function playVideos(btn) {
+  const src = btn.dataset.videos === "offer" ? findAvailable(btn.dataset.id) : state.productById.get(btn.dataset.id);
+  openVideoPlayer(src?.videos, { close: t("vpClose"), prev: t("vpPrev"), next: t("vpNext"), of: t("vpOf", { i: "{i}", n: "{n}" }) });
+}
+
 // ---------- البحث (بالعربي والإنجليزي) ----------
 function haystack(o) {
   const parts = [
@@ -365,7 +376,7 @@ function offerCard(o) {
   return `
   <article class="offer-card">
     ${img ? `<img class="img" src="${esc(img)}" alt="" loading="lazy">` : ""}
-    ${tt.discount > 0 ? `<span class="discount-badge">${t("discount", { n: tt.discount })}</span>` : ""}
+    ${tt.discount > 0 && !img ? `<span class="discount-badge">${t("discount", { n: tt.discount })}</span>` : ""}
     <div class="body">
       ${badges(o)}
       <div class="company"><svg><use href="#i-check"/></svg>${esc(companyName(o.company))}</div>
@@ -373,7 +384,7 @@ function offerCard(o) {
       <h2 class="offer-name">${esc(offerTitle(o))}</h2>
       ${ratingLine(o.products)}
       <p class="products-short">${esc(short)}</p>
-      ${thumbs(o)}
+      ${img ? "" : thumbs(o)}
       <div class="price-row">
         <span class="price-new">${money(tt.totalOffer)}</span>
         <span class="price-old">${money(tt.totalPublic)}</span>
@@ -442,6 +453,7 @@ function renderOffer(id) {
 
   body.innerHTML = `
     ${img ? `<img src="${esc(img)}" alt="" style="margin-top:16px;border-radius:16px;width:100%">` : ""}
+    ${videoButton(o.videos, "offer", o.id)}
     <div class="panel">
       ${badges(o)}
       <div class="price-row" style="justify-content:space-between">
@@ -573,6 +585,7 @@ function renderProduct(id) {
       ${num(p.publicPrice) ? `<p class="pprice big">${t("publicPrice")}: ${money(p.publicPrice)}</p>` : ""}
       ${ratingLine([{ productId: p.id, name: p.name }])}
     </div>
+    ${videoButton(p.videos, "product", p.id)}
     ${productReviews(p)}
     <h2 class="section-title" style="margin-top:18px">${t("productOffers")} <span class="meta">(${offers.length})</span></h2>
     ${offers.length
@@ -1363,6 +1376,8 @@ document.addEventListener("click", async (e) => {
 
   const shareBtn = e.target.closest("[data-share]");
   if (shareBtn) { shareOffer(shareBtn.dataset.share); return; }
+  const vidBtn = e.target.closest("[data-videos]");
+  if (vidBtn) { playVideos(vidBtn); return; }
   if (e.target.closest("[data-install]")) { installApp(); return; }
   if (e.target.closest("[data-rate]")) { openRatingModal(); return; }
   const recv = e.target.closest("[data-received]");

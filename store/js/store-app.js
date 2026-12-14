@@ -2,7 +2,7 @@
 import { isFirebaseConfigured, STORE_URL } from "./firebase-config.js";
 import {
   esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle, mergeItems,
-  lineQty, lineOffer, linePublic, randomId, toMillis, sortByDiscount
+  lineQty, lineOffer, linePublic, randomId, toMillis, sortByDiscount, cleanVideos, openVideoPlayer
 } from "./core.js";
 import {
   GOVERNORATES, GOVERNORATES_EN, storeSettings, DEFAULT_STORE_SETTINGS, waNumber, cleanEgPhone, EG_PHONE_RE,
@@ -129,7 +129,7 @@ function applyCache() {
 function mapProduct(id, p) {
   return {
     id, name: str(p.name), nameEn: str(p.nameEn), company: str(p.company), category: str(p.category),
-    publicPrice: num(p.publicPrice), image: safeImage(p.image),
+    publicPrice: num(p.publicPrice), image: safeImage(p.image), videos: cleanVideos(p.videos),
     // التحذيرات و«مين ميستخدموش» مش بتتعرض في المتجر (فيه سطر صحي عام واحد بس في صفحة المنتج)
     usage: str(p.usage), warnings: "", notFor: "", dietTips: str(p.dietTips)
   };
@@ -139,7 +139,7 @@ function mapOfferDoc(d) {
   const x = d.data();
   return normalizeOffer({
     id: d.id, name: str(x.name), titleEn: str(x.titleEn), company: str(x.company), category: str(x.category),
-    imageUrl: safeUrl(x.imageUrl), products: Array.isArray(x.products) ? x.products : [], endDate: str(x.endDate),
+    imageUrl: safeUrl(x.imageUrl), videos: cleanVideos(x.videos), products: Array.isArray(x.products) ? x.products : [], endDate: str(x.endDate),
     showStore: x.showStore !== false, freeShipping: x.freeShipping === true,
     createdAt: x.createdAt?.toMillis?.() || 0
   });
@@ -294,6 +294,17 @@ function companyChips(companies, current, attr) {
 const sortCompanies = (list) => [...new Set(list.filter(Boolean))].sort((a, b) =>
   (num(companyDoc(state.cidx, a)?.order) - num(companyDoc(state.cidx, b)?.order)) || companyName(a).localeCompare(companyName(b), isEn() ? "en" : "ar"));
 
+// زرار «شوف الفيديو» (الفيديوهات من موقع الشركة وبتشتغل جوّه الموقع)
+function videoButton(list, kind, id) {
+  const n = cleanVideos(list).length;
+  if (!n) return "";
+  return `<button type="button" class="btn btn-ghost btn-block video-btn" style="margin-top:12px" data-videos="${kind}" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(n > 1 ? t("watchVideos", { n }) : t("watchVideo"))}</button>`;
+}
+function playVideos(btn) {
+  const src = btn.dataset.videos === "offer" ? findAvailable(btn.dataset.id) : state.productById.get(btn.dataset.id);
+  openVideoPlayer(src?.videos, { close: t("vpClose"), prev: t("vpPrev"), next: t("vpNext"), of: t("vpOf", { i: "{i}", n: "{n}" }) });
+}
+
 // ---------- الرئيسية ----------
 function offerCard(o) {
   const tt = calcTotals(o.products);
@@ -303,14 +314,14 @@ function offerCard(o) {
   return `
   <article class="offer-card">
     ${img ? `<img class="img" src="${esc(img)}" alt="" loading="lazy">` : ""}
-    ${tt.discount > 0 ? `<span class="discount-badge">${t("discount", { n: tt.discount })}</span>` : ""}
+    ${tt.discount > 0 && !img ? `<span class="discount-badge">${t("discount", { n: tt.discount })}</span>` : ""}
     <div class="body">
       ${badges(o)}
       ${companyBadge(o.company)}
       <div class="meta">${esc(categoryName(o.category))}${o.category ? " · " : ""}${t("items", { n: tt.items })}</div>
       <h2 class="offer-name">${esc(offerTitle(o))}</h2>
       <p class="products-short">${esc(short)}</p>
-      ${thumbs(o)}
+      ${img ? "" : thumbs(o)}
       <div class="price-row">
         <span class="price-new">${money(tt.totalOffer)}</span>
         ${tt.totalPublic > tt.totalOffer ? `<span class="price-old">${money(tt.totalPublic)}</span>` : ""}
@@ -381,6 +392,7 @@ function renderOffer(id) {
   body.dataset.offerId = o.id;
   body.innerHTML = `
     ${img ? `<img src="${esc(img)}" alt="" class="offer-hero">` : ""}
+    ${videoButton(o.videos, "offer", o.id)}
     <div class="panel">
       ${badges(o)}
       <div class="price-row" style="justify-content:space-between">
@@ -544,6 +556,7 @@ function renderProduct(id) {
       ${companyBadge(p.company, "company center")}
       ${num(p.publicPrice) ? `<p class="pprice big">${t("publicPrice")}: ${money(p.publicPrice)}</p>` : ""}
     </div>
+    ${videoButton(p.videos, "product", p.id)}
     ${secs.length ? `
     <div class="panel info-panel pd-panel">
       ${secs.map((s, i) => `
@@ -1272,6 +1285,8 @@ document.addEventListener("click", async (e) => {
   if (back) { if (history.length > 1) history.back(); else location.hash = back.dataset.back; return; }
   const shareBtn = e.target.closest("[data-share]");
   if (shareBtn) { shareOffer(shareBtn.dataset.share); return; }
+  const vidBtn = e.target.closest("[data-videos]");
+  if (vidBtn) { playVideos(vidBtn); return; }
   if (e.target.closest("[data-install]")) { installApp(); return; }
   if (e.target.closest("[data-follow-reorder]")) { followupReorder(); return; }
 
