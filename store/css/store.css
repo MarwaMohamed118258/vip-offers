@@ -143,3 +143,10 @@ body.store { background: var(--bg); }
 .star-pick button { width: 48px; height: 48px; border: 0; background: transparent; font-size: 34px; line-height: 1; color: #d4dedc; cursor: pointer; border-radius: 10px; }
 .star-pick button.on { color: #f2a900; }
 .star-pick button:focus-visible { outline: 3px solid var(--purple); }
+.goal-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.goal-offers { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.goal-offers li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.goal-offers li:last-child { border-bottom: 0; }
+.goal-offers a { color: var(--purple-dark); font-weight: 700; text-decoration: underline; }
+.goal-price { white-space: nowrap; }
+.goal-price s { color: var(--muted); font-size: 13px; }

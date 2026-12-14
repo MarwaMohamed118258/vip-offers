@@ -134,6 +134,29 @@ function mapProduct(id, p) {
   };
 }
 
+function mapOfferDoc(d) {
+  const x = d.data();
+  return normalizeOffer({
+    id: d.id, name: str(x.name), titleEn: str(x.titleEn), company: str(x.company), category: str(x.category),
+    imageUrl: safeUrl(x.imageUrl), products: Array.isArray(x.products) ? x.products : [], endDate: str(x.endDate),
+    showStore: x.showStore !== false, freeShipping: x.freeShipping === true,
+    createdAt: x.createdAt?.toMillis?.() || 0
+  });
+}
+
+// أحدث العروض من Firestore دلوقتي (للمساعد)؛ لو مفيش نت بيفضل على النسخة اللي عندنا
+async function refreshOffers() {
+  const { db, collection, getDocs, query, orderBy } = await firestore();
+  const snap = await Promise.race([
+    getDocs(query(collection(db, "offers"), orderBy("createdAt", "desc"))),
+    new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 6000))
+  ]);
+  if (snap.metadata.fromCache) return;
+  state.offers = sortByDiscount(snap.docs.map(mapOfferDoc));
+  state.loaded = true;
+  saveCache();
+}
+
 async function loadAll() {
   applyCache();
   rerender();
@@ -149,15 +172,7 @@ async function loadAll() {
     ]);
     // من غير نت Firestore بيرجّع نتيجة فاضية من الكاش: منعتبرهاش
     if ([offers, products, companies, settings, names].some((s) => s.metadata.fromCache)) throw new Error("offline");
-    state.offers = sortByDiscount(offers.docs.map((d) => {
-      const x = d.data();
-      return normalizeOffer({
-        id: d.id, name: str(x.name), titleEn: str(x.titleEn), company: str(x.company), category: str(x.category),
-        imageUrl: safeUrl(x.imageUrl), products: Array.isArray(x.products) ? x.products : [], endDate: str(x.endDate),
-        showStore: x.showStore !== false, freeShipping: x.freeShipping === true,
-        createdAt: x.createdAt?.toMillis?.() || 0
-      });
-    }));
+    state.offers = sortByDiscount(offers.docs.map(mapOfferDoc));
     setProducts(products.docs.map((d) => mapProduct(d.id, d.data())));
     setCompanies(companies.docs.map((d) => {
       const c = d.data();
@@ -886,7 +901,8 @@ function botGreeting() {
 function renderChat() {
   if (!state.chat.length) {
     state.chat.push(botGreeting());
-    state.chatSuggestions = askAssistant("", assistantFaqs(), []).suggestions;
+    const general = askAssistant("", assistantFaqs(), []).suggestions;
+    state.chatSuggestions = [...BUILTIN_QS, ...general.filter((q) => !BUILTIN_QS.includes(q))];
   }
   const log = $("#chat-log");
   log.innerHTML = state.chat.map((m) => `<div class="msg ${m.from}"><div class="bubble" dir="auto">${m.html}</div></div>`).join("");
@@ -935,12 +951,19 @@ function detailAnswer(text) {
   if (!m) return null;
   const { d, p } = m;
   const toks = arTokens(text);
+  if (isResultsQ(text)) {
+    return {
+      intent: "results",
+      answer: { text: resultsText(d), title: `${RESULTS_LABEL}: ${d.name}`, company: p.company || "", product: d.name },
+      suggestions: DETAIL_INTENTS.filter((i) => i.key !== "warnings" || asList(d.warnings).length || str(p.warnings).trim()).map((i) => i.q(d.name))
+    };
+  }
   const intent = DETAIL_INTENTS.find((i) => i.words.some((w) => toks.some((u) => tokHit(u, w))));
   let body;
   if (intent) {
     const admin = (intent.key === "usage" || intent.key === "warnings") && str(p[intent.key]).trim();
     body = admin || bullets(d[intent.key]);
-    if (!body) body = "وصف المنتج على موقع الشركة مذكرش تحذيرات خاصة بيه.\nولو عندك حمل أو رضاعة أو مرض مزمن أو بتاخدي أدوية، يُفضّل تستشيري الدكتور.";
+    if (!body) body = "وصف المنتج على موقع الشركة مذكرش تحذيرات خاصة بيه.\nأثناء الحمل والرضاعة، أو لو عندك مرض مزمن وبتاخدي علاج ليه، يكون الاستخدام تحت إشراف الدكتور. صحتك تهمنا.";
   } else {
     body = `${d.what}\n\n▪️ الفوايد:\n${bullets(d.benefits)}`;
   }
@@ -953,14 +976,139 @@ function detailAnswer(text) {
   };
 }
 
+// ---------- أسئلة ثابتة في المساعد: النتيجة، نظام الأكل، العروض حسب الهدف ----------
+const RESULTS_LABEL = "هحس بالنتيجة إمتى";
+const Q_RESULTS = "هحس بالنتيجة إمتى؟";
+const Q_DIET = "محتاجة نظام أكل؟";
+const Q_GOALS = "إيه العروض المتاحة حسب الهدف؟";
+const BUILTIN_QS = [Q_GOALS, Q_RESULTS, Q_DIET];
+const DIET_WA = "01288237454";
+const COURSE_TIP = "النتيجة بتختلف من حد للتاني حسب طبيعة الجسم والانتظام في الاستخدام، والأفضل تكمّلي الكورس كامل بانتظام علشان توصلي لأحسن نتيجة.";
+
+// كل كلمة ومعاها نفسها من غير «ال / بال / لل / ل / ب / و» في أولها
+const PREFIXES = ["وبال", "وال", "بال", "فال", "كال", "لل", "ال", "ل", "ب", "و"];
+const words = (text) => normAr(text).split(" ").filter(Boolean)
+  .flatMap((w) => [w, ...PREFIXES.filter((p) => w.startsWith(p) && w.length - p.length >= 3).map((p) => w.slice(p.length))]);
+const hasAny = (text, list) => {
+  const nt = ` ${normAr(text)} `, ws = words(text);
+  return list.some((k) => (k.includes(" ") ? nt.includes(` ${k} `) : ws.some((w) => w === k || (k.length >= 3 && w.startsWith(k)))));
+};
+// لازم سؤال عن «إمتى / قد إيه» + كلمة عن النتيجة أو الإحساس بيها
+const RESULT_TIME = ["امتي", "قد ايه", "قد اي", "مده", "كام يوم", "كام اسبوع", "كام شهر", "كام اسابيع", "how long", "when"];
+const RESULT_WORDS = ["نتيجه", "بنتيجه", "بالنتيجه", "النتيجه", "نتايج", "النتايج", "نتائج", "النتائج", "مفعول", "مفعوله", "مفعولها", "فرق", "بفرق", "تحسن",
+  "احس", "هحس", "تحسي", "هتحسي", "حتحسي", "هتحس", "الاحظ", "هلاحظ", "تلاحظي", "هتلاحظي", "يبان", "هيبان", "تبان", "هتبان", "يظهر", "هيظهر", "تظهر", "هتظهر",
+  "result", "results", "work", "works"];
+const isResultsQ = (text) => normAr(text) === normAr(Q_RESULTS) || (hasAny(text, RESULT_TIME) && hasAny(text, RESULT_WORDS));
+const DIET_WORDS = ["رجيم", "دايت", "diet", "نظام اكل", "نظام غذائي", "نظام للاكل", "نظام", "اكل ايه", "اكل اي", "اكلي ايه", "باكل ايه", "اكل صحي"];
+const isDietQ = (text) => normAr(text) === normAr(Q_DIET) || hasAny(text, DIET_WORDS);
+
+function resultsText(d) {
+  if (d && str(d.results)) return `${d.results}
+
+${COURSE_TIP}`;
+  if (d) return `وصف ${d.name} على موقع الشركة مذكرش مدة معيّنة للنتيجة.
+${COURSE_TIP}`;
+  return `${COURSE_TIP}
+لو كتبتيلي اسم المنتج، أقولك لو وصفه على موقع الشركة ذكر مدة معيّنة.`;
+}
+
+const DIET_TEXT = "مش لازم نظام معيّن، بس شوية عادات بسيطة بتفرق كتير:\n" +
+  "• اشربي مية كفاية طول اليوم.\n" +
+  "• خلّي وجباتك متوازنة: بروتين وخضار وفاكهة، ونشويات باعتدال.\n" +
+  "• قلّلي السكريات والمقليات والمشروبات المحلّاة.\n" +
+  "• اتحرّكي كل يوم، ولو مشي نص ساعة.\n" +
+  "• نامي كويس.\n\n" +
+  `ولو حابة متابعة ونصايح تناسبك إنتي، كلّمينا واتساب على ${DIET_WA} 💬`;
+
+// كل هدف: كلمات بتدوّر في اسم العرض وقسمه، أو منتجات بتحدده
+const GOALS = [
+  { key: "hair", label: "الشعر", words: ["شعر", "hair", "تساقط", "صلع", "فراغات"],
+    test: (o, h) => /شعر|hair/.test(h.title) || (/شعر/.test(h.cat) && /لوشن الشعر|سيرم الشعر|شامبو|ليف ان|هيرسكينو/.test(h.items)) },
+  { key: "skin", label: "البشرة", words: ["بشره", "بشرت", "skin", "تفتيح", "تصبغات", "بقع"],
+    test: (o, h) => /بشره|skin/.test(h.title + " " + h.cat) && /غسول الوجه|سيرم الوجه|كريم التفتيح|مرطب|صن سكرين|رول اون/.test(h.items) },
+  { key: "loss", label: "التخسيس", words: ["تخسيس", "اخس", "خسس", "تنحيف", "حرق", "رشاقه", "سمنه", "slim", "slimming", "weight loss"],
+    test: (o, h) => !GAIN_RE.test(h.all) && (/تخسيس|حرق|رشاقه|قوام/.test(h.title) || /فات بوم|انسويست|ستيفيا/.test(h.items) || (/وزن/.test(h.cat) && /فيرمنج/.test(h.items))) },
+  { key: "gain", label: "زيادة الوزن", words: ["زياده الوزن", "زياده وزن", "تخن", "اتخن", "تسمين", "نحافه", "نحيفه", "رفيعه", "weight gain", "gain"],
+    test: (o, h) => GAIN_RE.test(h.all) },
+  { key: "immunity", label: "المناعة", words: ["مناعه", "immunity", "immune", "دور برد"],
+    test: (o, h) => /مناعه/.test(h.title) || /سينويست/.test(h.items) || (h.list.length > 0 && h.list.every((n) => /اوركينتا|سينويست|نادو ايست/.test(n))) }
+];
+const GAIN_RE = /زياده الوزن|نحافه|فتح الشهيه|داجو ايست/;
+const OFFER_WORDS = ["عرض", "عروض", "العروض", "بالعروض", "اوفر", "اوفرات", "offer", "offers", "كورس", "كورسات"];
+
+function goalHay(o) {
+  const list = (o.products || []).map((it) => normAr(it.name)).filter(Boolean);
+  const title = normAr(o.name), cat = normAr(o.category), items = list.join(" | ");
+  return { list, title, cat, items, all: `${title} | ${items}` };
+}
+const goalButtons = () => `<div class="goal-btns">${GOALS.map((g) =>
+  `<button type="button" class="chip suggest-chip" data-goal="${g.key}">${esc(g.label)}</button>`).join("")}</div>`;
+
+async function showGoalOffers(key, asked = "") {
+  const g = GOALS.find((x) => x.key === key);
+  if (!g) return;
+  state.chat.push({ from: "user", html: esc(asked || `عروض ${g.label}`) });
+  const msg = { from: "bot", html: esc("ثواني بجيبلك أحدث العروض…") };
+  state.chat.push(msg);
+  renderChat();
+  try { await refreshOffers(); } catch (e) { console.warn("offers refresh failed, using saved copy", e); }
+  const list = visibleOffers().filter((o) => g.test(o, goalHay(o)));
+  msg.html = list.length
+    ? `<b>${esc(`عروض ${g.label} المتاحة دلوقتي (${list.length})`)}</b><ul class="goal-offers">${list.map((o) => {
+        const tt = calcTotals(o.products);
+        return `<li><a href="#/offer/${encodeURIComponent(o.id)}">${esc(offerTitle(o))}</a>
+          <span class="goal-price"><b>${esc(money(tt.totalOffer))}</b>${tt.totalPublic > tt.totalOffer ? ` <s>${esc(money(tt.totalPublic))}</s>` : ""}</span></li>`;
+      }).join("")}</ul>${esc("اضغطي على اسم العرض علشان تشوفي التفاصيل وتضيفيه للسلة.")}`
+    : `${esc(`مفيش عروض ${g.label} متاحة دلوقتي. تقدري تشوفي باقي العروض أو تكلّمينا واتساب.`)}`;
+  state.chatSuggestions = [Q_GOALS, ...BUILTIN_QS.filter((q) => q !== Q_GOALS)];
+  renderChat();
+}
+
+// بيرجّع { html, suggestions } أو null
+function builtinAnswer(q, pd, res) {
+  const nq = normAr(q);
+  const others = (cur) => [...BUILTIN_QS.filter((x) => x !== cur), ...res.suggestions.filter((x) => !BUILTIN_QS.includes(x))].slice(0, 4);
+  const exact = BUILTIN_QS.find((x) => normAr(x) === nq);
+  const named = pd && pd.intent; // سؤال عن منتج معيّن (تحذيرات، استخدام…) بيفضل لإجابة المنتج
+
+  // العروض حسب الهدف
+  const goal = GOALS.find((g) => hasAny(q, g.words));
+  const offersQ = exact === Q_GOALS || hasAny(q, OFFER_WORDS);
+  if (offersQ && !named && (exact === Q_GOALS || goal || !res.answer)) {
+    if (goal && exact !== Q_GOALS) return { goal: goal.key };
+    return { html: `${esc("اختاري الهدف وأنا أوريكي العروض المتاحة دلوقتي بأسعارها:")}${goalButtons()}`, suggestions: others(Q_GOALS) };
+  }
+  // إمتى هحس بالنتيجة (من غير اسم منتج؛ لو فيه منتج detailAnswer بيرد)
+  if (isResultsQ(q) && !(pd && pd.intent === "results")) {
+    return { html: `<b>${esc(RESULTS_LABEL)}</b><br>${nl2br(resultsText(null))}`, suggestions: others(Q_RESULTS) };
+  }
+  // نظام أكل (لو الأدمن كاتبة نصايح أكل للمنتج، إجابتها بتفضل)
+  const adminDiet = res.answer && res.answer.title === PRODUCT_INFO.find((i) => i.key === "dietTips").label;
+  if (isDietQ(q) && !adminDiet && (exact === Q_DIET || !named)) {
+    return {
+      html: `<b>${esc("نظام الأكل")}</b><br>${nl2br(DIET_TEXT)}<a class="btn btn-green btn-sm chat-wa" target="_blank" rel="noopener" href="https://wa.me/${waNumber(DIET_WA)}?text=${encodeURIComponent("أهلاً، عايزة متابعة ونصايح في نظام الأكل")}"><svg><use href="#i-wa"/></svg>${esc(`واتساب ${DIET_WA}`)}</a>`,
+      suggestions: others(Q_DIET)
+    };
+  }
+  return null;
+}
+
 function ask(text) {
   const q = String(text || "").trim().slice(0, 300);
   if (!q) return;
-  state.chat.push({ from: "user", html: esc(q) });
   let res = askAssistant(q, assistantFaqs(), visibleProducts());
   const pd = detailAnswer(q);
   // سؤال من الأسئلة اللي الأدمن كتبها بالظبط (ضغطة على سؤال مقترح) بيفضل بإجابة الأدمن
   const exactFaq = res.answer && normAr(res.answer.question) === normAr(q);
+  const bi = exactFaq ? null : builtinAnswer(q, pd, res);
+  if (bi && bi.goal) { showGoalOffers(bi.goal, q); return; }
+  state.chat.push({ from: "user", html: esc(q) });
+  if (bi) {
+    state.chat.push({ from: "bot", html: bi.html });
+    state.chatSuggestions = bi.suggestions;
+    renderChat();
+    return;
+  }
   if (pd && !exactFaq && (pd.intent || !res.answer)) {
     const more = res.suggestions.filter((s) => !pd.suggestions.includes(s));
     res = { answer: pd.answer, suggestions: [...pd.suggestions, ...more].slice(0, 4) };
@@ -1171,6 +1319,8 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
+  const goalBtn = e.target.closest("[data-goal]");
+  if (goalBtn) { showGoalOffers(goalBtn.dataset.goal); return; }
   const askBtn = e.target.closest("[data-ask]");
   if (askBtn) { ask(askBtn.dataset.ask); return; }
   const askProduct = e.target.closest("[data-ask-product]");
