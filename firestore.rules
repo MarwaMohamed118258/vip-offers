@@ -268,10 +268,11 @@ service cloud.firestore {
     // ---------- مراجعات المنتجات في المتجر (تقييم 1-5 + تعليق) ----------
     // moderators/{email بالحروف الصغيرة}: الأدمن بس بتضيف وتشيل. المشرف يقدر يقرا مستنده هو بس.
     // المشرف لازم يكون مأكّد إيميله (عشان محدش يعمل حساب بإيميل مشرف مش بتاعه)
+    // الدخول بجوجل = مأكّد (جوجل هي اللي بتثبت إن الإيميل بتاعه)
     function isModerator() {
       return request.auth != null
         && request.auth.token.email is string
-        && request.auth.token.email_verified == true
+        && (request.auth.token.email_verified == true || request.auth.token.firebase.sign_in_provider == "google.com")
         && exists(/databases/$(database)/documents/moderators/$(request.auth.token.email.lower()));
     }
     match /moderators/{email} {

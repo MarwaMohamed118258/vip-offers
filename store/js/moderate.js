@@ -9,7 +9,7 @@ import { STORE_STATUSES, STORE_DELIVERED } from "./store-shared.js";
 import { setOrderStatus } from "./store-orders.js";
 import {
   onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification,
-  sendPasswordResetEmail, signOut
+  sendPasswordResetEmail, signOut, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { esc, toMillis, num } from "./core.js";
 
@@ -21,6 +21,9 @@ const STR = {
     title: "Store moderation", signInFirst: "Sign in first", logout: "Sign out",
     email: "Email", password: "Password", signIn: "Sign in",
     firstTime: "First time? Create a password", forgot: "Forgot password",
+    google: "Sign in with Google", or: "or with email",
+    googleDomain: "Google sign-in isn't allowed on this site yet (authorized domains)",
+    googleOff: "Google sign-in isn't turned on yet. Use email for now.",
     verifyTitle: "Confirm your email",
     verifyText: "We sent a link to your email. Open it, then come back and tap “I confirmed”.",
     verifiedBtn: "I confirmed", resend: "Send the link again",
@@ -43,6 +46,9 @@ const STR = {
     title: "لوحة المشرفين", signInFirst: "سجّل دخول الأول", logout: "خروج",
     email: "الإيميل", password: "الباسورد", signIn: "دخول",
     firstTime: "أول مرة؟ اعمل باسورد", forgot: "نسيت الباسورد",
+    google: "الدخول بحساب جوجل", or: "أو بالإيميل",
+    googleDomain: "الدخول بجوجل لسه مش مسموح على الموقع ده (authorized domains)",
+    googleOff: "الدخول بجوجل لسه مش متفعّل. ادخل بالإيميل دلوقتي.",
     verifyTitle: "أكّد إيميلك",
     verifyText: "بعتنالك لينك على الإيميل. افتحه، وبعدين ارجع هنا واضغط «أكّدت».",
     verifiedBtn: "أكّدت", resend: "ابعت اللينك تاني",
@@ -129,9 +135,15 @@ onAuthStateChanged(auth, async (user) => {
   $("#logout").hidden = !user;
   $("#who").textContent = user ? user.email : t("signInFirst");
   if (!user) { show("login"); return; }
-  if (!user.emailVerified) { show("verify"); return; }
+  if (!(await isVerified(user))) { show("verify"); return; }
   start();
 });
+
+// مأكّد = الإيميل اتأكّد، أو داخل بجوجل (نفس الشرط اللي في firestore.rules)
+async function isVerified(user) {
+  if (user.emailVerified) return true;
+  try { return (await user.getIdTokenResult()).signInProvider === "google.com"; } catch { return false; }
+}
 
 function start() {
   // لو الإيميل مش في moderators (ومش الأدمن) القواعد بترفض الاستعلام ← شاشة «مفيش صلاحية»
@@ -326,6 +338,30 @@ $("#signup").addEventListener("click", async (e) => {
   } catch (err) { msg($("#login-msg"), authErr(err)); }
   finally { btn.disabled = false; }
 });
+
+// ---------- الدخول بجوجل ----------
+function googleErr(e) {
+  const c = e?.code || "";
+  if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled") return "";
+  if (c === "auth/unauthorized-domain") return t("googleDomain");
+  if (c === "auth/operation-not-allowed") return t("googleOff");
+  if (c === "auth/too-many-requests") return t("tooMany");
+  return t("failed");
+}
+$("#google").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  btn.disabled = true; msg($("#google-msg"), "");
+  try { await signInWithPopup(auth, provider); }
+  catch (err) {
+    // المتصفح منع النافذة ← نروح لصفحة جوجل ونرجع
+    if (err?.code === "auth/popup-blocked") { try { await signInWithRedirect(auth, provider); return; } catch (e2) { err = e2; } }
+    console.warn(err);
+    msg($("#google-msg"), googleErr(err));
+  } finally { btn.disabled = false; }
+});
+getRedirectResult(auth).catch((err) => { console.warn(err); msg($("#google-msg"), googleErr(err)); });
 
 $("#reset").addEventListener("click", async () => {
   const { email } = creds();

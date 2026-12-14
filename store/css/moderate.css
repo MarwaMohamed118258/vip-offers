@@ -23,3 +23,8 @@
 #orders { display: grid; gap: 10px; }
 #orders .status-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 #orders .addr { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.mod-google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 700; }
+.mod-google:disabled { opacity: .6; }
+.mod-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--muted); font-size: 14px; }
+.mod-or::before, .mod-or::after { content: ""; flex: 1; height: 1px; background: #e3e3e3; }
+#google-msg { margin: 8px 0 0; text-align: center; }
