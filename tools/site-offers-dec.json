@@ -1,2481 +1,2785 @@
 {
-  "source": "https://www.parishiapharma.com/products.json (saved as tools/site-raw-p1.json)",
-  "builtAt": "2026-12-09T20:30:16.944Z",
-  "offers": [
+ "source": "https://www.parishiapharma.com/products.json (saved as tools/site-raw-p1.json, 2026-12-14)",
+ "builtAt": "2026-12-14T16:12:50.301Z",
+ "offers": [
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض التغذية والكثافة",
+   "titleEn": "Nourish & Density Offer",
+   "siteTitle": "عرض التغذية والكثافة",
+   "url": "https://www.parishiapharma.com/products/2-hairskino-1-hair-lotion",
+   "siteDetails": "احصلي على عبوتين من Hairskino + عبوة Parishia Star Hair Lotion هدية مجانية بسعر 740 جنيه بدلًا من 1240 جنيه، مع توصيل مجاني للطلبات فوق 700 جنيه.",
+   "items": [
     {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض رحلة زيادة الوزن الثاني",
-      "url": "https://www.parishiapharma.com/products/عرض-رحلة-زيادة-الوزن-الثاني",
-      "siteDetails": "احصل على 4 عبوات من DajoEast بسعر 660 جنيه بدلًا من 880 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
-      "items": [
-        {
-          "name": "داجو إيست",
-          "qty": 4,
-          "publicPrice": 220,
-          "offerPrice": 165,
-          "productId": "EQuqFCDorP6Y2MU5bxbD",
-          "nameEn": "DajoEast"
-        }
-      ],
-      "totalPublic": 880,
-      "siteCompareAt": 880,
-      "totalOffer": 660,
-      "discount": 25,
-      "notes": [
-        "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)",
-        "فيه علبة هدية — محسوبة ضمن الكمية"
-      ]
+     "name": "هيرسكينو",
+     "qty": 2,
+     "publicPrice": 370,
+     "offerPrice": 221,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
     },
     {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض رحلة زيادة الوزن الاول",
-      "url": "https://www.parishiapharma.com/products/عرض-رحلة-زيادة-الوزن-الاول",
-      "siteDetails": "احصل على 4 عبوات من DajoEast بسعر 660 جنيه بدلًا من 880 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
-      "items": [
-        {
-          "name": "داجو إيست",
-          "qty": 4,
-          "publicPrice": 220,
-          "offerPrice": 165,
-          "productId": "EQuqFCDorP6Y2MU5bxbD",
-          "nameEn": "DajoEast"
-        }
-      ],
-      "totalPublic": 880,
-      "siteCompareAt": 880,
-      "totalOffer": 660,
-      "discount": 25,
-      "notes": [
-        "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)",
-        "فيه علبة هدية — محسوبة ضمن الكمية"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض التكميم المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-التكميم-المتكامل",
-      "siteDetails": "احصل على عرض التكميم المتكامل اللي بيضم 2 عبوة ProDajo Isolate + 1 عبوة Orcinta + 1 عبوة Firming Gel + 1 عبوة HairSkinO بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "برودجو أيزوليت شوكولاتة",
-          "qty": 1,
-          "publicPrice": 1300,
-          "offerPrice": 976,
-          "productId": "lZAP5qC3oVQvUrFe5soO",
-          "nameEn": "Prodajo Isolate Chocolate"
-        },
-        {
-          "name": "برودجو أيزوليت فانيليا",
-          "qty": 1,
-          "publicPrice": 1300,
-          "offerPrice": 976,
-          "productId": "yzlhxvDrv46WLIqLJTSg",
-          "nameEn": "Prodajo Isolate Vanilla"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 248,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        },
-        {
-          "name": "فيرمنج جل",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 187,
-          "productId": "VVvx5OqJ8EEz3jP3gnBG",
-          "nameEn": "Firming Gel"
-        },
-        {
-          "name": "هيرسكينو",
-          "qty": 1,
-          "publicPrice": 370,
-          "offerPrice": 278,
-          "productId": "6hY32sXRp9AIpnXyHcT8",
-          "nameEn": "Hairskino"
-        }
-      ],
-      "totalPublic": 3550,
-      "siteCompareAt": 3550,
-      "totalOffer": 2665,
-      "discount": 25,
-      "notes": [
-        "نكهة ProDajo باختيار العميل على الموقع — اتحطت شوكولاتة + فانيليا"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض النحافة المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-النحافة-المتكامل",
-      "siteDetails": "احصلي على عرض النحافة المتكامل اللي بيضم 3 عبوات DajoEast + 2 عبوة Curvy East + 1 عبوة Lips & Cheeks Plumper بخصم 25% وشحن مجاني.",
-      "items": [
-        {
-          "name": "داجو إيست",
-          "qty": 3,
-          "publicPrice": 220,
-          "offerPrice": 165,
-          "offerTotal": 496,
-          "productId": "EQuqFCDorP6Y2MU5bxbD",
-          "nameEn": "DajoEast"
-        },
-        {
-          "name": "كيرفي إيست",
-          "qty": 2,
-          "publicPrice": 360,
-          "offerPrice": 271,
-          "offerTotal": 541,
-          "productId": "QdWqqxWWHRIg92VFVO2b",
-          "nameEn": "Curvy East"
-        },
-        {
-          "name": "بلامبر الشفايف والخدود",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "wC1KDZP0adwzmFrdJfwf",
-          "nameEn": "Lip & Cheeks Plumper"
-        }
-      ],
-      "totalPublic": 1630,
-      "siteCompareAt": 1630,
-      "totalOffer": 1225,
-      "discount": 25,
-      "notes": [
-        "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض التخسيس المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-التخسيس-المتكامل",
-      "siteDetails": "احصل على عرض التخسيس المتكامل اللي بيضم 2 عبوة Fat Boom + 1 عبوة Insuest + 1 عبوة Parishia Stivia + 1 عبوة Firming Gel بخصم 25% وشحن مجاني.",
-      "items": [
-        {
-          "name": "فات بوم",
-          "qty": 2,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "9KLm1eMOT91lIL25cHVy",
-          "nameEn": "Fat Boom"
-        },
-        {
-          "name": "إنسويست",
-          "qty": 1,
-          "publicPrice": 390,
-          "offerPrice": 293,
-          "productId": "NrE65nmJbWjiT2Nzk1aR",
-          "nameEn": "Insuest"
-        },
-        {
-          "name": "ستيفيا",
-          "qty": 1,
-          "publicPrice": 150,
-          "offerPrice": 113,
-          "productId": "24GeKU710OCAw4pdGGE8",
-          "nameEn": "Stevia"
-        },
-        {
-          "name": "فيرمنج جل",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "VVvx5OqJ8EEz3jP3gnBG",
-          "nameEn": "Firming Gel"
-        }
-      ],
-      "totalPublic": 1490,
-      "siteCompareAt": 1490,
-      "totalOffer": 1120,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض الطاقة",
-      "url": "https://www.parishiapharma.com/products/عرض-الطاقة",
-      "siteDetails": "احصل على عرض الطاقة اللي بيضم 1 TurboCita Coffee + 1 TurboCita Lemon + 1 TurboCita Red Apple بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "توربوسيتا قهوة",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 264,
-          "productId": "VsAO3P9VSGWSThK3A3pL",
-          "nameEn": "Turbocita Coffee"
-        },
-        {
-          "name": "توربوسيتا ليمون",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "ZznScqMInp9NY4PJFUml",
-          "nameEn": "Turbocita Lemon"
-        },
-        {
-          "name": "توربوسيتا تفاح",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "PynVNRr5RsYr13M63JZp",
-          "nameEn": "Turbocita Apple"
-        }
-      ],
-      "totalPublic": 1050,
-      "siteCompareAt": 1050,
-      "totalOffer": 790,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "بشرة",
-      "title": "عرض البشرة المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-البشرة-المتكامل",
-      "siteDetails": "احصلي على عرض البشرة المتكامل اللي بيضم 1 Facial Cleanser + 1 whitening Serum + 1 Whitening Cream + 1 Moisturizer Water Gel + 1 Lips & Cheeks Plumper بخصم 25% وشحن مجاني.",
-      "items": [
-        {
-          "name": "غسول الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "ZTBwlDaq7gnhzi1bg72I",
-          "nameEn": "Facial Cleanser"
-        },
-        {
-          "name": "سيرم الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "2mTpw3ES0EeOgiFmU2Ew",
-          "nameEn": "Whitening Serum"
-        },
-        {
-          "name": "كريم التفتيح",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 301,
-          "productId": "u2D10MU5MUoA4EaWH5vj",
-          "nameEn": "Whitening Cream"
-        },
-        {
-          "name": "مرطب Water Gel",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 225,
-          "productId": "f8C8VYKYyQfQtm6K3Zcj",
-          "nameEn": "Moisturizer Water Gel"
-        },
-        {
-          "name": "بلامبر الشفايف والخدود",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "wC1KDZP0adwzmFrdJfwf",
-          "nameEn": "Lip & Cheeks Plumper"
-        }
-      ],
-      "totalPublic": 1650,
-      "siteCompareAt": 1650,
-      "totalOffer": 1240,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر",
-      "title": "عرض الشعر المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-الشعر-المتكامل",
-      "siteDetails": "احصلي على عرض الشعر المتكامل اللي بيضم 1 Hair Lotion + 1 HairSkinO + 1 Hair Serum + 1 Hair Shampoo + 1 Lashes Serum + 1 Leave-In Conditioner بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "لوشن الشعر",
-          "qty": 1,
-          "publicPrice": 500,
-          "offerPrice": 383,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        },
-        {
-          "name": "هيرسكينو",
-          "qty": 1,
-          "publicPrice": 370,
-          "offerPrice": 283,
-          "productId": "6hY32sXRp9AIpnXyHcT8",
-          "nameEn": "Hairskino"
-        },
-        {
-          "name": "سيرم الشعر",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 306,
-          "productId": "6eO0qbU8dNQqW5wCZqKZ",
-          "nameEn": "Hair Serum"
-        },
-        {
-          "name": "شامبو الشعر",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 268,
-          "productId": "89LEjYZ4D8YaNh0eTUG2",
-          "nameEn": "Hair Shampoo"
-        },
-        {
-          "name": "سيرم الرموش",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 230,
-          "productId": "fG8yrL5Lw5uB62IgaJSW",
-          "nameEn": "Lashes Serum"
-        },
-        {
-          "name": "ليف إن",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 230,
-          "productId": "iTETcWfnHBXBlceYeie6",
-          "nameEn": "Leave-In Conditioner"
-        }
-      ],
-      "totalPublic": 2220,
-      "siteCompareAt": 2270,
-      "totalOffer": 1700,
-      "discount": 23,
-      "notes": [
-        "⚠️ مجموع أسعار الجمهور للمنتجات 2220 بينما السعر قبل الخصم على الموقع 2270"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض المناعة المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-المناعة-المتكامل",
-      "siteDetails": "احصل على عرض المناعة المتكامل اللي بيضم 1 عبوة Sinuest + 1 عبوة Nadoest + 1 عبوة Orcinta بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "سينويست",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 248,
-          "productId": "pXmr7sCEiHKCJ2SSGbEK",
-          "nameEn": "Sinuest"
-        },
-        {
-          "name": "نادو إيست",
-          "qty": 1,
-          "publicPrice": 680,
-          "offerPrice": 510,
-          "productId": "8z1jmNFulqSkOVSFMLSR",
-          "nameEn": "Nado East"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 247,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        }
-      ],
-      "totalPublic": 1340,
-      "siteCompareAt": 1340,
-      "totalOffer": 1005,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض الأداء والقوة للسيدات والرجال",
-      "url": "https://www.parishiapharma.com/products/عرض-الأداء-والقوة-للسيدات-والرجال",
-      "siteDetails": "احصل على عرض الأداء والقوة للسيدات والرجال اللي بيضم 2 عبوة Hammer He + 2 عبوة Hammer She بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "هامر هي",
-          "qty": 2,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "D6sbqgWPIvH4QDppuW0I",
-          "nameEn": "Hammer He"
-        },
-        {
-          "name": "هامر شي",
-          "qty": 2,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "aKb8AHlX75V2PwJ6uDbJ",
-          "nameEn": "Hammer She"
-        }
-      ],
-      "totalPublic": 1600,
-      "siteCompareAt": 1600,
-      "totalOffer": 1200,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "أطفال",
-      "title": "عرض الأطفال المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-الأطفال-المتكامل",
-      "siteDetails": "احصلي على عرض الأطفال المتكامل اللي بيضم 1 Tamima Shower Gel + 1 Tamima Hair Cream + 1 Tamima Hair Shampoo + 1 Tamima Skin Moisturizer بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "شاور جل تميمة",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "zCTzTimyZRTHUqmX4X3x",
-          "nameEn": "Tamima Kids Shower Gel"
-        },
-        {
-          "name": "كريم شعر تميمة",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 226,
-          "productId": "oA29xMhmkHtxQ1Y8nSqi",
-          "nameEn": "Tamima Kids Hair Cream"
-        },
-        {
-          "name": "شامبو تميمة للأطفال",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "ti7KkYxuwEYj41O907qT",
-          "nameEn": "Tamima Kids Hair Shampoo"
-        },
-        {
-          "name": "مرطب بشرة تميمة",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "2WYvppFc52DdCzjsqEEW",
-          "nameEn": "Tamima Kids Skin Moisturizer"
-        }
-      ],
-      "totalPublic": 1050,
-      "siteCompareAt": 1050,
-      "totalOffer": 790,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض بداية صحية",
-      "url": "https://www.parishiapharma.com/products/عرض-بداية-صحية",
-      "siteDetails": "احصل على عرض التحكم في السكريات اللي بيضم 2 عبوة Insuest + 1 عبوة Parishia Stivia بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "إنسويست",
-          "qty": 2,
-          "publicPrice": 390,
-          "offerPrice": 294,
-          "offerTotal": 587,
-          "productId": "NrE65nmJbWjiT2Nzk1aR",
-          "nameEn": "Insuest"
-        },
-        {
-          "name": "ستيفيا",
-          "qty": 1,
-          "publicPrice": 150,
-          "offerPrice": 113,
-          "productId": "24GeKU710OCAw4pdGGE8",
-          "nameEn": "Stevia"
-        }
-      ],
-      "totalPublic": 930,
-      "siteCompareAt": 930,
-      "totalOffer": 700,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض القوام المتناسق",
-      "url": "https://www.parishiapharma.com/products/عرض-القوام-المتناسق",
-      "siteDetails": "احصل على عرض التخسيس وشد الجسم اللي بيضم 2 عبوة Fat Boom + 1 عبوة Firming Gel بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "فات بوم",
-          "qty": 2,
-          "publicPrice": 350,
-          "offerPrice": 264,
-          "offerTotal": 527,
-          "productId": "9KLm1eMOT91lIL25cHVy",
-          "nameEn": "Fat Boom"
-        },
-        {
-          "name": "فيرمنج جل",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "VVvx5OqJ8EEz3jP3gnBG",
-          "nameEn": "Firming Gel"
-        }
-      ],
-      "totalPublic": 950,
-      "siteCompareAt": 950,
-      "totalOffer": 715,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر وبشرة",
-      "title": "عرض الشعر والبشرة المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-الشعر-والبشرة-المتكامل",
-      "siteDetails": "احصلي على عرض الشعر والبشرة المتكامل اللي بيضم 1 Facial Cleanser + 1 whitening Serum + 1 Whitening Cream + 1 Hair Lotion + 1 Hair Serum + 1 Anti-Dandruff Shampoo بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "غسول الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "ZTBwlDaq7gnhzi1bg72I",
-          "nameEn": "Facial Cleanser"
-        },
-        {
-          "name": "سيرم الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 262,
-          "productId": "2mTpw3ES0EeOgiFmU2Ew",
-          "nameEn": "Whitening Serum"
-        },
-        {
-          "name": "كريم التفتيح",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "u2D10MU5MUoA4EaWH5vj",
-          "nameEn": "Whitening Cream"
-        },
-        {
-          "name": "لوشن الشعر",
-          "qty": 1,
-          "publicPrice": 500,
-          "offerPrice": 375,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        },
-        {
-          "name": "سيرم الشعر",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "6eO0qbU8dNQqW5wCZqKZ",
-          "nameEn": "Hair Serum"
-        },
-        {
-          "name": "شامبو القشرة",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "unnCiCOvVUfNOyT8FhEG",
-          "nameEn": "Anti-Dandruff Shampoo"
-        }
-      ],
-      "totalPublic": 2400,
-      "siteCompareAt": 2400,
-      "totalOffer": 1800,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض جمالك المتكامل",
-      "url": "https://www.parishiapharma.com/products/عرض-جمالك-المتكامل",
-      "siteDetails": "احصلي على عرض الأنوثة والجمال اللي بيضم 2 عبوة Curvy East + 1 عبوة Parishia Star Lips & Cheeks Plumper بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "كيرفي إيست",
-          "qty": 2,
-          "publicPrice": 360,
-          "offerPrice": 271,
-          "productId": "QdWqqxWWHRIg92VFVO2b",
-          "nameEn": "Curvy East"
-        },
-        {
-          "name": "بلامبر الشفايف والخدود",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "wC1KDZP0adwzmFrdJfwf",
-          "nameEn": "Lip & Cheeks Plumper"
-        }
-      ],
-      "totalPublic": 970,
-      "siteCompareAt": 970,
-      "totalOffer": 730,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض رحلة زيادة الوزن الثالث",
-      "url": "https://www.parishiapharma.com/products/عرض-رحلة-زيادة-الوزن",
-      "siteDetails": "احصل على 4 عبوات من DajoEast بسعر 660 جنيه بدلًا من 880 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
-      "items": [
-        {
-          "name": "داجو إيست",
-          "qty": 4,
-          "publicPrice": 220,
-          "offerPrice": 165,
-          "productId": "EQuqFCDorP6Y2MU5bxbD",
-          "nameEn": "DajoEast"
-        }
-      ],
-      "totalPublic": 880,
-      "siteCompareAt": 880,
-      "totalOffer": 660,
-      "discount": 25,
-      "notes": [
-        "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)",
-        "فيه علبة هدية — محسوبة ضمن الكمية"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض الحيوية اليومية",
-      "url": "https://www.parishiapharma.com/products/عرض-الحيوية-اليومية",
-      "siteDetails": "احصل على عرض الطاقة والترطيب اللي بيضم 2 عبوة TurboCita Coffee + 1 عبوة TurboCita بطعم التفاح أو الليمون بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
-      "items": [
-        {
-          "name": "توربوسيتا قهوة",
-          "qty": 2,
-          "publicPrice": 350,
-          "offerPrice": 264,
-          "offerTotal": 527,
-          "productId": "VsAO3P9VSGWSThK3A3pL",
-          "nameEn": "Turbocita Coffee"
-        },
-        {
-          "name": "توربوسيتا تفاح",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "PynVNRr5RsYr13M63JZp",
-          "nameEn": "Turbocita Apple"
-        }
-      ],
-      "totalPublic": 1050,
-      "siteCompareAt": 1050,
-      "totalOffer": 790,
-      "discount": 25,
-      "notes": [
-        "التوربوسيتا التالتة تفاح أو ليمون باختيار العميل — اتحطت تفاح"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر",
-      "title": "عرض القوة من الجذور",
-      "url": "https://www.parishiapharma.com/products/عرض-القوة-من-الجذور",
-      "siteDetails": "احصلي على 2 عبوة Hairskino و1 عبوة Parishia Star Hair Lotion بسعر 930 جنيه بدلًا من 1240 جنيه.",
-      "items": [
-        {
-          "name": "هيرسكينو",
-          "qty": 2,
-          "publicPrice": 370,
-          "offerPrice": 278,
-          "offerTotal": 555,
-          "productId": "6hY32sXRp9AIpnXyHcT8",
-          "nameEn": "Hairskino"
-        },
-        {
-          "name": "لوشن الشعر",
-          "qty": 1,
-          "publicPrice": 500,
-          "offerPrice": 375,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        }
-      ],
-      "totalPublic": 1240,
-      "siteCompareAt": 1240,
-      "totalOffer": 930,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض استعادة النعومة",
-      "url": "https://www.parishiapharma.com/products/عرض-استعادة-النعومة",
-      "siteDetails": "احصلي على 3 عبوات من Firming Gel بسعر 565 جنيه بدلًا من 750 جنيه، عند شراء عبوتين والعبوة الثالثة هدية.",
-      "items": [
-        {
-          "name": "فيرمنج جل",
-          "qty": 3,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "offerTotal": 565,
-          "productId": "VVvx5OqJ8EEz3jP3gnBG",
-          "nameEn": "Firming Gel"
-        }
-      ],
-      "totalPublic": 750,
-      "siteCompareAt": 750,
-      "totalOffer": 565,
-      "discount": 25,
-      "notes": [
-        "فيه علبة هدية — محسوبة ضمن الكمية"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض التوازن الحلو",
-      "url": "https://www.parishiapharma.com/products/عرض-التوازن-الحلو",
-      "siteDetails": "احصل على 4 عبوات من Parishia Stivia بسعر 450 جنيه بدلًا من 600 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
-      "items": [
-        {
-          "name": "ستيفيا",
-          "qty": 4,
-          "publicPrice": 150,
-          "offerPrice": 113,
-          "offerTotal": 450,
-          "productId": "24GeKU710OCAw4pdGGE8",
-          "nameEn": "Stevia"
-        }
-      ],
-      "totalPublic": 600,
-      "siteCompareAt": 600,
-      "totalOffer": 450,
-      "discount": 25,
-      "notes": [
-        "فيه علبة هدية — محسوبة ضمن الكمية"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر",
-      "title": "عرض تناغم الشعر",
-      "url": "https://www.parishiapharma.com/products/عرض-تناغم-الشعر",
-      "siteDetails": "احصلي على 1 عبوة Hair Lotion و1 عبوة Hair Serum و1 عبوة Anti-Dandruff Hair Shampoo بسعر 975 جنيه بدلًا من 1300 جنيه.",
-      "items": [
-        {
-          "name": "لوشن الشعر",
-          "qty": 1,
-          "publicPrice": 500,
-          "offerPrice": 375,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        },
-        {
-          "name": "سيرم الشعر",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "6eO0qbU8dNQqW5wCZqKZ",
-          "nameEn": "Hair Serum"
-        },
-        {
-          "name": "شامبو القشرة",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "unnCiCOvVUfNOyT8FhEG",
-          "nameEn": "Anti-Dandruff Shampoo"
-        }
-      ],
-      "totalPublic": 1300,
-      "siteCompareAt": 1300,
-      "totalOffer": 975,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر",
-      "title": "عرض رحلة الكثافة",
-      "url": "https://www.parishiapharma.com/products/عرض-رحلة-الكثافة",
-      "siteDetails": "احصلي على عرض رحلة الكثافة، 2 عبوة من Parishia Star Hair Lotion + 1 عبوة من Hairskino بسعر 1030 جنيه بدلًا من 1370 جنيه.",
-      "items": [
-        {
-          "name": "لوشن الشعر",
-          "qty": 2,
-          "publicPrice": 500,
-          "offerPrice": 376,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        },
-        {
-          "name": "هيرسكينو",
-          "qty": 1,
-          "publicPrice": 370,
-          "offerPrice": 278,
-          "productId": "6hY32sXRp9AIpnXyHcT8",
-          "nameEn": "Hairskino"
-        }
-      ],
-      "totalPublic": 1370,
-      "siteCompareAt": 1370,
-      "totalOffer": 1030,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "بشرة",
-      "title": "عرض النضارة المتكاملة",
-      "url": "https://www.parishiapharma.com/products/عرض-النضارة-المتكاملة",
-      "siteDetails": "احصلي على 1 عبوة whitening Serum و1 عبوة Facial Cleanser و1 عبوة Moisturizer Water Gel بسعر 750 جنيه بدلًا من 1000 جنيه.",
-      "items": [
-        {
-          "name": "سيرم الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "2mTpw3ES0EeOgiFmU2Ew",
-          "nameEn": "Whitening Serum"
-        },
-        {
-          "name": "غسول الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 262,
-          "productId": "ZTBwlDaq7gnhzi1bg72I",
-          "nameEn": "Facial Cleanser"
-        },
-        {
-          "name": "مرطب Water Gel",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 225,
-          "productId": "f8C8VYKYyQfQtm6K3Zcj",
-          "nameEn": "Moisturizer Water Gel"
-        }
-      ],
-      "totalPublic": 1000,
-      "siteCompareAt": 1000,
-      "totalOffer": 750,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "بشرة",
-      "title": "عرض سر الإشراق",
-      "url": "https://www.parishiapharma.com/products/عرض-سر-الإشراق",
-      "siteDetails": "احصلي على 1 عبوة whitening Serum و1 عبوة Facial Cleanser و1 عبوة Whitening Cream بسعر 825 جنيه بدلًا من 1100 جنيه.",
-      "items": [
-        {
-          "name": "سيرم الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "2mTpw3ES0EeOgiFmU2Ew",
-          "nameEn": "Whitening Serum"
-        },
-        {
-          "name": "غسول الوجه",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 262,
-          "productId": "ZTBwlDaq7gnhzi1bg72I",
-          "nameEn": "Facial Cleanser"
-        },
-        {
-          "name": "كريم التفتيح",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "u2D10MU5MUoA4EaWH5vj",
-          "nameEn": "Whitening Cream"
-        }
-      ],
-      "totalPublic": 1100,
-      "siteCompareAt": 1100,
-      "totalOffer": 825,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر",
-      "title": "عرض تاج الحرير",
-      "url": "https://www.parishiapharma.com/products/عرض-تاج-الحرير",
-      "siteDetails": "احصلي على 1 عبوة Hair Lotion و1 عبوة Hair Serum و1 عبوة Hair Shampoo بسعر 940 جنيه بدلًا من 1250 جنيه.",
-      "items": [
-        {
-          "name": "لوشن الشعر",
-          "qty": 1,
-          "publicPrice": 500,
-          "offerPrice": 376,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        },
-        {
-          "name": "سيرم الشعر",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 301,
-          "productId": "6eO0qbU8dNQqW5wCZqKZ",
-          "nameEn": "Hair Serum"
-        },
-        {
-          "name": "شامبو الشعر",
-          "qty": 1,
-          "publicPrice": 350,
-          "offerPrice": 263,
-          "productId": "89LEjYZ4D8YaNh0eTUG2",
-          "nameEn": "Hair Shampoo"
-        }
-      ],
-      "totalPublic": 1250,
-      "siteCompareAt": 1250,
-      "totalOffer": 940,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر وبشرة",
-      "title": "عرض لمسات الجمال",
-      "url": "https://www.parishiapharma.com/products/عرض-لمسات-الجمال",
-      "siteDetails": "احصلي على 1 عبوة Lashes Serum و1 عبوة Lips & Cheeks Plumper و1 عبوة Moisturizer Water Gel بسعر 640 جنيه بدلًا من 850 جنيه.",
-      "items": [
-        {
-          "name": "سيرم الرموش",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 226,
-          "productId": "fG8yrL5Lw5uB62IgaJSW",
-          "nameEn": "Lashes Serum"
-        },
-        {
-          "name": "بلامبر الشفايف والخدود",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "wC1KDZP0adwzmFrdJfwf",
-          "nameEn": "Lip & Cheeks Plumper"
-        },
-        {
-          "name": "مرطب Water Gel",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 226,
-          "productId": "f8C8VYKYyQfQtm6K3Zcj",
-          "nameEn": "Moisturizer Water Gel"
-        }
-      ],
-      "totalPublic": 850,
-      "siteCompareAt": 850,
-      "totalOffer": 640,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض الأنوثة المتجددة",
-      "url": "https://www.parishiapharma.com/products/عرض-الأنوثة-المتجددة",
-      "siteDetails": "احصلي على 2 عبوة Hammer She و1 عبوة Orcinta بسعر 850 جنيه بدلًا من 1130 جنيه.",
-      "items": [
-        {
-          "name": "هامر شي",
-          "qty": 2,
-          "publicPrice": 400,
-          "offerPrice": 301,
-          "productId": "aKb8AHlX75V2PwJ6uDbJ",
-          "nameEn": "Hammer She"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 248,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        }
-      ],
-      "totalPublic": 1130,
-      "siteCompareAt": 1130,
-      "totalOffer": 850,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض القوة المتجددة",
-      "url": "https://www.parishiapharma.com/products/عرض-القوة-المتجددة",
-      "siteDetails": "احصل على 2 عبوة Hammer He و1 عبوة Orcinta بسعر 850 جنيه بدلًا من 1130 جنيه.",
-      "items": [
-        {
-          "name": "هامر هي",
-          "qty": 2,
-          "publicPrice": 400,
-          "offerPrice": 301,
-          "productId": "D6sbqgWPIvH4QDppuW0I",
-          "nameEn": "Hammer He"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 248,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        }
-      ],
-      "totalPublic": 1130,
-      "siteCompareAt": 1130,
-      "totalOffer": 850,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "بشرة",
-      "title": "عرض العناية بالعضلات",
-      "url": "https://www.parishiapharma.com/products/عرض-العناية-بالعضلات",
-      "siteDetails": "احصل على 3 عبوات من Parishia Star Massage Gel بسعر 565 جنيه بدلًا من 750 جنيه، عند شراء عبوتين والحصول على العبوة الثالثة ضمن العرض.",
-      "items": [
-        {
-          "name": "مساج جل سم النحل",
-          "qty": 3,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "offerTotal": 565,
-          "productId": "l2ghKIdkwweRucShDLR7",
-          "nameEn": "Bee Venom Massage Gel"
-        }
-      ],
-      "totalPublic": 750,
-      "siteCompareAt": 750,
-      "totalOffer": 565,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر وبشرة",
-      "title": "عرض الجمال والحماية",
-      "url": "https://www.parishiapharma.com/products/عرض-الجمال-والحماية",
-      "siteDetails": "احصلي على 1 عبوة Lashes Serum و1 عبوة Lips & Cheeks Plumper و1 عبوة Sunscreen Gel بسعر 715 جنيه بدلًا من 950 جنيه.",
-      "items": [
-        {
-          "name": "سيرم الرموش",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 226,
-          "productId": "fG8yrL5Lw5uB62IgaJSW",
-          "nameEn": "Lashes Serum"
-        },
-        {
-          "name": "بلامبر الشفايف والخدود",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "wC1KDZP0adwzmFrdJfwf",
-          "nameEn": "Lip & Cheeks Plumper"
-        },
-        {
-          "name": "صن سكرين SPF 50",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 301,
-          "productId": "nXT0yDjVVLnfk8yRby6F",
-          "nameEn": "Sunscreen SPF 50"
-        }
-      ],
-      "totalPublic": 950,
-      "siteCompareAt": 950,
-      "totalOffer": 715,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "بشرة",
-      "title": "عرض العناية المتكاملة بالبشرة",
-      "url": "https://www.parishiapharma.com/products/عرض-العناية-المتكاملة-بالبشرة",
-      "siteDetails": "عدد 1 Parishia Star Roll-On Deodorant.\nعدد 1 Parishia Star Whitening Cream.\nعدد 1 Parishia Star Moisturizer Water Gel.",
-      "items": [
-        {
-          "name": "رول أون",
-          "qty": 1,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "productId": "cv5U2QyA9bP2MQCbOxf3",
-          "nameEn": "Whitening Roll-On"
-        },
-        {
-          "name": "كريم التفتيح",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 301,
-          "productId": "u2D10MU5MUoA4EaWH5vj",
-          "nameEn": "Whitening Cream"
-        },
-        {
-          "name": "مرطب Water Gel",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 226,
-          "productId": "f8C8VYKYyQfQtm6K3Zcj",
-          "nameEn": "Moisturizer Water Gel"
-        }
-      ],
-      "totalPublic": 950,
-      "siteCompareAt": 950,
-      "totalOffer": 715,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض تجديد الحيوية",
-      "url": "https://www.parishiapharma.com/products/عرض-تجديد-الحيوية",
-      "siteDetails": "احصلي على 1 عبوة Nadoeast و1 عبوة Orcinta و1 عبوة Hairskino بسعر 1035 جنيه بدلًا من 1380 جنيه.",
-      "items": [
-        {
-          "name": "نادو إيست",
-          "qty": 1,
-          "publicPrice": 680,
-          "offerPrice": 510,
-          "productId": "8z1jmNFulqSkOVSFMLSR",
-          "nameEn": "Nado East"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 248,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        },
-        {
-          "name": "هيرسكينو",
-          "qty": 1,
-          "publicPrice": 370,
-          "offerPrice": 277,
-          "productId": "6hY32sXRp9AIpnXyHcT8",
-          "nameEn": "Hairskino"
-        }
-      ],
-      "totalPublic": 1380,
-      "siteCompareAt": 1380,
-      "totalOffer": 1035,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض العناية الثلاثية",
-      "url": "https://www.parishiapharma.com/products/عرض-العناية-الثلاثية",
-      "siteDetails": "احصل على 1 عبوة Prodajo Isolate و1 عبوة Hairskino و1 عبوة Orcinta بسعر 1500 جنيه بدلًا من 2000 جنيه.",
-      "items": [
-        {
-          "name": "برودجو أيزوليت شوكولاتة",
-          "qty": 1,
-          "publicPrice": 1300,
-          "offerPrice": 975,
-          "productId": "lZAP5qC3oVQvUrFe5soO",
-          "nameEn": "Prodajo Isolate Chocolate"
-        },
-        {
-          "name": "هيرسكينو",
-          "qty": 1,
-          "publicPrice": 370,
-          "offerPrice": 278,
-          "productId": "6hY32sXRp9AIpnXyHcT8",
-          "nameEn": "Hairskino"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 247,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        }
-      ],
-      "totalPublic": 2000,
-      "siteCompareAt": 2000,
-      "totalOffer": 1500,
-      "discount": 25,
-      "notes": [
-        "نكهة ProDajo باختيار العميل على الموقع — اتحطت شوكولاتة"
-      ]
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر وبشرة",
-      "title": "عرض العناية بالشفاه والرموش",
-      "url": "https://www.parishiapharma.com/products/عرض-العناية-بالشفاه-والرموش",
-      "siteDetails": "عدد 2 Parishia Star Lips & Cheeks Plumper + عدد 1 Parishia Star Lashes Serum.",
-      "items": [
-        {
-          "name": "بلامبر الشفايف والخدود",
-          "qty": 2,
-          "publicPrice": 250,
-          "offerPrice": 188,
-          "offerTotal": 375,
-          "productId": "wC1KDZP0adwzmFrdJfwf",
-          "nameEn": "Lip & Cheeks Plumper"
-        },
-        {
-          "name": "سيرم الرموش",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 225,
-          "productId": "fG8yrL5Lw5uB62IgaJSW",
-          "nameEn": "Lashes Serum"
-        }
-      ],
-      "totalPublic": 800,
-      "siteCompareAt": 800,
-      "totalOffer": 600,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "مكملات غذائية",
-      "title": "عرض دعم المناعة والتنفس",
-      "url": "https://www.parishiapharma.com/products/عرض-دعم-المناعة-والتنفس",
-      "siteDetails": "عدد 2 سينوايست + عدد 1 أوركينتا.",
-      "items": [
-        {
-          "name": "سينويست",
-          "qty": 2,
-          "publicPrice": 330,
-          "offerPrice": 249,
-          "offerTotal": 497,
-          "productId": "pXmr7sCEiHKCJ2SSGbEK",
-          "nameEn": "Sinuest"
-        },
-        {
-          "name": "أوركينتا",
-          "qty": 1,
-          "publicPrice": 330,
-          "offerPrice": 248,
-          "productId": "ys2hhosChQJbfgcuP6Bg",
-          "nameEn": "Orcinta"
-        }
-      ],
-      "totalPublic": 990,
-      "siteCompareAt": 990,
-      "totalOffer": 745,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "شعر",
-      "title": "عرض العناية المتكاملة بالشعر",
-      "url": "https://www.parishiapharma.com/products/عرض-العناية-المتكاملة-بالشعر",
-      "siteDetails": "عدد 1 Parishia Star Hair Lotion + عدد 1 Parishia Star Leave-In Conditioner + عدد 1 Parishia Star Hair Serum.",
-      "items": [
-        {
-          "name": "لوشن الشعر",
-          "qty": 1,
-          "publicPrice": 500,
-          "offerPrice": 375,
-          "productId": "CfTPNWxr0ZDZalg0wCt0",
-          "nameEn": "Hair Lotion"
-        },
-        {
-          "name": "ليف إن",
-          "qty": 1,
-          "publicPrice": 300,
-          "offerPrice": 225,
-          "productId": "iTETcWfnHBXBlceYeie6",
-          "nameEn": "Leave-In Conditioner"
-        },
-        {
-          "name": "سيرم الشعر",
-          "qty": 1,
-          "publicPrice": 400,
-          "offerPrice": 300,
-          "productId": "6eO0qbU8dNQqW5wCZqKZ",
-          "nameEn": "Hair Serum"
-        }
-      ],
-      "totalPublic": 1200,
-      "siteCompareAt": 1200,
-      "totalOffer": 900,
-      "discount": 25,
-      "notes": []
-    },
-    {
-      "company": "باريشيا فارما",
-      "category": "وزن ورشاقة",
-      "title": "عرض الوزن الصحي والأنوثة",
-      "url": "https://www.parishiapharma.com/products/عرض-الوزن-الصحي-والأنوثة",
-      "siteDetails": "عدد 2 Curvy East – كيرفي إيست + عدد 2 DAJOEAST – داجو إيست.",
-      "items": [
-        {
-          "name": "كيرفي إيست",
-          "qty": 2,
-          "publicPrice": 360,
-          "offerPrice": 270,
-          "productId": "QdWqqxWWHRIg92VFVO2b",
-          "nameEn": "Curvy East"
-        },
-        {
-          "name": "داجو إيست",
-          "qty": 2,
-          "publicPrice": 220,
-          "offerPrice": 165,
-          "productId": "EQuqFCDorP6Y2MU5bxbD",
-          "nameEn": "DajoEast"
-        }
-      ],
-      "totalPublic": 1160,
-      "siteCompareAt": 1160,
-      "totalOffer": 870,
-      "discount": 25,
-      "notes": [
-        "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)"
-      ]
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 298,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
     }
-  ],
-  "firestoreComparison": {
-    "firestoreParishiaOffers": 122,
-    "sameContentOnSite": [
-      {
-        "id": "1o3JPNrUkVfOuIhk3pLA",
-        "name": "كورس العناية العلاجية بالشعر والبشرة",
-        "category": "شعر وبشرة",
-        "items": "سيرم الشعر×1 + سيرم الوجه×1 + شامبو القشرة×1 + غسول الوجه×1 + كريم التفتيح×1 + لوشن الشعر×1",
-        "totalPublic": 2400,
-        "totalOffer": 1300,
-        "onSiteAs": "عرض الشعر والبشرة المتكامل"
-      },
-      {
-        "id": "56QkBiFKjk6CHZl7mJoR",
-        "name": "كورس تنقية فروة الرأس وتقوية الشعر",
-        "category": "شعر",
-        "items": "سيرم الشعر×1 + شامبو القشرة×1 + لوشن الشعر×1",
-        "totalPublic": 1300,
-        "totalOffer": 900,
-        "onSiteAs": "عرض تناغم الشعر"
-      },
-      {
-        "id": "6syiGxkRqZxkqkEtA6ie",
-        "name": "كورس الدعم الشامل للمكممين",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×1 + برودجو أيزوليت شوكولاتة×1 + هيرسكينو×1",
-        "totalPublic": 2000,
-        "totalOffer": 1630,
-        "onSiteAs": "عرض العناية الثلاثية"
-      },
-      {
-        "id": "7B2FThMLoTlbc5zmyAaD",
-        "name": "كورس اللمسة السريعة",
-        "category": "شعر وبشرة",
-        "items": "بلامبر الشفايف والخدود×2 + سيرم الرموش×1",
-        "totalPublic": 800,
-        "totalOffer": 550,
-        "onSiteAs": "عرض العناية بالشفاه والرموش"
-      },
-      {
-        "id": "9kzwPz5rm5qHbLLzulDz",
-        "name": "كورس البشرة الزجاجية",
-        "category": "بشرة",
-        "items": "سيرم الوجه×1 + غسول الوجه×1 + كريم التفتيح×1",
-        "totalPublic": 1100,
-        "totalOffer": 750,
-        "onSiteAs": "عرض سر الإشراق"
-      },
-      {
-        "id": "BoyVYH0G1U1oqfjVDoSS",
-        "name": "كورس علاج مقاومة الإنسولين والحرق",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×2 + ستيفيا×1",
-        "totalPublic": 930,
-        "totalOffer": 780,
-        "onSiteAs": "عرض بداية صحية"
-      },
-      {
-        "id": "CAmPhGEZBO9G8oSDcIBf",
-        "name": "كورس وقف التساقط والصلع الوراثي",
-        "category": "شعر",
-        "items": "لوشن الشعر×1 + هيرسكينو×2",
-        "totalPublic": 1240,
-        "totalOffer": 870,
-        "onSiteAs": "عرض القوة من الجذور"
-      },
-      {
-        "id": "L0s1ipiLoUzzx81w1HSr",
-        "name": "كورس التكميم",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×1 + برودجو أيزوليت شوكولاتة×1 + برودجو أيزوليت فانيليا×1 + فيرمنج جل×1 + هيرسكينو×1",
-        "totalPublic": 3550,
-        "totalOffer": 2600,
-        "onSiteAs": "عرض التكميم المتكامل"
-      },
-      {
-        "id": "OuYnz2NlNATeIUqTkhTh",
-        "name": "كورس زيادة الوزن والكيرفاية",
-        "category": "وزن ورشاقة",
-        "items": "داجو إيست×2 + كيرفي إيست×2",
-        "totalPublic": 1160,
-        "totalOffer": 720,
-        "onSiteAs": "عرض الوزن الصحي والأنوثة"
-      },
-      {
-        "id": "RPtIarr2Krg9OwbQwfFn",
-        "name": "كورس النحافة وفتح الشهية",
-        "category": "وزن ورشاقة",
-        "items": "داجو إيست×4",
-        "totalPublic": 880,
-        "totalOffer": 660,
-        "onSiteAs": "عرض رحلة زيادة الوزن الثالث"
-      },
-      {
-        "id": "UCXNXbVP1Wdq3OhS93uE",
-        "name": "كورس الإلكتروليت والطاقة والحرق",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا تفاح×1 + توربوسيتا قهوة×1 + توربوسيتا ليمون×1",
-        "totalPublic": 1050,
-        "totalOffer": 700,
-        "onSiteAs": "عرض الطاقة"
-      },
-      {
-        "id": "aL6BU9aGioShiROEYckp",
-        "name": "كورس استعادة قوة ولمعان الشعر",
-        "category": "شعر",
-        "items": "سيرم الشعر×1 + شامبو الشعر×1 + لوشن الشعر×1",
-        "totalPublic": 1250,
-        "totalOffer": 900,
-        "onSiteAs": "عرض تاج الحرير"
-      },
-      {
-        "id": "fVxA9PYUmYWiwm7FSRpJ",
-        "name": "كورس العظام والمفاصل والخشونة (3 مساج جل سم النحل)",
-        "category": "بشرة",
-        "items": "مساج جل سم النحل×3",
-        "totalPublic": 750,
-        "totalOffer": 500,
-        "onSiteAs": "عرض العناية بالعضلات"
-      },
-      {
-        "id": "g2xURuixA9K8RzvmCcYG",
-        "name": "كورس الترطيب والنضارة",
-        "category": "بشرة",
-        "items": "سيرم الوجه×1 + غسول الوجه×1 + مرطب Water Gel×1",
-        "totalPublic": 1000,
-        "totalOffer": 700,
-        "onSiteAs": "عرض النضارة المتكاملة"
-      },
-      {
-        "id": "hQUw7tPxiwkWwICJbA8j",
-        "name": "باندل العناية الكاملة للأطفال Gold",
-        "category": "أطفال",
-        "items": "شامبو تميمة للأطفال×1 + شاور جل تميمة×1 + كريم شعر تميمة×1 + مرطب بشرة تميمة×1",
-        "totalPublic": 1050,
-        "totalOffer": 790,
-        "onSiteAs": "عرض الأطفال المتكامل"
-      },
-      {
-        "id": "o6OrxGWzbhsAlhqKRG76",
-        "name": "عرض كيرفي إيست وداجو إيست",
-        "category": "وزن ورشاقة",
-        "items": "داجو إيست×2 + كيرفي إيست×2",
-        "totalPublic": 1160,
-        "totalOffer": 720,
-        "onSiteAs": "عرض الوزن الصحي والأنوثة"
-      }
-    ],
-    "notOnSite": [
-      {
-        "id": "1Ab2Tv1vouIuKbEoPs5g",
-        "name": "كورس التجاعيد والندبات (3 سيرم الوجه)",
-        "category": "بشرة",
-        "items": "سيرم الوجه×3",
-        "totalPublic": 1050,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "2c1LVvvIZXBIRuKGPI91",
-        "name": "كورس الشعر والجمال",
-        "category": "شعر",
-        "items": "سيرم الرموش×1 + سيرم الشعر×1 + لوشن الشعر×1 + هيرسكينو×3",
-        "totalPublic": 2310,
-        "totalOffer": 1100,
-        "onSiteAs": null
-      },
-      {
-        "id": "3baAQY9EHyXrwaUxcZZ0",
-        "name": "عرض كريم التفتيح: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "كريم التفتيح×2",
-        "totalPublic": 800,
-        "totalOffer": 600,
-        "onSiteAs": null
-      },
-      {
-        "id": "4z4WXO4BjbFPQ1whBBam",
-        "name": "عرض فيرمنج جل: علبة والتانية بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "فيرمنج جل×2",
-        "totalPublic": 500,
-        "totalOffer": 375,
-        "onSiteAs": null
-      },
-      {
-        "id": "5FrZTfaUzFfaNwWT2j6F",
-        "name": "عرض كيرفي إيست وبلامبر الشفايف والخدود",
-        "category": "وزن ورشاقة",
-        "items": "بلامبر الشفايف والخدود×2 + كيرفي إيست×2",
-        "totalPublic": 1220,
-        "totalOffer": 720,
-        "onSiteAs": null
-      },
-      {
-        "id": "5WRmvJ3uDhs8blhVpW5M",
-        "name": "عرض لوشن الشعر وهيرسكينو",
-        "category": "شعر",
-        "items": "لوشن الشعر×2 + هيرسكينو×2",
-        "totalPublic": 1740,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "6FyzXSks4kekdwy6U9xY",
-        "name": "كورس التفتيح السريع (3 كريم التفتيح)",
-        "category": "بشرة",
-        "items": "كريم التفتيح×3",
-        "totalPublic": 1200,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "7Ugq1IwdS3xByQL3V73d",
-        "name": "عرض هيرسكينو: علبة والتانية بنص التمن",
-        "category": "شعر",
-        "items": "هيرسكينو×2",
-        "totalPublic": 740,
-        "totalOffer": 555,
-        "onSiteAs": null
-      },
-      {
-        "id": "7XA6ESWzxmaKHtsqjRhF",
-        "name": "عرض كريم التفتيح ومرطب Water Gel",
-        "category": "بشرة",
-        "items": "كريم التفتيح×2 + مرطب Water Gel×2",
-        "totalPublic": 1400,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "7p50K9gO4MJbs22DKeq1",
-        "name": "عرض هيرسكينو وليف إن",
-        "category": "شعر",
-        "items": "ليف إن×2 + هيرسكينو×2",
-        "totalPublic": 1340,
-        "totalOffer": 740,
-        "onSiteAs": null
-      },
-      {
-        "id": "8PPi7qBI6yzlkUzfWX6n",
-        "name": "عرض كيرفي إيست وفيرمنج جل",
-        "category": "وزن ورشاقة",
-        "items": "فيرمنج جل×2 + كيرفي إيست×2",
-        "totalPublic": 1220,
-        "totalOffer": 720,
-        "onSiteAs": null
-      },
-      {
-        "id": "95lFTfY3MCS5mMobAHRC",
-        "name": "كورس وقف التساقط وتقوية الأظافر (3 علب هيرسكينو)",
-        "category": "شعر",
-        "items": "هيرسكينو×3",
-        "totalPublic": 1110,
-        "totalOffer": 740,
-        "onSiteAs": null
-      },
-      {
-        "id": "9Bb5pQJM4x9kgNp4U2Kv",
-        "name": "كورس عالم تميمة السحري",
-        "category": "أطفال",
-        "items": "شامبو تميمة للأطفال×2 + شاور جل تميمة×1 + كريم شعر تميمة×1 + ليف إن×1 + مرطب بشرة تميمة×1",
-        "totalPublic": 1600,
-        "totalOffer": 750,
-        "onSiteAs": null
-      },
-      {
-        "id": "9BlbypmiWHp9XXH3KbDE",
-        "name": "باندل العناية بالشعر المتكامل Gold",
-        "category": "شعر",
-        "items": "سيرم الشعر×1 + شامبو القشرة×1 + لوشن الشعر×1 + هيرسكينو×1",
-        "totalPublic": 1670,
-        "totalOffer": 1250,
-        "onSiteAs": null
-      },
-      {
-        "id": "9SDi6d1OqGP4AmiMSTzW",
-        "name": "كورس بديل التكميم الطبيعي",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×1 + فات بوم×2",
-        "totalPublic": 1090,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "9TKXH02zUzitju3bAnU5",
-        "name": "عرض غسول الوجه وبلامبر الشفايف والخدود",
-        "category": "بشرة",
-        "items": "بلامبر الشفايف والخدود×2 + غسول الوجه×2",
-        "totalPublic": 1200,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "9afDaj3NDqE6k6yCpYby",
-        "name": "عرض رول أون: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "رول أون×2",
-        "totalPublic": 500,
-        "totalOffer": 375,
-        "onSiteAs": null
-      },
-      {
-        "id": "9hGajPWoshJJtsVNmKAn",
-        "name": "قوة الأنثى (3 علب هامر شي)",
-        "category": "مكملات غذائية",
-        "items": "هامر شي×1 + هامر شي×2",
-        "totalPublic": 1200,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "A0BGVSY6NKYlsZD6k7Fx",
-        "name": "عرض صن سكرين SPF 50: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "صن سكرين SPF 50×2",
-        "totalPublic": 800,
-        "totalOffer": 600,
-        "onSiteAs": null
-      },
-      {
-        "id": "C9BaeU9tggBYkEdHQAAQ",
-        "name": "عرض مساج جل سم النحل: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "مساج جل سم النحل×2",
-        "totalPublic": 500,
-        "totalOffer": 375,
-        "onSiteAs": null
-      },
-      {
-        "id": "CBxK7ofZaEFBLgXxjQqO",
-        "name": "كورس الطاقة وتدعيم الصحة العامة",
-        "category": "مكملات غذائية",
-        "items": "توربوسيتا تفاح×1 + توربوسيتا تمر هندي×1 + توربوسيتا سوبيا×1",
-        "totalPublic": 1050,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "CRT9xJ1wdSok8dWmwoRK",
-        "name": "كورس القوة والتغيير",
-        "category": "رياضة",
-        "items": "أوركينتا×1 + برودجو أيزوليت شوكولاتة×1 + برودجو أيزوليت فانيليا×1 + برودجو أيزوليت فراولة×1 + ستيفيا×1 + فيرمنج جل×1",
-        "totalPublic": 4630,
-        "totalOffer": 2750,
-        "onSiteAs": null
-      },
-      {
-        "id": "CdyjNsDcmAujLRpZGTvZ",
-        "name": "كورس الدعم الكامل لعمليات الجراحات والمكممين",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×1 + برودجو أيزوليت شوكولاتة×1 + برودجو أيزوليت فانيليا×1 + توربوسيتا ليمون×1 + هيرسكينو×1",
-        "totalPublic": 3650,
-        "totalOffer": 2850,
-        "onSiteAs": null
-      },
-      {
-        "id": "D5SnnRzHsXTgzHwsGej3",
-        "name": "كورس الأندر آرم",
-        "category": "بشرة",
-        "items": "رول أون×1 + كريم التفتيح×1",
-        "totalPublic": 650,
-        "totalOffer": 500,
-        "onSiteAs": null
-      },
-      {
-        "id": "Dgi5TlvyWOYZUWbNqAv9",
-        "name": "كورس إنقاذ الشعر المتكامل 360",
-        "category": "شعر",
-        "items": "شامبو القشرة×1 + لوشن الشعر×1 + هيرسكينو×1",
-        "totalPublic": 1270,
-        "totalOffer": 870,
-        "onSiteAs": null
-      },
-      {
-        "id": "E8fngjEveqEf6gDZHmif",
-        "name": "كورس إشراقة الجمال",
-        "category": "بشرة",
-        "items": "بلامبر الشفايف والخدود×1 + رول أون×1 + سيرم الوجه×1 + غسول الوجه×1 + كريم التفتيح×1 + مرطب Water Gel×1",
-        "totalPublic": 1900,
-        "totalOffer": 1100,
-        "onSiteAs": null
-      },
-      {
-        "id": "EqjbUbuEhoiAT1C3lah3",
-        "name": "عرض صن سكرين SPF 50 ومرطب Water Gel",
-        "category": "بشرة",
-        "items": "صن سكرين SPF 50×2 + مرطب Water Gel×2",
-        "totalPublic": 1400,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "FNwQd9wCE6cTGvlPFFOB",
-        "name": "كورس تفتيح وترطيب الأماكن الداكنة",
-        "category": "بشرة",
-        "items": "كريم التفتيح×1 + مرطب Water Gel×1",
-        "totalPublic": 700,
-        "totalOffer": 550,
-        "onSiteAs": null
-      },
-      {
-        "id": "FrK32cPFKigq7UH089zR",
-        "name": "عرض شامبو القشرة: علبة والتانية بنص التمن",
-        "category": "شعر",
-        "items": "شامبو القشرة×2",
-        "totalPublic": 800,
-        "totalOffer": 600,
-        "onSiteAs": null
-      },
-      {
-        "id": "GGgIDaEmo2VN7tI3iwmK",
-        "name": "عرض الترطيب الثلاثي (3 مرطب Water Gel)",
-        "category": "بشرة",
-        "items": "مرطب Water Gel×3",
-        "totalPublic": 900,
-        "totalOffer": 600,
-        "onSiteAs": null
-      },
-      {
-        "id": "GtNcf9Hu84NnICkf3bWd",
-        "name": "كورس مقاومة الإنسولين وثبات الوزن",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×3",
-        "totalPublic": 1170,
-        "totalOffer": 780,
-        "onSiteAs": null
-      },
-      {
-        "id": "HKPOB8wRT6Zl8ds6DoAb",
-        "name": "عرض داجو إيست: علبتين والتالتة بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "داجو إيست×3",
-        "totalPublic": 660,
-        "totalOffer": 550,
-        "onSiteAs": null
-      },
-      {
-        "id": "HTCdjxmW7Qvxo1RXhVbX",
-        "name": "كورس الاسترتش مارك والسيلوليت",
-        "category": "بشرة",
-        "items": "فيرمنج جل×1 + فيرمنج جل×2",
-        "totalPublic": 750,
-        "totalOffer": 500,
-        "onSiteAs": null
-      },
-      {
-        "id": "IZWaqbW9IxJ0AOFNAXFo",
-        "name": "عرض كيرفي إيست: علبة والتانية بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "كيرفي إيست×2",
-        "totalPublic": 720,
-        "totalOffer": 540,
-        "onSiteAs": null
-      },
-      {
-        "id": "J6y7Fi02FlFdkNUHXqXt",
-        "name": "كورس رحلة الوزن المثالي",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا قهوة×1 + ستيفيا×1 + فات بوم×3 + فيرمنج جل×1",
-        "totalPublic": 1800,
-        "totalOffer": 1050,
-        "onSiteAs": null
-      },
-      {
-        "id": "KBXUVRQLMpDldPY6isfo",
-        "name": "عرض برودجو أيزوليت: علبة والتانية بنص التمن",
-        "category": "مكملات غذائية",
-        "items": "برودجو أيزوليت شوكولاتة×1 + برودجو أيزوليت فانيليا×1",
-        "totalPublic": 2600,
-        "totalOffer": 1950,
-        "onSiteAs": null
-      },
-      {
-        "id": "KCqhDNoS96nO91l9gjJ0",
-        "name": "كورس تدعيم المناعة والفيتامينات (3 علب أوركينتا)",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×3",
-        "totalPublic": 990,
-        "totalOffer": 660,
-        "onSiteAs": null
-      },
-      {
-        "id": "KsuH083LFu8i1YNFZnXd",
-        "name": "عرض إنسويست وستيفيا",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×2 + ستيفيا×2",
-        "totalPublic": 1080,
-        "totalOffer": 780,
-        "onSiteAs": null
-      },
-      {
-        "id": "MjV1Sf82ZYstGgQhAh5h",
-        "name": "عرض فات بوم: علبة والتانية بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "فات بوم×2",
-        "totalPublic": 700,
-        "totalOffer": 525,
-        "onSiteAs": null
-      },
-      {
-        "id": "NGueXz9VXirzLplYhT9d",
-        "name": "عرض 4 داجو إيست + كيرفي إيست",
-        "category": "وزن ورشاقة",
-        "items": "داجو إيست×4 + كيرفي إيست×1",
-        "totalPublic": 1240,
-        "totalOffer": 880,
-        "onSiteAs": null
-      },
-      {
-        "id": "PGF0xpoXQDLhK73jjnep",
-        "name": "كورس علاج حب الشباب (3 غسول الوجه)",
-        "category": "بشرة",
-        "items": "غسول الوجه×3",
-        "totalPublic": 1050,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "QXnf1isiv72hnJwPRURU",
-        "name": "عرض إنسويست: علبة والتانية بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×2",
-        "totalPublic": 780,
-        "totalOffer": 585,
-        "onSiteAs": null
-      },
-      {
-        "id": "Qc9BskXaHtcyxg50CH9d",
-        "name": "كورس النشاط اليومي",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا تفاح×1 + توربوسيتا قهوة×3 + توربوسيتا ليمون×1 + ستيفيا×1",
-        "totalPublic": 1900,
-        "totalOffer": 1050,
-        "onSiteAs": null
-      },
-      {
-        "id": "QqDObr1WqgFPJw7nrBLD",
-        "name": "عرض توربوسيتا قهوة وستيفيا",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا قهوة×2 + ستيفيا×2",
-        "totalPublic": 1000,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "R7jMz0pP6TzzdTrJH5Xa",
-        "name": "عرض هيرسكينو وسيرم الرموش",
-        "category": "شعر",
-        "items": "سيرم الرموش×2 + هيرسكينو×2",
-        "totalPublic": 1340,
-        "totalOffer": 740,
-        "onSiteAs": null
-      },
-      {
-        "id": "RffYCAPqceGTUcTJvkVl",
-        "name": "كورس الصلع الوراثي والإنبات",
-        "category": "شعر",
-        "items": "لوشن الشعر×1 + لوشن الشعر×2",
-        "totalPublic": 1500,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "RuLMhmRjgAMFr7yqZRaJ",
-        "name": "كورس عملية الحرق والطاقة",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا قهوة×1 + توربوسيتا قهوة×2",
-        "totalPublic": 1050,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "SUmKlGCFuYitqkNbCVN3",
-        "name": "كورس كثافة الشعر والجمال",
-        "category": "شعر",
-        "items": "سيرم الرموش×1 + لوشن الشعر×2 + هيرسكينو×1",
-        "totalPublic": 1670,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "SVkrr1XONfH8FG0GfNkx",
-        "name": "عرض لوشن الشعر وشامبو الشعر",
-        "category": "شعر",
-        "items": "شامبو الشعر×2 + لوشن الشعر×2",
-        "totalPublic": 1700,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "T2eLRn2NorEjfX9lHcZQ",
-        "name": "كورس العناية بالشعر المتكامل",
-        "category": "شعر",
-        "items": "سيرم الشعر×1 + شامبو القشرة×1 + لوشن الشعر×1 + هيرسكينو×1",
-        "totalPublic": 1670,
-        "totalOffer": 1300,
-        "onSiteAs": null
-      },
-      {
-        "id": "TBCzUUuRUzC5o37ShBpq",
-        "name": "عرض سيرم الوجه ورول أون",
-        "category": "بشرة",
-        "items": "رول أون×2 + سيرم الوجه×2",
-        "totalPublic": 1200,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "U3pzi0BUppttkrXKJXnd",
-        "name": "كورس علاج القشرة الدهنية (3 شامبو القشرة)",
-        "category": "شعر",
-        "items": "شامبو القشرة×3",
-        "totalPublic": 1200,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "VgTGjRO4CnzpG0E1SQsg",
-        "name": "كورس البشرة الزجاجية والحماية",
-        "category": "بشرة",
-        "items": "سيرم الوجه×1 + صن سكرين SPF 50×1 + غسول الوجه×1 + كريم التفتيح×1",
-        "totalPublic": 1500,
-        "totalOffer": 1100,
-        "onSiteAs": null
-      },
-      {
-        "id": "VzzZwtLnFJVa4PewFnqg",
-        "name": "كورس الشعر الحديدي",
-        "category": "شعر",
-        "items": "شامبو القشرة×1 + لوشن الشعر×1 + هيرسكينو×2",
-        "totalPublic": 1640,
-        "totalOffer": 999,
-        "onSiteAs": null
-      },
-      {
-        "id": "W2SpJwxSi17qgUy3CEHj",
-        "name": "كورس كسر ثبات الوزن وزيادة معدلات الحرق",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×2 + توربوسيتا قهوة×1",
-        "totalPublic": 1130,
-        "totalOffer": 780,
-        "onSiteAs": null
-      },
-      {
-        "id": "WE1ffof73hUh2DWAlUpB",
-        "name": "رحلة زيادة الوزن والأنوثة",
-        "category": "وزن ورشاقة",
-        "items": "بلامبر الشفايف والخدود×1 + داجو إيست×4 + كيرفي إيست×1",
-        "totalPublic": 1490,
-        "totalOffer": 880,
-        "onSiteAs": null
-      },
-      {
-        "id": "XvHYl7wrNcc4KH51bxsh",
-        "name": "عرض كريم التفتيح ورول أون",
-        "category": "بشرة",
-        "items": "رول أون×2 + كريم التفتيح×2",
-        "totalPublic": 1300,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "YKtixfuD6TxGW9Kp15V9",
-        "name": "عرض الستيفيا: علبتين والتالتة بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "ستيفيا×3",
-        "totalPublic": 450,
-        "totalOffer": 375,
-        "onSiteAs": null
-      },
-      {
-        "id": "YNPSIGDTH8i1uW4MWndj",
-        "name": "عرض صن سكرين SPF 50 وبلامبر الشفايف والخدود",
-        "category": "بشرة",
-        "items": "بلامبر الشفايف والخدود×2 + صن سكرين SPF 50×2",
-        "totalPublic": 1300,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "YVA0SUqCFfoZ8EXRhLTM",
-        "name": "كورس دعم الأنوثة والعناية بمظهر الجسم",
-        "category": "وزن ورشاقة",
-        "items": "فيرمنج جل×1 + كيرفي إيست×2",
-        "totalPublic": 970,
-        "totalOffer": 720,
-        "onSiteAs": null
-      },
-      {
-        "id": "YrvI9LaGU7uNMyLxPIBL",
-        "name": "روتين المصيف",
-        "category": "شعر وبشرة",
-        "items": "رول أون×1 + صن سكرين SPF 50×1 + ليف إن×1 + مرطب Water Gel×1",
-        "totalPublic": 1250,
-        "totalOffer": 950,
-        "onSiteAs": null
-      },
-      {
-        "id": "ZNlonGW1yDtA4zKkE1Nm",
-        "name": "عرض غسول الوجه: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "غسول الوجه×2",
-        "totalPublic": 700,
-        "totalOffer": 525,
-        "onSiteAs": null
-      },
-      {
-        "id": "az6B5Sb3NQtIHs8M5Gwr",
-        "name": "عرض شامبو الشعر: علبة والتانية بنص التمن",
-        "category": "شعر",
-        "items": "شامبو الشعر×2",
-        "totalPublic": 700,
-        "totalOffer": 525,
-        "onSiteAs": null
-      },
-      {
-        "id": "b2jfaI9Wh0sEM1bPn6Rk",
-        "name": "مجموعة العناية اليومية المتكاملة",
-        "category": "بشرة",
-        "items": "رول أون×1 + صن سكرين SPF 50×1 + غسول الوجه×1",
-        "totalPublic": 1000,
-        "totalOffer": 790,
-        "onSiteAs": null
-      },
-      {
-        "id": "byOtHKtK7dCUtTiUyn8j",
-        "name": "عرض لوشن الشعر وسيرم الشعر",
-        "category": "شعر",
-        "items": "سيرم الشعر×2 + لوشن الشعر×2",
-        "totalPublic": 1800,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "d80iHf8O0uoXaH4mc0nG",
-        "name": "عرض مرطب Water Gel: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "مرطب Water Gel×2",
-        "totalPublic": 600,
-        "totalOffer": 450,
-        "onSiteAs": null
-      },
-      {
-        "id": "eO6AGbN5irQUFA9cAYWz",
-        "name": "كورس القوة واللمعان والحماية (3 سيرم الشعر)",
-        "category": "شعر",
-        "items": "سيرم الشعر×3",
-        "totalPublic": 1200,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "eqFG9Zr7Yrlg8psN99k0",
-        "name": "كورس الأنوثة المتكامل",
-        "category": "وزن ورشاقة",
-        "items": "بلامبر الشفايف والخدود×1 + داجو إيست×2 + كيرفي إيست×3",
-        "totalPublic": 1770,
-        "totalOffer": 1080,
-        "onSiteAs": null
-      },
-      {
-        "id": "f4VRxQ8MBLVo7QK5AUB1",
-        "name": "كورس علاج القشرة والصدفية والحماية",
-        "category": "شعر",
-        "items": "سيرم الشعر×1 + شامبو القشرة×1",
-        "totalPublic": 800,
-        "totalOffer": 600,
-        "onSiteAs": null
-      },
-      {
-        "id": "fSYA8m6yq1VlKSlnYFVU",
-        "name": "كورس الكيرفي والأنوثة",
-        "category": "وزن ورشاقة",
-        "items": "بلامبر الشفايف والخدود×1 + داجو إيست×2 + فيرمنج جل×1 + كيرفي إيست×2",
-        "totalPublic": 1660,
-        "totalOffer": 970,
-        "onSiteAs": null
-      },
-      {
-        "id": "fmhgsrpXB4utjSMOlusN",
-        "name": "كورس الأنوثة وضبط الهرمونات",
-        "category": "وزن ورشاقة",
-        "items": "كيرفي إيست×3",
-        "totalPublic": 1080,
-        "totalOffer": 720,
-        "onSiteAs": null
-      },
-      {
-        "id": "gm1fFQ3JYzznCRXUZERz",
-        "name": "عرض ليف إن: علبة والتانية بنص التمن",
-        "category": "شعر",
-        "items": "ليف إن×2",
-        "totalPublic": 600,
-        "totalOffer": 450,
-        "onSiteAs": null
-      },
-      {
-        "id": "guTpgMEB8l9rq1zTJmwU",
-        "name": "كورس الحماية والنضارة",
-        "category": "بشرة",
-        "items": "سيرم الوجه×1 + صن سكرين SPF 50×1 + غسول الوجه×1",
-        "totalPublic": 1100,
-        "totalOffer": 750,
-        "onSiteAs": null
-      },
-      {
-        "id": "h2UGIpSVu3bjD6ZGY4Ps",
-        "name": "عرض لوشن الشعر وشامبو القشرة",
-        "category": "شعر",
-        "items": "شامبو القشرة×2 + لوشن الشعر×2",
-        "totalPublic": 1800,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "i8Lr7e3LexFpqrV7i3bG",
-        "name": "كورس زيادة الوزن والكيرفات المتكامل",
-        "category": "وزن ورشاقة",
-        "items": "داجو إيست×3 + كيرفي إيست×2",
-        "totalPublic": 1380,
-        "totalOffer": 1035,
-        "onSiteAs": null
-      },
-      {
-        "id": "l1mL5KwDdz9tOSMSpkEh",
-        "name": "عرض إنسويست وفيرمنج جل",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×2 + فيرمنج جل×2",
-        "totalPublic": 1280,
-        "totalOffer": 780,
-        "onSiteAs": null
-      },
-      {
-        "id": "lmeUHJQFrORvbvcxam4V",
-        "name": "كورس التوازن الغذائي والعناية بالجسم",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×3 + توربوسيتا قهوة×1 + ستيفيا×1 + فيرمنج جل×1",
-        "totalPublic": 1920,
-        "totalOffer": 1170,
-        "onSiteAs": null
-      },
-      {
-        "id": "m17Q7o4dFPvDY4jCid4J",
-        "name": "عرض لوشن الشعر وليف إن",
-        "category": "شعر",
-        "items": "لوشن الشعر×2 + ليف إن×2",
-        "totalPublic": 1600,
-        "totalOffer": 1000,
-        "onSiteAs": null
-      },
-      {
-        "id": "mKGIDs41IJRPwABb93qj",
-        "name": "عرض سيرم الشعر: علبة والتانية بنص التمن",
-        "category": "شعر",
-        "items": "سيرم الشعر×2",
-        "totalPublic": 800,
-        "totalOffer": 600,
-        "onSiteAs": null
-      },
-      {
-        "id": "maCfcsvEfioMKiTNOIic",
-        "name": "عرض توربوسيتا قهوة وفيرمنج جل",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا قهوة×2 + فيرمنج جل×2",
-        "totalPublic": 1200,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "n7v2j5QoSlkAVfOtA9XD",
-        "name": "كورس الرجل المتكامل (3 علب هامر هي)",
-        "category": "مكملات غذائية",
-        "items": "هامر هي×1 + هامر هي×2",
-        "totalPublic": 1200,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "n9bHERo879kvYCLoBdn8",
-        "name": "كورس العناية بفروة الرأس وترطيب الشعر",
-        "category": "شعر",
-        "items": "شامبو القشرة×1 + ليف إن×1",
-        "totalPublic": 700,
-        "totalOffer": 590,
-        "onSiteAs": null
-      },
-      {
-        "id": "nm6ujbXDwRGResI0ERkG",
-        "name": "عرض سيرم الوجه وبلامبر الشفايف والخدود",
-        "category": "بشرة",
-        "items": "بلامبر الشفايف والخدود×2 + سيرم الوجه×2",
-        "totalPublic": 1200,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "pokdEeFsHgqnqMIriHrH",
-        "name": "عرض سيرم الوجه: علبة والتانية بنص التمن",
-        "category": "بشرة",
-        "items": "سيرم الوجه×2",
-        "totalPublic": 700,
-        "totalOffer": 525,
-        "onSiteAs": null
-      },
-      {
-        "id": "q3N0RXR407wV7I56AliB",
-        "name": "كورس البشرة الزجاجية (حماية وترطيب)",
-        "category": "بشرة",
-        "items": "سيرم الوجه×1 + صن سكرين SPF 50×1 + غسول الوجه×1 + مرطب Water Gel×1",
-        "totalPublic": 1400,
-        "totalOffer": 1100,
-        "onSiteAs": null
-      },
-      {
-        "id": "qLUcNrKjPvNYwIQKkMXe",
-        "name": "كورس جمال الشعر المتكامل",
-        "category": "شعر",
-        "items": "أوركينتا×1 + سيرم الرموش×1 + سيرم الشعر×1 + شامبو القشرة×1 + لوشن الشعر×1 + هيرسكينو×1",
-        "totalPublic": 2300,
-        "totalOffer": 1170,
-        "onSiteAs": null
-      },
-      {
-        "id": "r6chpLUpN0Pfo9v7eWrm",
-        "name": "عرض سيرم الشعر وليف إن",
-        "category": "شعر",
-        "items": "سيرم الشعر×2 + ليف إن×2",
-        "totalPublic": 1400,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "rPjymNqsCa9O0X6B9jNL",
-        "name": "كورس الإنبات وعلاج التساقط",
-        "category": "شعر",
-        "items": "لوشن الشعر×1 + هيرسكينو×1",
-        "totalPublic": 870,
-        "totalOffer": 650,
-        "onSiteAs": null
-      },
-      {
-        "id": "rcNXhgR9XvRlGIv4JXNX",
-        "name": "عرض توربوسيتا: علبة والتانية بنص التمن",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا قهوة×1 + توربوسيتا قهوة×1",
-        "totalPublic": 700,
-        "totalOffer": 525,
-        "onSiteAs": null
-      },
-      {
-        "id": "sTTx2Q9Qs1l0JmWwFKJ8",
-        "name": "عرض فات بوم وفيرمنج جل",
-        "category": "وزن ورشاقة",
-        "items": "فات بوم×2 + فيرمنج جل×2",
-        "totalPublic": 1200,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "sTaTPH1l6huMCH4ZYxX7",
-        "name": "عرض لوشن الشعر: علبة والتانية بنص التمن",
-        "category": "شعر",
-        "items": "لوشن الشعر×2",
-        "totalPublic": 1000,
-        "totalOffer": 750,
-        "onSiteAs": null
-      },
-      {
-        "id": "sXEfhKaaJVmssGPB2233",
-        "name": "عرض فات بوم وستيفيا",
-        "category": "وزن ورشاقة",
-        "items": "ستيفيا×2 + فات بوم×2",
-        "totalPublic": 1000,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "u9l6bOBvYq249U4PwDsi",
-        "name": "كورس بديل الحقن والتكميم",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×1 + توربوسيتا قهوة×1 + ستيفيا×1 + فات بوم×2",
-        "totalPublic": 1590,
-        "totalOffer": 1200,
-        "onSiteAs": null
-      },
-      {
-        "id": "uI6STLHLc7BmoPycDQ7L",
-        "name": "عرض شامبو القشرة وليف إن",
-        "category": "شعر",
-        "items": "شامبو القشرة×2 + ليف إن×2",
-        "totalPublic": 1400,
-        "totalOffer": 800,
-        "onSiteAs": null
-      },
-      {
-        "id": "udPrtX2T5UUwGcjBeQep",
-        "name": "كورس التحلية الطبيعية",
-        "category": "وزن ورشاقة",
-        "items": "ستيفيا×2 + ستيفيا×2",
-        "totalPublic": 600,
-        "totalOffer": 450,
-        "onSiteAs": null
-      },
-      {
-        "id": "vRU1P09tpBBtFZtSSCLt",
-        "name": "باندل العناية بالبشرة المتكامل Gold",
-        "category": "بشرة",
-        "items": "سيرم الوجه×1 + غسول الوجه×1 + كريم التفتيح×1 + مرطب Water Gel×1",
-        "totalPublic": 1400,
-        "totalOffer": 1050,
-        "onSiteAs": null
-      },
-      {
-        "id": "vVvUhRvJBbLsRXC9jodK",
-        "name": "عرض أوركينتا: علبة والتانية بنص التمن",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×2",
-        "totalPublic": 660,
-        "totalOffer": 495,
-        "onSiteAs": null
-      },
-      {
-        "id": "vgthksCOYAHSpR81VEYD",
-        "name": "كورس الإنسولين والتحلية والشد",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×2 + ستيفيا×2 + فيرمنج جل×1",
-        "totalPublic": 1330,
-        "totalOffer": 780,
-        "onSiteAs": null
-      },
-      {
-        "id": "wPoO7hdvW3FXjmCvRobw",
-        "name": "كورس علاج مقاومة الإنسولين وشد البطن والسيلوليت",
-        "category": "وزن ورشاقة",
-        "items": "إنسويست×3 + فيرمنج جل×2",
-        "totalPublic": 1670,
-        "totalOffer": 1170,
-        "onSiteAs": null
-      },
-      {
-        "id": "wYK1ovQ8UD670ccaQm7F",
-        "name": "كورس رفع المناعة",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×1 + برودجو أيزوليت شوكولاتة×1",
-        "totalPublic": 1630,
-        "totalOffer": 1300,
-        "onSiteAs": null
-      },
-      {
-        "id": "we3BG4FSdgo9xU83BnAC",
-        "name": "كورس التخسيس المكثف",
-        "category": "وزن ورشاقة",
-        "items": "توربوسيتا قهوة×1 + ستيفيا×1 + فات بوم×3",
-        "totalPublic": 1550,
-        "totalOffer": 1050,
-        "onSiteAs": null
-      },
-      {
-        "id": "wfNGfjiCfzEKQJCldU3Z",
-        "name": "كورس سد الشهية والحرق",
-        "category": "وزن ورشاقة",
-        "items": "فات بوم×1 + فات بوم×2",
-        "totalPublic": 1050,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "x6eYQ92fYnCzbMqX1aB9",
-        "name": "كورس العناية الشاملة بالبشرة",
-        "category": "شعر وبشرة",
-        "items": "بلامبر الشفايف والخدود×1 + رول أون×1 + سيرم الرموش×1 + سيرم الوجه×1 + صن سكرين SPF 50×1 + مرطب Water Gel×1",
-        "totalPublic": 1850,
-        "totalOffer": 1100,
-        "onSiteAs": null
-      },
-      {
-        "id": "yeemwMOS3aKRCnKvNwsf",
-        "name": "كورس المصيف",
-        "category": "بشرة",
-        "items": "رول أون×1 + صن سكرين SPF 50×1 + مرطب Water Gel×1",
-        "totalPublic": 950,
-        "totalOffer": 700,
-        "onSiteAs": null
-      },
-      {
-        "id": "z9yfa93992l1BSyxiTyu",
-        "name": "كورس المكممين",
-        "category": "مكملات غذائية",
-        "items": "أوركينتا×1 + برودجو أيزوليت شوكولاتة×1 + برودجو أيزوليت فانيليا×1 + هيرسكينو×1",
-        "totalPublic": 3300,
-        "totalOffer": 2600,
-        "onSiteAs": null
-      },
-      {
-        "id": "zYPLvjmJH1XtNJZGBol4",
-        "name": "عرض الحماية الثلاثية (3 صن سكرين SPF 50)",
-        "category": "بشرة",
-        "items": "صن سكرين SPF 50×3",
-        "totalPublic": 1200,
-        "totalOffer": 800,
-        "onSiteAs": null
-      }
-    ],
-    "siteOffersWithNoFirestoreMatch": [
-      "عرض رحلة زيادة الوزن الثاني",
-      "عرض رحلة زيادة الوزن الاول",
-      "عرض النحافة المتكامل",
-      "عرض التخسيس المتكامل",
-      "عرض البشرة المتكامل",
-      "عرض الشعر المتكامل",
-      "عرض المناعة المتكامل",
-      "عرض الأداء والقوة للسيدات والرجال",
-      "عرض القوام المتناسق",
-      "عرض جمالك المتكامل",
-      "عرض الحيوية اليومية",
-      "عرض استعادة النعومة",
-      "عرض التوازن الحلو",
-      "عرض رحلة الكثافة",
-      "عرض لمسات الجمال",
-      "عرض الأنوثة المتجددة",
-      "عرض القوة المتجددة",
-      "عرض الجمال والحماية",
-      "عرض العناية المتكاملة بالبشرة",
-      "عرض تجديد الحيوية",
-      "عرض دعم المناعة والتنفس",
-      "عرض العناية المتكاملة بالشعر"
-    ]
+   ],
+   "totalPublic": 1240,
+   "siteCompareAt": 1240,
+   "totalOffer": 740,
+   "discount": 40,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض كيرفي إيست وداجو إيست",
+   "siteTitle": "Buy 2 curvy east get 2 dajo east",
+   "url": "https://www.parishiapharma.com/products/buy-2-curvy-east-get-2-dajo-east",
+   "siteDetails": "عرض 2 Curvy East + 2 DajoEast بيضم عبوتين من Curvy East وعبوتين من DajoEast لدعم روتينك اليومي.",
+   "items": [
+    {
+     "name": "كيرفي إيست",
+     "qty": 2,
+     "publicPrice": 360,
+     "offerPrice": 223,
+     "productId": "QdWqqxWWHRIg92VFVO2b",
+     "nameEn": "Curvy East"
+    },
+    {
+     "name": "داجو إيست",
+     "qty": 2,
+     "publicPrice": 220,
+     "offerPrice": 137,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    }
+   ],
+   "totalPublic": 1160,
+   "siteCompareAt": 1160,
+   "totalOffer": 720,
+   "discount": 38,
+   "notes": [
+    "نفس محتوى وسعر «كورس زيادة الوزن والكيرفاية» المخفي — اتفتح «عرض كيرفي إيست وداجو إيست» بس (2 Curvy East + 2 DajoEast)"
+   ],
+   "firestoreId": "o6OrxGWzbhsAlhqKRG76"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "بكج التفتيح الزجاجي: 2 سيرم الوجه وكريم التفتيح هدية",
+   "titleEn": "Glass Whitening Pack: 2 Whitening Serum + free Whitening Cream",
+   "siteTitle": "بكج التفتيح الزجاجي: اشتري 2 سيروم باريشيا واحصلي على كريم ستار للتفتيح هدية! 🎁",
+   "url": "https://www.parishiapharma.com/products/بكج-التفتيح-الزجاجي-اشتري-2-سيروم-باريش",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "سيرم الوجه",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 223,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 254,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    }
+   ],
+   "totalPublic": 1100,
+   "siteCompareAt": 1050,
+   "totalOffer": 700,
+   "discount": 36,
+   "notes": [
+    "⚠️ مجموع أسعار الجمهور للمنتجات 1100 بينما السعر قبل الخصم على الموقع 1050"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "قوة الأنثى (3 علب هامر شي)",
+   "siteTitle": "Super Woman",
+   "url": "https://www.parishiapharma.com/products/hammer-she-offer",
+   "siteDetails": "Hammer She عرض 2 علبة + 1 هدية مجانًا احصلي على 3 عبوات من Hammer She بسعر 800 جنيه بدل 1200 جنيه، عند شراء عبوتين والعبوة الثالثة هدية مجانًا.",
+   "items": [
+    {
+     "name": "هامر شي",
+     "qty": 3,
+     "publicPrice": 400,
+     "offerPrice": 267,
+     "productId": "aKb8AHlX75V2PwJ6uDbJ",
+     "nameEn": "Hammer She",
+     "offerTotal": 800
+    }
+   ],
+   "totalPublic": 1200,
+   "siteCompareAt": 1200,
+   "totalOffer": 800,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "9hGajPWoshJJtsVNmKAn"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "كورس الرجل المتكامل (3 علب هامر هي)",
+   "siteTitle": "Super Man",
+   "url": "https://www.parishiapharma.com/products/hammer-he-offer",
+   "siteDetails": "عرض Hammer He: اشتري 2 عبوة Hammer He واحصل على العبوة الثالثة هدية مجانًا، بإجمالي 3 عبوات بسعر 800 جنيه بدل 1200 جنيه الغرض من العرض عرض Hammer He بيوفرلك فرصة تكمل روتين العناية بصحتك الرجالية لمدة 45 يوم من غير انقطا",
+   "items": [
+    {
+     "name": "هامر هي",
+     "qty": 3,
+     "publicPrice": 400,
+     "offerPrice": 267,
+     "productId": "D6sbqgWPIvH4QDppuW0I",
+     "nameEn": "Hammer He",
+     "offerTotal": 800
+    }
+   ],
+   "totalPublic": 1200,
+   "siteCompareAt": 1200,
+   "totalOffer": 800,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "n7v2j5QoSlkAVfOtA9XD"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "كورس الصلع الوراثي والإنبات",
+   "siteTitle": "كورس الصلع الوراثي والإنبات",
+   "url": "https://www.parishiapharma.com/products/buy-2-hair-lotion-and-3rd-free",
+   "siteDetails": "عدد 3 لوشن الغرض من العرض 3 عبوات من Parishia Star Hair Lotion بكمية تكفي لروتين عناية منتظم لمدة 3 شهور تقريبًا، لتمنحي فروة رأسك الوقت الكافي للاستفادة من المكونات الداعمة لصحة البصيلات وتحفيز مظهر الإنبات وتحسين كثافة",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 3,
+     "publicPrice": 500,
+     "offerPrice": 333,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion",
+     "offerTotal": 1000
+    }
+   ],
+   "totalPublic": 1500,
+   "siteCompareAt": 1500,
+   "totalOffer": 1000,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "RffYCAPqceGTUcTJvkVl"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "كورس وقف التساقط وتقوية الأظافر (3 علب هيرسكينو)",
+   "siteTitle": "كورس وقف التساقط وتقوية الأظافر",
+   "url": "https://www.parishiapharma.com/products/buy-2-hairskinoo-and-3rd-free",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "هيرسكينو",
+     "qty": 3,
+     "publicPrice": 370,
+     "offerPrice": 247,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino",
+     "offerTotal": 740
+    }
+   ],
+   "totalPublic": 1110,
+   "siteCompareAt": 1110,
+   "totalOffer": 740,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "95lFTfY3MCS5mMobAHRC"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "كورس العظام والمفاصل والخشونة (3 مساج جل سم النحل)",
+   "siteTitle": "BUY 2 Massage gel and 3rd free",
+   "url": "https://www.parishiapharma.com/products/buy-2-massage-gel-and-3rd-free",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "مساج جل سم النحل",
+     "qty": 3,
+     "publicPrice": 250,
+     "offerPrice": 167,
+     "productId": "l2ghKIdkwweRucShDLR7",
+     "nameEn": "Bee Venom Massage Gel",
+     "offerTotal": 500
+    }
+   ],
+   "totalPublic": 750,
+   "siteCompareAt": 750,
+   "totalOffer": 500,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "fVxA9PYUmYWiwm7FSRpJ"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "كورس سد الشهية والحرق",
+   "siteTitle": "كورس سد الشهية والحرق",
+   "url": "https://www.parishiapharma.com/products/buy-2-fat-boom-and-3rd-free",
+   "siteDetails": "3 عبوات بـ 700 جنيه بدل 1050 جنيه الغرض من العرض 3 عبوات من FatBoom بكمية تكفي لروتين استخدام منتظم لمدة شهر ونصف تقريبًا، عشان تلتزمي بالكورس وتمنحي جسمك الوقت الكافي لملاحظة التحسن في التحكم بالشهية وإدارة الوزن، بالتز",
+   "items": [
+    {
+     "name": "فات بوم",
+     "qty": 3,
+     "publicPrice": 350,
+     "offerPrice": 233,
+     "productId": "9KLm1eMOT91lIL25cHVy",
+     "nameEn": "Fat Boom",
+     "offerTotal": 700
+    }
+   ],
+   "totalPublic": 1050,
+   "siteCompareAt": 1050,
+   "totalOffer": 700,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "wfNGfjiCfzEKQJCldU3Z"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "كورس مقاومة الإنسولين وثبات الوزن",
+   "siteTitle": "كورس مقاومة الإنسولين وثبات الوزن",
+   "url": "https://www.parishiapharma.com/products/offer-buy-2-insuest-one-free",
+   "siteDetails": "3 عبوات بـ 780 جنيه بدل 1170 جنيه الغرض من العرض 3 علب من Insuest بكمية تكفي لروتين استخدام منتظم لمدة شهر تقريبًا، عشان تلتزمي بالكورس وتمنحي جسمك الوقت الكافي لدعم تنظيم مستويات السكر وتحسين حساسية الإنسولين ودعم عملية",
+   "items": [
+    {
+     "name": "إنسويست",
+     "qty": 3,
+     "publicPrice": 390,
+     "offerPrice": 260,
+     "productId": "NrE65nmJbWjiT2Nzk1aR",
+     "nameEn": "Insuest"
+    }
+   ],
+   "totalPublic": 1170,
+   "siteCompareAt": 1170,
+   "totalOffer": 780,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "GtNcf9Hu84NnICkf3bWd"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "كورس عملية الحرق والطاقة",
+   "siteTitle": "كورس عملية الحرق والطاقة",
+   "url": "https://www.parishiapharma.com/products/offer-buy-2-turbocita-coffee-1-free",
+   "siteDetails": "3 عبوات بـ 700 جنيه بدل 1050 جنيه الغرض من العرض 3 علب من Turbo Cita Coffee بكمية مناسبة لروتين استخدام منتظم لمدة 3 شهور، لدعم ترطيب الجسم وتعويض الأملاح والمعادن والمساعدة في الحفاظ على مستويات الطاقة والنشاط اليومي، م",
+   "items": [
+    {
+     "name": "توربوسيتا قهوة",
+     "qty": 3,
+     "publicPrice": 350,
+     "offerPrice": 233,
+     "productId": "VsAO3P9VSGWSThK3A3pL",
+     "nameEn": "Turbocita Coffee",
+     "offerTotal": 700
+    }
+   ],
+   "totalPublic": 1050,
+   "siteCompareAt": 1050,
+   "totalOffer": 700,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "RuLMhmRjgAMFr7yqZRaJ"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "كورس الأنوثة وضبط الهرمونات",
+   "siteTitle": "كورس الأنوثة وضبط الهرمونات",
+   "url": "https://www.parishiapharma.com/products/curvy-east-offer",
+   "siteDetails": "3 عبوات بـ 720 جنيه بدل 1080جنيه الغرض من العرض 3 علب من Curvy East بكمية تكفي لروتين استخدام منتظم لمدة شهر ونصف، عشان تلتزمي بالكورس وتمنحي جسمك الوقت الكافي للاستفادة من المكونات النباتية ودعم صحة المرأة والتوازن الهر",
+   "items": [
+    {
+     "name": "كيرفي إيست",
+     "qty": 3,
+     "publicPrice": 360,
+     "offerPrice": 240,
+     "productId": "QdWqqxWWHRIg92VFVO2b",
+     "nameEn": "Curvy East"
+    }
+   ],
+   "totalPublic": 1080,
+   "siteCompareAt": 1080,
+   "totalOffer": 720,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "fmhgsrpXB4utjSMOlusN"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "كورس الاسترتش مارك والسيلوليت",
+   "siteTitle": "كورس الاسترتش مارك والسيلوليت",
+   "url": "https://www.parishiapharma.com/products/buy-one-firming-gel-and-get-the-second-with-50-off",
+   "siteDetails": "3 عبوات بـ 500 جنيه بدل 750 جنيه الغرض من العرض 3 علب من Parishia Star Firming Gel لتوفير كمية مناسبة لروتين عناية متواصل بالجسم، تمنح بشرتك فرصة للاستفادة من الاستخدام المنتظم وملاحظة التحسن التدريجي في مظهر السيلوليت و",
+   "items": [
+    {
+     "name": "فيرمنج جل",
+     "qty": 3,
+     "publicPrice": 250,
+     "offerPrice": 167,
+     "productId": "VVvx5OqJ8EEz3jP3gnBG",
+     "nameEn": "Firming Gel",
+     "offerTotal": 500
+    }
+   ],
+   "totalPublic": 750,
+   "siteCompareAt": 750,
+   "totalOffer": 500,
+   "discount": 33,
+   "notes": [],
+   "firestoreId": "HTCdjxmW7Qvxo1RXhVbX"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض النضارة المضاعف",
+   "titleEn": "Double Glow Offer",
+   "siteTitle": "عرض النضارة المضاعف",
+   "url": "https://www.parishiapharma.com/products/2-facial-whiting-serum-whiting-cream",
+   "siteDetails": "احصلي على عبوة Parishia Star Whitening Serum + عبوة Parishia Star Whitening Cream + عبوة إضافية من Parishia Star Whitening Serum هدية مجانية بسعر 750 جنيه بدلًا من 1100 جنيه، مع توصيل مجاني للطلبات فوق 700 جنيه.",
+   "items": [
+    {
+     "name": "سيرم الوجه",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 239,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 272,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    }
+   ],
+   "totalPublic": 1100,
+   "siteCompareAt": 1100,
+   "totalOffer": 750,
+   "discount": 32,
+   "notes": [
+    "فيه علبة سيرم هدية — محسوبة ضمن الكمية"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "كورس البشرة الزجاجية",
+   "siteTitle": "كورس البشرة الزجاجية",
+   "url": "https://www.parishiapharma.com/products/skin-care-bundle",
+   "siteDetails": "3 منتجات للبشرة بسعر 750 بدل 1100 الغرض من العرض كورس البشرة الزجاجية من باريشيا، يجمع بين غسول الوجه وسيروم البشرة وكريم التفتيح، لروتين عناية متكامل صباحًا ومساءً لمدة شهر تقريبًا، وقد تختلف المدة حسب كمية الاستخدام، ع",
+   "items": [
+    {
+     "name": "غسول الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 238,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 273,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    },
+    {
+     "name": "سيرم الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 239,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    }
+   ],
+   "totalPublic": 1100,
+   "siteCompareAt": 1100,
+   "totalOffer": 750,
+   "discount": 32,
+   "notes": [],
+   "firestoreId": "9kzwPz5rm5qHbLLzulDz"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "كورس وقف التساقط والصلع الوراثي",
+   "siteTitle": "كورس وقف التساقط والصلع الوراثي",
+   "url": "https://www.parishiapharma.com/products/hair-boost-bundle-💆-️",
+   "siteDetails": "2hair skino + 1hair lotion بـ 740جنيه بدل 1240 جنيه الغرض من العرض 2 علبة Hairskino مع عبوة لوشن بكمية توفر روتين عناية متكامل لمدة شهرين، يجمع بين الدعم الغذائي الداخلي والعناية الخارجية بفروة الرأس، لمنح الشعر فرصة كاف",
+   "items": [
+    {
+     "name": "هيرسكينو",
+     "qty": 2,
+     "publicPrice": 370,
+     "offerPrice": 260,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    },
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 350,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    }
+   ],
+   "totalPublic": 1240,
+   "siteCompareAt": 1240,
+   "totalOffer": 870,
+   "discount": 30,
+   "notes": [],
+   "firestoreId": "CAmPhGEZBO9G8oSDcIBf"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض رحلة زيادة الوزن الثاني",
+   "url": "https://www.parishiapharma.com/products/عرض-رحلة-زيادة-الوزن-الثاني",
+   "siteDetails": "احصل على 4 عبوات من DajoEast بسعر 660 جنيه بدلًا من 880 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
+   "items": [
+    {
+     "name": "داجو إيست",
+     "qty": 4,
+     "publicPrice": 220,
+     "offerPrice": 165,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    }
+   ],
+   "totalPublic": 880,
+   "siteCompareAt": 880,
+   "totalOffer": 660,
+   "discount": 25,
+   "notes": [
+    "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)",
+    "فيه علبة هدية — محسوبة ضمن الكمية"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض رحلة زيادة الوزن الاول",
+   "url": "https://www.parishiapharma.com/products/عرض-رحلة-زيادة-الوزن-الاول",
+   "siteDetails": "احصل على 4 عبوات من DajoEast بسعر 660 جنيه بدلًا من 880 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
+   "items": [
+    {
+     "name": "داجو إيست",
+     "qty": 4,
+     "publicPrice": 220,
+     "offerPrice": 165,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    }
+   ],
+   "totalPublic": 880,
+   "siteCompareAt": 880,
+   "totalOffer": 660,
+   "discount": 25,
+   "notes": [
+    "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)",
+    "فيه علبة هدية — محسوبة ضمن الكمية"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض التكميم المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-التكميم-المتكامل",
+   "siteDetails": "احصل على عرض التكميم المتكامل اللي بيضم 2 عبوة ProDajo Isolate + 1 عبوة Orcinta + 1 عبوة Firming Gel + 1 عبوة HairSkinO بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "برودجو أيزوليت شوكولاتة",
+     "qty": 1,
+     "publicPrice": 1300,
+     "offerPrice": 976,
+     "productId": "lZAP5qC3oVQvUrFe5soO",
+     "nameEn": "Prodajo Isolate Chocolate"
+    },
+    {
+     "name": "برودجو أيزوليت فانيليا",
+     "qty": 1,
+     "publicPrice": 1300,
+     "offerPrice": 976,
+     "productId": "yzlhxvDrv46WLIqLJTSg",
+     "nameEn": "Prodajo Isolate Vanilla"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 248,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    },
+    {
+     "name": "فيرمنج جل",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 187,
+     "productId": "VVvx5OqJ8EEz3jP3gnBG",
+     "nameEn": "Firming Gel"
+    },
+    {
+     "name": "هيرسكينو",
+     "qty": 1,
+     "publicPrice": 370,
+     "offerPrice": 278,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    }
+   ],
+   "totalPublic": 3550,
+   "siteCompareAt": 3550,
+   "totalOffer": 2665,
+   "discount": 25,
+   "notes": [
+    "نكهة ProDajo باختيار العميل على الموقع — اتحطت شوكولاتة + فانيليا"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض النحافة المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-النحافة-المتكامل",
+   "siteDetails": "احصلي على عرض النحافة المتكامل اللي بيضم 3 عبوات DajoEast + 2 عبوة Curvy East + 1 عبوة Lips & Cheeks Plumper بخصم 25% وشحن مجاني.",
+   "items": [
+    {
+     "name": "داجو إيست",
+     "qty": 3,
+     "publicPrice": 220,
+     "offerPrice": 165,
+     "offerTotal": 496,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    },
+    {
+     "name": "كيرفي إيست",
+     "qty": 2,
+     "publicPrice": 360,
+     "offerPrice": 271,
+     "offerTotal": 541,
+     "productId": "QdWqqxWWHRIg92VFVO2b",
+     "nameEn": "Curvy East"
+    },
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    }
+   ],
+   "totalPublic": 1630,
+   "siteCompareAt": 1630,
+   "totalOffer": 1225,
+   "discount": 25,
+   "notes": [
+    "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض التخسيس المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-التخسيس-المتكامل",
+   "siteDetails": "احصل على عرض التخسيس المتكامل اللي بيضم 2 عبوة Fat Boom + 1 عبوة Insuest + 1 عبوة Parishia Stivia + 1 عبوة Firming Gel بخصم 25% وشحن مجاني.",
+   "items": [
+    {
+     "name": "فات بوم",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "9KLm1eMOT91lIL25cHVy",
+     "nameEn": "Fat Boom"
+    },
+    {
+     "name": "إنسويست",
+     "qty": 1,
+     "publicPrice": 390,
+     "offerPrice": 293,
+     "productId": "NrE65nmJbWjiT2Nzk1aR",
+     "nameEn": "Insuest"
+    },
+    {
+     "name": "ستيفيا",
+     "qty": 1,
+     "publicPrice": 150,
+     "offerPrice": 113,
+     "productId": "24GeKU710OCAw4pdGGE8",
+     "nameEn": "Stevia"
+    },
+    {
+     "name": "فيرمنج جل",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "VVvx5OqJ8EEz3jP3gnBG",
+     "nameEn": "Firming Gel"
+    }
+   ],
+   "totalPublic": 1490,
+   "siteCompareAt": 1490,
+   "totalOffer": 1120,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض الطاقة",
+   "url": "https://www.parishiapharma.com/products/عرض-الطاقة",
+   "siteDetails": "احصل على عرض الطاقة اللي بيضم 1 TurboCita Coffee + 1 TurboCita Lemon + 1 TurboCita Red Apple بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "توربوسيتا قهوة",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 264,
+     "productId": "VsAO3P9VSGWSThK3A3pL",
+     "nameEn": "Turbocita Coffee"
+    },
+    {
+     "name": "توربوسيتا ليمون",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "ZznScqMInp9NY4PJFUml",
+     "nameEn": "Turbocita Lemon"
+    },
+    {
+     "name": "توربوسيتا تفاح",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "PynVNRr5RsYr13M63JZp",
+     "nameEn": "Turbocita Apple"
+    }
+   ],
+   "totalPublic": 1050,
+   "siteCompareAt": 1050,
+   "totalOffer": 790,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض البشرة المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-البشرة-المتكامل",
+   "siteDetails": "احصلي على عرض البشرة المتكامل اللي بيضم 1 Facial Cleanser + 1 whitening Serum + 1 Whitening Cream + 1 Moisturizer Water Gel + 1 Lips & Cheeks Plumper بخصم 25% وشحن مجاني.",
+   "items": [
+    {
+     "name": "غسول الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    },
+    {
+     "name": "سيرم الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 301,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    },
+    {
+     "name": "مرطب Water Gel",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "f8C8VYKYyQfQtm6K3Zcj",
+     "nameEn": "Moisturizer Water Gel"
+    },
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    }
+   ],
+   "totalPublic": 1650,
+   "siteCompareAt": 1650,
+   "totalOffer": 1240,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض المناعة المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-المناعة-المتكامل",
+   "siteDetails": "احصل على عرض المناعة المتكامل اللي بيضم 1 عبوة Sinuest + 1 عبوة Nadoest + 1 عبوة Orcinta بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "سينويست",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 248,
+     "productId": "pXmr7sCEiHKCJ2SSGbEK",
+     "nameEn": "Sinuest"
+    },
+    {
+     "name": "نادو إيست",
+     "qty": 1,
+     "publicPrice": 680,
+     "offerPrice": 510,
+     "productId": "8z1jmNFulqSkOVSFMLSR",
+     "nameEn": "Nado East"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 247,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    }
+   ],
+   "totalPublic": 1340,
+   "siteCompareAt": 1340,
+   "totalOffer": 1005,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض الأداء والقوة للسيدات والرجال",
+   "url": "https://www.parishiapharma.com/products/عرض-الأداء-والقوة-للسيدات-والرجال",
+   "siteDetails": "احصل على عرض الأداء والقوة للسيدات والرجال اللي بيضم 2 عبوة Hammer He + 2 عبوة Hammer She بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "هامر هي",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "D6sbqgWPIvH4QDppuW0I",
+     "nameEn": "Hammer He"
+    },
+    {
+     "name": "هامر شي",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "aKb8AHlX75V2PwJ6uDbJ",
+     "nameEn": "Hammer She"
+    }
+   ],
+   "totalPublic": 1600,
+   "siteCompareAt": 1600,
+   "totalOffer": 1200,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "أطفال",
+   "title": "عرض الأطفال المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-الأطفال-المتكامل",
+   "siteDetails": "احصلي على عرض الأطفال المتكامل اللي بيضم 1 Tamima Shower Gel + 1 Tamima Hair Cream + 1 Tamima Hair Shampoo + 1 Tamima Skin Moisturizer بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "شاور جل تميمة",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "zCTzTimyZRTHUqmX4X3x",
+     "nameEn": "Tamima Kids Shower Gel"
+    },
+    {
+     "name": "كريم شعر تميمة",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 226,
+     "productId": "oA29xMhmkHtxQ1Y8nSqi",
+     "nameEn": "Tamima Kids Hair Cream"
+    },
+    {
+     "name": "شامبو تميمة للأطفال",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "ti7KkYxuwEYj41O907qT",
+     "nameEn": "Tamima Kids Hair Shampoo"
+    },
+    {
+     "name": "مرطب بشرة تميمة",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "2WYvppFc52DdCzjsqEEW",
+     "nameEn": "Tamima Kids Skin Moisturizer"
+    }
+   ],
+   "totalPublic": 1050,
+   "siteCompareAt": 1050,
+   "totalOffer": 790,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض بداية صحية",
+   "url": "https://www.parishiapharma.com/products/عرض-بداية-صحية",
+   "siteDetails": "احصل على عرض التحكم في السكريات اللي بيضم 2 عبوة Insuest + 1 عبوة Parishia Stivia بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "إنسويست",
+     "qty": 2,
+     "publicPrice": 390,
+     "offerPrice": 294,
+     "offerTotal": 587,
+     "productId": "NrE65nmJbWjiT2Nzk1aR",
+     "nameEn": "Insuest"
+    },
+    {
+     "name": "ستيفيا",
+     "qty": 1,
+     "publicPrice": 150,
+     "offerPrice": 113,
+     "productId": "24GeKU710OCAw4pdGGE8",
+     "nameEn": "Stevia"
+    }
+   ],
+   "totalPublic": 930,
+   "siteCompareAt": 930,
+   "totalOffer": 700,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض القوام المتناسق",
+   "url": "https://www.parishiapharma.com/products/عرض-القوام-المتناسق",
+   "siteDetails": "احصل على عرض التخسيس وشد الجسم اللي بيضم 2 عبوة Fat Boom + 1 عبوة Firming Gel بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "فات بوم",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 264,
+     "offerTotal": 527,
+     "productId": "9KLm1eMOT91lIL25cHVy",
+     "nameEn": "Fat Boom"
+    },
+    {
+     "name": "فيرمنج جل",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "VVvx5OqJ8EEz3jP3gnBG",
+     "nameEn": "Firming Gel"
+    }
+   ],
+   "totalPublic": 950,
+   "siteCompareAt": 950,
+   "totalOffer": 715,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر وبشرة",
+   "title": "عرض الشعر والبشرة المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-الشعر-والبشرة-المتكامل",
+   "siteDetails": "احصلي على عرض الشعر والبشرة المتكامل اللي بيضم 1 Facial Cleanser + 1 whitening Serum + 1 Whitening Cream + 1 Hair Lotion + 1 Hair Serum + 1 Anti-Dandruff Shampoo بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "غسول الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    },
+    {
+     "name": "سيرم الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 262,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    },
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 375,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "سيرم الشعر",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    },
+    {
+     "name": "شامبو القشرة",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "unnCiCOvVUfNOyT8FhEG",
+     "nameEn": "Anti-Dandruff Shampoo"
+    }
+   ],
+   "totalPublic": 2400,
+   "siteCompareAt": 2400,
+   "totalOffer": 1800,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض جمالك المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-جمالك-المتكامل",
+   "siteDetails": "احصلي على عرض الأنوثة والجمال اللي بيضم 2 عبوة Curvy East + 1 عبوة Parishia Star Lips & Cheeks Plumper بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "كيرفي إيست",
+     "qty": 2,
+     "publicPrice": 360,
+     "offerPrice": 271,
+     "productId": "QdWqqxWWHRIg92VFVO2b",
+     "nameEn": "Curvy East"
+    },
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    }
+   ],
+   "totalPublic": 970,
+   "siteCompareAt": 970,
+   "totalOffer": 730,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض رحلة زيادة الوزن الثالث",
+   "url": "https://www.parishiapharma.com/products/عرض-رحلة-زيادة-الوزن",
+   "siteDetails": "احصل على 4 عبوات من DajoEast بسعر 660 جنيه بدلًا من 880 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
+   "items": [
+    {
+     "name": "داجو إيست",
+     "qty": 4,
+     "publicPrice": 220,
+     "offerPrice": 165,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    }
+   ],
+   "totalPublic": 880,
+   "siteCompareAt": 880,
+   "totalOffer": 660,
+   "discount": 25,
+   "notes": [
+    "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)",
+    "فيه علبة هدية — محسوبة ضمن الكمية"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض الحيوية اليومية",
+   "url": "https://www.parishiapharma.com/products/عرض-الحيوية-اليومية",
+   "siteDetails": "احصل على عرض الطاقة والترطيب اللي بيضم 2 عبوة TurboCita Coffee + 1 عبوة TurboCita بطعم التفاح أو الليمون بخصم 25%، مع شحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "توربوسيتا قهوة",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 264,
+     "offerTotal": 527,
+     "productId": "VsAO3P9VSGWSThK3A3pL",
+     "nameEn": "Turbocita Coffee"
+    },
+    {
+     "name": "توربوسيتا تفاح",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "PynVNRr5RsYr13M63JZp",
+     "nameEn": "Turbocita Apple"
+    }
+   ],
+   "totalPublic": 1050,
+   "siteCompareAt": 1050,
+   "totalOffer": 790,
+   "discount": 25,
+   "notes": [
+    "التوربوسيتا التالتة تفاح أو ليمون باختيار العميل — اتحطت تفاح"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض القوة من الجذور",
+   "url": "https://www.parishiapharma.com/products/عرض-القوة-من-الجذور",
+   "siteDetails": "احصلي على 2 عبوة Hairskino و1 عبوة Parishia Star Hair Lotion بسعر 930 جنيه بدلًا من 1240 جنيه.",
+   "items": [
+    {
+     "name": "هيرسكينو",
+     "qty": 2,
+     "publicPrice": 370,
+     "offerPrice": 278,
+     "offerTotal": 555,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    },
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 375,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    }
+   ],
+   "totalPublic": 1240,
+   "siteCompareAt": 1240,
+   "totalOffer": 930,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض استعادة النعومة",
+   "url": "https://www.parishiapharma.com/products/عرض-استعادة-النعومة",
+   "siteDetails": "احصلي على 3 عبوات من Firming Gel بسعر 565 جنيه بدلًا من 750 جنيه، عند شراء عبوتين والعبوة الثالثة هدية.",
+   "items": [
+    {
+     "name": "فيرمنج جل",
+     "qty": 3,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "offerTotal": 565,
+     "productId": "VVvx5OqJ8EEz3jP3gnBG",
+     "nameEn": "Firming Gel"
+    }
+   ],
+   "totalPublic": 750,
+   "siteCompareAt": 750,
+   "totalOffer": 565,
+   "discount": 25,
+   "notes": [
+    "فيه علبة هدية — محسوبة ضمن الكمية"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض التوازن الحلو",
+   "url": "https://www.parishiapharma.com/products/عرض-التوازن-الحلو",
+   "siteDetails": "احصل على 4 عبوات من Parishia Stivia بسعر 450 جنيه بدلًا من 600 جنيه، عند شراء 3 عبوات والعبوة الرابعة هدية مجانًا.",
+   "items": [
+    {
+     "name": "ستيفيا",
+     "qty": 4,
+     "publicPrice": 150,
+     "offerPrice": 113,
+     "offerTotal": 450,
+     "productId": "24GeKU710OCAw4pdGGE8",
+     "nameEn": "Stevia"
+    }
+   ],
+   "totalPublic": 600,
+   "siteCompareAt": 600,
+   "totalOffer": 450,
+   "discount": 25,
+   "notes": [
+    "فيه علبة هدية — محسوبة ضمن الكمية"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض تناغم الشعر",
+   "url": "https://www.parishiapharma.com/products/عرض-تناغم-الشعر",
+   "siteDetails": "احصلي على 1 عبوة Hair Lotion و1 عبوة Hair Serum و1 عبوة Anti-Dandruff Hair Shampoo بسعر 975 جنيه بدلًا من 1300 جنيه.",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 375,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "سيرم الشعر",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    },
+    {
+     "name": "شامبو القشرة",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "unnCiCOvVUfNOyT8FhEG",
+     "nameEn": "Anti-Dandruff Shampoo"
+    }
+   ],
+   "totalPublic": 1300,
+   "siteCompareAt": 1300,
+   "totalOffer": 975,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض رحلة الكثافة",
+   "url": "https://www.parishiapharma.com/products/عرض-رحلة-الكثافة",
+   "siteDetails": "احصلي على عرض رحلة الكثافة، 2 عبوة من Parishia Star Hair Lotion + 1 عبوة من Hairskino بسعر 1030 جنيه بدلًا من 1370 جنيه.",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 2,
+     "publicPrice": 500,
+     "offerPrice": 376,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "هيرسكينو",
+     "qty": 1,
+     "publicPrice": 370,
+     "offerPrice": 278,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    }
+   ],
+   "totalPublic": 1370,
+   "siteCompareAt": 1370,
+   "totalOffer": 1030,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض النضارة المتكاملة",
+   "url": "https://www.parishiapharma.com/products/عرض-النضارة-المتكاملة",
+   "siteDetails": "احصلي على 1 عبوة whitening Serum و1 عبوة Facial Cleanser و1 عبوة Moisturizer Water Gel بسعر 750 جنيه بدلًا من 1000 جنيه.",
+   "items": [
+    {
+     "name": "سيرم الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "غسول الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 262,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    },
+    {
+     "name": "مرطب Water Gel",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "f8C8VYKYyQfQtm6K3Zcj",
+     "nameEn": "Moisturizer Water Gel"
+    }
+   ],
+   "totalPublic": 1000,
+   "siteCompareAt": 1000,
+   "totalOffer": 750,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض سر الإشراق",
+   "url": "https://www.parishiapharma.com/products/عرض-سر-الإشراق",
+   "siteDetails": "احصلي على 1 عبوة whitening Serum و1 عبوة Facial Cleanser و1 عبوة Whitening Cream بسعر 825 جنيه بدلًا من 1100 جنيه.",
+   "items": [
+    {
+     "name": "سيرم الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "غسول الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 262,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    }
+   ],
+   "totalPublic": 1100,
+   "siteCompareAt": 1100,
+   "totalOffer": 825,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض تاج الحرير",
+   "url": "https://www.parishiapharma.com/products/عرض-تاج-الحرير",
+   "siteDetails": "احصلي على 1 عبوة Hair Lotion و1 عبوة Hair Serum و1 عبوة Hair Shampoo بسعر 940 جنيه بدلًا من 1250 جنيه.",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 376,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "سيرم الشعر",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 301,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    },
+    {
+     "name": "شامبو الشعر",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "89LEjYZ4D8YaNh0eTUG2",
+     "nameEn": "Hair Shampoo"
+    }
+   ],
+   "totalPublic": 1250,
+   "siteCompareAt": 1250,
+   "totalOffer": 940,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر وبشرة",
+   "title": "عرض لمسات الجمال",
+   "url": "https://www.parishiapharma.com/products/عرض-لمسات-الجمال",
+   "siteDetails": "احصلي على 1 عبوة Lashes Serum و1 عبوة Lips & Cheeks Plumper و1 عبوة Moisturizer Water Gel بسعر 640 جنيه بدلًا من 850 جنيه.",
+   "items": [
+    {
+     "name": "سيرم الرموش",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 226,
+     "productId": "fG8yrL5Lw5uB62IgaJSW",
+     "nameEn": "Lashes Serum"
+    },
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    },
+    {
+     "name": "مرطب Water Gel",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 226,
+     "productId": "f8C8VYKYyQfQtm6K3Zcj",
+     "nameEn": "Moisturizer Water Gel"
+    }
+   ],
+   "totalPublic": 850,
+   "siteCompareAt": 850,
+   "totalOffer": 640,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض الأنوثة المتجددة",
+   "url": "https://www.parishiapharma.com/products/عرض-الأنوثة-المتجددة",
+   "siteDetails": "احصلي على 2 عبوة Hammer She و1 عبوة Orcinta بسعر 850 جنيه بدلًا من 1130 جنيه.",
+   "items": [
+    {
+     "name": "هامر شي",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 301,
+     "productId": "aKb8AHlX75V2PwJ6uDbJ",
+     "nameEn": "Hammer She"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 248,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    }
+   ],
+   "totalPublic": 1130,
+   "siteCompareAt": 1130,
+   "totalOffer": 850,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض القوة المتجددة",
+   "url": "https://www.parishiapharma.com/products/عرض-القوة-المتجددة",
+   "siteDetails": "احصل على 2 عبوة Hammer He و1 عبوة Orcinta بسعر 850 جنيه بدلًا من 1130 جنيه.",
+   "items": [
+    {
+     "name": "هامر هي",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 301,
+     "productId": "D6sbqgWPIvH4QDppuW0I",
+     "nameEn": "Hammer He"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 248,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    }
+   ],
+   "totalPublic": 1130,
+   "siteCompareAt": 1130,
+   "totalOffer": 850,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض العناية بالعضلات",
+   "url": "https://www.parishiapharma.com/products/عرض-العناية-بالعضلات",
+   "siteDetails": "احصل على 3 عبوات من Parishia Star Massage Gel بسعر 565 جنيه بدلًا من 750 جنيه، عند شراء عبوتين والحصول على العبوة الثالثة ضمن العرض.",
+   "items": [
+    {
+     "name": "مساج جل سم النحل",
+     "qty": 3,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "offerTotal": 565,
+     "productId": "l2ghKIdkwweRucShDLR7",
+     "nameEn": "Bee Venom Massage Gel"
+    }
+   ],
+   "totalPublic": 750,
+   "siteCompareAt": 750,
+   "totalOffer": 565,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر وبشرة",
+   "title": "عرض الجمال والحماية",
+   "url": "https://www.parishiapharma.com/products/عرض-الجمال-والحماية",
+   "siteDetails": "احصلي على 1 عبوة Lashes Serum و1 عبوة Lips & Cheeks Plumper و1 عبوة Sunscreen Gel بسعر 715 جنيه بدلًا من 950 جنيه.",
+   "items": [
+    {
+     "name": "سيرم الرموش",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 226,
+     "productId": "fG8yrL5Lw5uB62IgaJSW",
+     "nameEn": "Lashes Serum"
+    },
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    },
+    {
+     "name": "صن سكرين SPF 50",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 301,
+     "productId": "nXT0yDjVVLnfk8yRby6F",
+     "nameEn": "Sunscreen SPF 50"
+    }
+   ],
+   "totalPublic": 950,
+   "siteCompareAt": 950,
+   "totalOffer": 715,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض العناية المتكاملة بالبشرة",
+   "url": "https://www.parishiapharma.com/products/عرض-العناية-المتكاملة-بالبشرة",
+   "siteDetails": "عدد 1 Parishia Star Roll-On Deodorant.\nعدد 1 Parishia Star Whitening Cream.\nعدد 1 Parishia Star Moisturizer Water Gel.",
+   "items": [
+    {
+     "name": "رول أون",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "cv5U2QyA9bP2MQCbOxf3",
+     "nameEn": "Whitening Roll-On"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 301,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    },
+    {
+     "name": "مرطب Water Gel",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 226,
+     "productId": "f8C8VYKYyQfQtm6K3Zcj",
+     "nameEn": "Moisturizer Water Gel"
+    }
+   ],
+   "totalPublic": 950,
+   "siteCompareAt": 950,
+   "totalOffer": 715,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض تجديد الحيوية",
+   "url": "https://www.parishiapharma.com/products/عرض-تجديد-الحيوية",
+   "siteDetails": "احصلي على 1 عبوة Nadoeast و1 عبوة Orcinta و1 عبوة Hairskino بسعر 1035 جنيه بدلًا من 1380 جنيه.",
+   "items": [
+    {
+     "name": "نادو إيست",
+     "qty": 1,
+     "publicPrice": 680,
+     "offerPrice": 510,
+     "productId": "8z1jmNFulqSkOVSFMLSR",
+     "nameEn": "Nado East"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 248,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    },
+    {
+     "name": "هيرسكينو",
+     "qty": 1,
+     "publicPrice": 370,
+     "offerPrice": 277,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    }
+   ],
+   "totalPublic": 1380,
+   "siteCompareAt": 1380,
+   "totalOffer": 1035,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض العناية الثلاثية",
+   "url": "https://www.parishiapharma.com/products/عرض-العناية-الثلاثية",
+   "siteDetails": "احصل على 1 عبوة Prodajo Isolate و1 عبوة Hairskino و1 عبوة Orcinta بسعر 1500 جنيه بدلًا من 2000 جنيه.",
+   "items": [
+    {
+     "name": "برودجو أيزوليت شوكولاتة",
+     "qty": 1,
+     "publicPrice": 1300,
+     "offerPrice": 975,
+     "productId": "lZAP5qC3oVQvUrFe5soO",
+     "nameEn": "Prodajo Isolate Chocolate"
+    },
+    {
+     "name": "هيرسكينو",
+     "qty": 1,
+     "publicPrice": 370,
+     "offerPrice": 278,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 247,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    }
+   ],
+   "totalPublic": 2000,
+   "siteCompareAt": 2000,
+   "totalOffer": 1500,
+   "discount": 25,
+   "notes": [
+    "نكهة ProDajo باختيار العميل على الموقع — اتحطت شوكولاتة"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر وبشرة",
+   "title": "عرض العناية بالشفاه والرموش",
+   "url": "https://www.parishiapharma.com/products/عرض-العناية-بالشفاه-والرموش",
+   "siteDetails": "عدد 2 Parishia Star Lips & Cheeks Plumper + عدد 1 Parishia Star Lashes Serum.",
+   "items": [
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "offerTotal": 375,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    },
+    {
+     "name": "سيرم الرموش",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "fG8yrL5Lw5uB62IgaJSW",
+     "nameEn": "Lashes Serum"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض دعم المناعة والتنفس",
+   "url": "https://www.parishiapharma.com/products/عرض-دعم-المناعة-والتنفس",
+   "siteDetails": "عدد 2 سينوايست + عدد 1 أوركينتا.",
+   "items": [
+    {
+     "name": "سينويست",
+     "qty": 2,
+     "publicPrice": 330,
+     "offerPrice": 249,
+     "offerTotal": 497,
+     "productId": "pXmr7sCEiHKCJ2SSGbEK",
+     "nameEn": "Sinuest"
+    },
+    {
+     "name": "أوركينتا",
+     "qty": 1,
+     "publicPrice": 330,
+     "offerPrice": 248,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    }
+   ],
+   "totalPublic": 990,
+   "siteCompareAt": 990,
+   "totalOffer": 745,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض العناية المتكاملة بالشعر",
+   "url": "https://www.parishiapharma.com/products/عرض-العناية-المتكاملة-بالشعر",
+   "siteDetails": "عدد 1 Parishia Star Hair Lotion + عدد 1 Parishia Star Leave-In Conditioner + عدد 1 Parishia Star Hair Serum.",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 375,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "ليف إن",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "iTETcWfnHBXBlceYeie6",
+     "nameEn": "Leave-In Conditioner"
+    },
+    {
+     "name": "سيرم الشعر",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    }
+   ],
+   "totalPublic": 1200,
+   "siteCompareAt": 1200,
+   "totalOffer": 900,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض الوزن الصحي والأنوثة",
+   "url": "https://www.parishiapharma.com/products/عرض-الوزن-الصحي-والأنوثة",
+   "siteDetails": "عدد 2 Curvy East – كيرفي إيست + عدد 2 DAJOEAST – داجو إيست.",
+   "items": [
+    {
+     "name": "كيرفي إيست",
+     "qty": 2,
+     "publicPrice": 360,
+     "offerPrice": 270,
+     "productId": "QdWqqxWWHRIg92VFVO2b",
+     "nameEn": "Curvy East"
+    },
+    {
+     "name": "داجو إيست",
+     "qty": 2,
+     "publicPrice": 220,
+     "offerPrice": 165,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    }
+   ],
+   "totalPublic": 1160,
+   "siteCompareAt": 1160,
+   "totalOffer": 870,
+   "discount": 25,
+   "notes": [
+    "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض داجو إيست: علبة والتانية بنص التمن",
+   "titleEn": "DajoEast: second box at half price",
+   "siteTitle": "DajoEast flavors and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/dajoeast-flavors-and-2nd-with-50-off",
+   "siteDetails": "عرض DajoEast، اشتري عبوة بسعر 220 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 110 جنيه فقط.",
+   "items": [
+    {
+     "name": "داجو إيست",
+     "qty": 2,
+     "publicPrice": 220,
+     "offerPrice": 165,
+     "productId": "EQuqFCDorP6Y2MU5bxbD",
+     "nameEn": "DajoEast"
+    }
+   ],
+   "totalPublic": 440,
+   "siteCompareAt": 440,
+   "totalOffer": 330,
+   "discount": 25,
+   "notes": [
+    "نكهات DajoEast باختيار العميل (المنتج واحد في الكتالوج)"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "أطفال",
+   "title": "عرض مرطب بشرة تميمة: علبة والتانية بنص التمن",
+   "titleEn": "Tamima Kids Skin Moisturizer: second at half price",
+   "siteTitle": "Tamima Kids Skin Moisturizer and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/tamima-kids-skin-moisturizer-and-2nd-with-50-off",
+   "siteDetails": "عرض Tamima Kids Skin Moisturizer، اشتري عبوة بسعر 250 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 125 جنيه فقط.",
+   "items": [
+    {
+     "name": "مرطب بشرة تميمة",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "2WYvppFc52DdCzjsqEEW",
+     "nameEn": "Tamima Kids Skin Moisturizer"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "أطفال",
+   "title": "عرض شاور جل تميمة: علبة والتانية بنص التمن",
+   "titleEn": "Tamima Kids Shower Gel: second at half price",
+   "siteTitle": "Tamima Kids Shower Gel and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/tamima-kids-shower-gel-and-2nd-with-50-off",
+   "siteDetails": "عرض Tamima Kids Shower Gel، اشتري عبوة بسعر 250 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 125 جنيه فقط.",
+   "items": [
+    {
+     "name": "شاور جل تميمة",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "zCTzTimyZRTHUqmX4X3x",
+     "nameEn": "Tamima Kids Shower Gel"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "أطفال",
+   "title": "عرض كريم شعر تميمة: علبة والتانية بنص التمن",
+   "titleEn": "Tamima Kids Hair Cream: second at half price",
+   "siteTitle": "Tamima Kids Hair Cream and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/tamima-kids-hair-cream-and-2nd-with-50-off",
+   "siteDetails": "عرض Tamima Kids Hair Cream، اشتري عبوة بسعر 300 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 150 جنيه فقط.",
+   "items": [
+    {
+     "name": "كريم شعر تميمة",
+     "qty": 2,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "oA29xMhmkHtxQ1Y8nSqi",
+     "nameEn": "Tamima Kids Hair Cream"
+    }
+   ],
+   "totalPublic": 600,
+   "siteCompareAt": 600,
+   "totalOffer": 450,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "أطفال",
+   "title": "عرض شامبو تميمة للأطفال: علبة والتانية بنص التمن",
+   "titleEn": "Tamima Kids Hair Shampoo: second at half price",
+   "siteTitle": "Tamima Kids Hair Shampoo and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/tamima-kids-hair-shampoo-and-2nd-with-50-off",
+   "siteDetails": "عرض Tamima Kids Hair Shampoo، اشتري عبوة بسعر 250 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 125 جنيه فقط.",
+   "items": [
+    {
+     "name": "شامبو تميمة للأطفال",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "ti7KkYxuwEYj41O907qT",
+     "nameEn": "Tamima Kids Hair Shampoo"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض نادو إيست: علبة والتانية بنص التمن",
+   "titleEn": "Nado East: second box at half price",
+   "siteTitle": "Nado East and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/nado-east-and-2nd-with-50-off",
+   "siteDetails": "عرض Nado East، اشتري عبوة بسعر 680 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 340 جنيه فقط.",
+   "items": [
+    {
+     "name": "نادو إيست",
+     "qty": 2,
+     "publicPrice": 680,
+     "offerPrice": 510,
+     "productId": "8z1jmNFulqSkOVSFMLSR",
+     "nameEn": "Nado East"
+    }
+   ],
+   "totalPublic": 1360,
+   "siteCompareAt": 1360,
+   "totalOffer": 1020,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض هامر شي: علبة والتانية بنص التمن",
+   "titleEn": "Hammer She: second box at half price",
+   "siteTitle": "Hammer She and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/hammer-she-and-2nd-with-50-off",
+   "siteDetails": "عرض Hammer She، اشتري عبوة بسعر 400 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 200 جنيه فقط.",
+   "items": [
+    {
+     "name": "هامر شي",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "aKb8AHlX75V2PwJ6uDbJ",
+     "nameEn": "Hammer She"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض هامر هي: علبة والتانية بنص التمن",
+   "titleEn": "Hammer He: second box at half price",
+   "siteTitle": "Hammer He and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/hammer-he-and-2nd-with-50-off",
+   "siteDetails": "عرض Hammer He، اشتري عبوة بسعر 400 جنيه واحصل على العبوة الثانية بنصف السعر، بسعر 200 جنيه فقط.",
+   "items": [
+    {
+     "name": "هامر هي",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "D6sbqgWPIvH4QDppuW0I",
+     "nameEn": "Hammer He"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض بلامبر الشفايف والخدود: علبة والتانية بنص التمن",
+   "titleEn": "Lip & Cheeks Plumper: second at half price",
+   "siteTitle": "Parishia Star Lip & Cheeks Plumper and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/parishia-star-lip-cheeks-plumper-and-2nd-with-50-off",
+   "siteDetails": "عرض Parishia Star Lip & Cheeks Plumper، اشتري عبوة بسعر 250 جنيه واحصلي على العبوة الثانية بنصف السعر، بسعر 125 جنيه فقط.",
+   "items": [
+    {
+     "name": "بلامبر الشفايف والخدود",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "wC1KDZP0adwzmFrdJfwf",
+     "nameEn": "Lip & Cheeks Plumper"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر وبشرة",
+   "title": "عرض سيرم الرموش: علبة والتانية بنص التمن",
+   "titleEn": "Lashes Serum: second at half price",
+   "siteTitle": "Parishia Star Lashes Serum and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/parishia-star-lashes-serum-and-2nd-with-50-off",
+   "siteDetails": "عرض Parishia Star Lashes Serum: اشتري العبوة الأولى بسعر 300 جنيه، واحصلي على العبوة الثانية بخصم 50% بسعر 150 جنيه فقط.",
+   "items": [
+    {
+     "name": "سيرم الرموش",
+     "qty": 2,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "fG8yrL5Lw5uB62IgaJSW",
+     "nameEn": "Lashes Serum"
+    }
+   ],
+   "totalPublic": 600,
+   "siteCompareAt": 600,
+   "totalOffer": 450,
+   "discount": 25,
+   "notes": []
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض برودجو أيزوليت: علبة والتانية بنص التمن",
+   "siteTitle": "Prodajo Isolate flavors and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/offer-buy-two-prodajo-isolate-chocolate-flavor",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "برودجو أيزوليت فانيليا",
+     "qty": 1,
+     "publicPrice": 1300,
+     "offerPrice": 975,
+     "productId": "yzlhxvDrv46WLIqLJTSg",
+     "nameEn": "Prodajo Isolate Vanilla"
+    },
+    {
+     "name": "برودجو أيزوليت شوكولاتة",
+     "qty": 1,
+     "publicPrice": 1300,
+     "offerPrice": 975,
+     "productId": "lZAP5qC3oVQvUrFe5soO",
+     "nameEn": "Prodajo Isolate Chocolate"
+    }
+   ],
+   "totalPublic": 2600,
+   "siteCompareAt": 2600,
+   "totalOffer": 1950,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "KBXUVRQLMpDldPY6isfo"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض مساج جل سم النحل: علبة والتانية بنص التمن",
+   "siteTitle": "MASSAGE GEL and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/massage-gel-and-2nd-with-50-off",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "مساج جل سم النحل",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "l2ghKIdkwweRucShDLR7",
+     "nameEn": "Bee Venom Massage Gel"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "C9BaeU9tggBYkEdHQAAQ"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض فيرمنج جل: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Firming Gel and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/parishia-star-firming-gel-and-2nd-with-50-off",
+   "siteDetails": "1 Firming Gel + العبوة الثانية بنصف الثمن ضاعفي روتين العناية بجسمك واستفيدي من العرض لفترة محدودة.",
+   "items": [
+    {
+     "name": "فيرمنج جل",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "VVvx5OqJ8EEz3jP3gnBG",
+     "nameEn": "Firming Gel"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "4z4WXO4BjbFPQ1whBBam"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "مكملات غذائية",
+   "title": "عرض أوركينتا: علبة والتانية بنص التمن",
+   "siteTitle": "ORCINTA and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/orcinta-and-2nd-with-50-off",
+   "siteDetails": "اشتري علبة Orcinta واحصلي على العلبة الثانية بنصف الثمن.",
+   "items": [
+    {
+     "name": "أوركينتا",
+     "qty": 2,
+     "publicPrice": 330,
+     "offerPrice": 247.5,
+     "productId": "ys2hhosChQJbfgcuP6Bg",
+     "nameEn": "Orcinta"
+    }
+   ],
+   "totalPublic": 660,
+   "siteCompareAt": 660,
+   "totalOffer": 495,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "vVvUhRvJBbLsRXC9jodK"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض هيرسكينو: علبة والتانية بنص التمن",
+   "siteTitle": "HAIRSKINO dietary supplement and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/hairskino-and-2nd-with-50-off",
+   "siteDetails": "عبوتان HairSkinO بسعر 555 جنيه بدلًا من 740 جنيه.",
+   "items": [
+    {
+     "name": "هيرسكينو",
+     "qty": 2,
+     "publicPrice": 370,
+     "offerPrice": 277.5,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    }
+   ],
+   "totalPublic": 740,
+   "siteCompareAt": 740,
+   "totalOffer": 555,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "7Ugq1IwdS3xByQL3V73d"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض توربوسيتا: علبة والتانية بنص التمن",
+   "siteTitle": "Turbocita Flavors and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/turbocita-flavors-one-and-the-second-with-50",
+   "siteDetails": "عرض TurboCita Flavors من باريشيا فارما: اشتري العبوة الأولى بسعر 350 جنيهًا واحصلي على العبوة الثانية بخصم 50% بسعر 175 جنيهًا فقط، ليصبح إجمالي العرض 525 جنيهًا بدلًا من 700 جنيه، بتوفير 175 جنيهًا وخصم إجمالي 25%.",
+   "items": [
+    {
+     "name": "توربوسيتا قهوة",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 262.5,
+     "productId": "VsAO3P9VSGWSThK3A3pL",
+     "nameEn": "Turbocita Coffee"
+    }
+   ],
+   "totalPublic": 700,
+   "siteCompareAt": 700,
+   "totalOffer": 525,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "rcNXhgR9XvRlGIv4JXNX"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض فات بوم: علبة والتانية بنص التمن",
+   "siteTitle": "FATBOOM and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/fatboom-and-2nd-with-50-off",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "فات بوم",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 262.5,
+     "productId": "9KLm1eMOT91lIL25cHVy",
+     "nameEn": "Fat Boom"
+    }
+   ],
+   "totalPublic": 700,
+   "siteCompareAt": 700,
+   "totalOffer": 525,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "MjV1Sf82ZYstGgQhAh5h"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض إنسويست: علبة والتانية بنص التمن",
+   "siteTitle": "Insuest and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/2-insuest",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "إنسويست",
+     "qty": 2,
+     "publicPrice": 390,
+     "offerPrice": 292.5,
+     "productId": "NrE65nmJbWjiT2Nzk1aR",
+     "nameEn": "Insuest"
+    }
+   ],
+   "totalPublic": 780,
+   "siteCompareAt": 780,
+   "totalOffer": 585,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "QXnf1isiv72hnJwPRURU"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض ليف إن: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Leave-In Conditioner and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/كورس-العناية-بالكيرلز",
+   "siteDetails": "احصلي على عبوتين من Parishia Star Leave-In Conditioner بحجم 150 جم للعبوة بسعر 450 جنيه بدلًا من 600 جنيه.",
+   "items": [
+    {
+     "name": "ليف إن",
+     "qty": 2,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "iTETcWfnHBXBlceYeie6",
+     "nameEn": "Leave-In Conditioner"
+    }
+   ],
+   "totalPublic": 600,
+   "siteCompareAt": 600,
+   "totalOffer": 450,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "gm1fFQ3JYzznCRXUZERz"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض شامبو القشرة: علبة والتانية بنص التمن",
+   "siteTitle": "Anti-Dandruff Shampoo Parishia Star and  2nd 50% OFF",
+   "url": "https://www.parishiapharma.com/products/buy-one-anti-dandruff-shampoo-get-the-2nd-50-off",
+   "siteDetails": "اشتري واحد واحصلي على الثاني بنصف الثمن السعر: 600 جنيه فقط",
+   "items": [
+    {
+     "name": "شامبو القشرة",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "unnCiCOvVUfNOyT8FhEG",
+     "nameEn": "Anti-Dandruff Shampoo"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "FrK32cPFKigq7UH089zR"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض شامبو الشعر: علبة والتانية بنص التمن",
+   "siteTitle": "Hair shampoo Parishia Star and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/hair-shampoo-and-2nd-with-50-off",
+   "siteDetails": "يضم عرض العناية المزدوجة بالشعر عبوتين من Parishia Star Hair Shampoo بحجم 200 مل لكل عبوة، بتركيبة تجمع بين مكونات داعمة للعناية بالشعر وفروة الرأس، من أبرزها Procapil 2% ، Kamigen E-K 5% ، Jojoba Oil ، Almond Oil ، Pant",
+   "items": [
+    {
+     "name": "شامبو الشعر",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 262.5,
+     "productId": "89LEjYZ4D8YaNh0eTUG2",
+     "nameEn": "Hair Shampoo"
+    }
+   ],
+   "totalPublic": 700,
+   "siteCompareAt": 700,
+   "totalOffer": 525,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "az6B5Sb3NQtIHs8M5Gwr"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض رول أون: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Roll-On Deodorant and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/parishia-star-roll-on-deodorant-and-2nd-with-50-off",
+   "siteDetails": "يضم العرض عبوتين من Parishia Star Roll-On Deodorant بحجم 60 مل، بتركيبة خالية من أملاح الألومنيوم والبارابين، مصممة لتوفير حماية من رائحة العرق لمدة تصل إلى 48 ساعة، مع العناية بمظهر منطقة تحت الإبط.",
+   "items": [
+    {
+     "name": "رول أون",
+     "qty": 2,
+     "publicPrice": 250,
+     "offerPrice": 187.5,
+     "productId": "cv5U2QyA9bP2MQCbOxf3",
+     "nameEn": "Whitening Roll-On"
+    }
+   ],
+   "totalPublic": 500,
+   "siteCompareAt": 500,
+   "totalOffer": 375,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "9afDaj3NDqE6k6yCpYby"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض سيرم الشعر: علبة والتانية بنص التمن",
+   "siteTitle": "Hair serum Parishia Star and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/hair-serum-and-2nd-with-50-off",
+   "siteDetails": "يضم عرض إشراقة الشعر عبوتين من Parishia Star Hair Serum ، بتركيبة تجمع بين Silicone 1501 و Cyclopentasiloxane لتكوين طبقة واقية حول الشعرة تساعد على حماية سطحها من تأثير الحرارة والعوامل البيئية، مع منح الشعر مظهرًا أكثر",
+   "items": [
+    {
+     "name": "سيرم الشعر",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "mKGIDs41IJRPwABb93qj"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض مرطب Water Gel: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Moisturizer Water Gel and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/كورس-الترطيب-المزدوج",
+   "siteDetails": "استمتعي بترطيب مضاعف مع Parishia Star Moisturizer Water Gel من خلال عرض مميز يضم عبوتين بحجم 60 جم بسعر 450 جنيه بدلًا من 600 جنيه.",
+   "items": [
+    {
+     "name": "مرطب Water Gel",
+     "qty": 2,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "f8C8VYKYyQfQtm6K3Zcj",
+     "nameEn": "Moisturizer Water Gel"
+    }
+   ],
+   "totalPublic": 600,
+   "siteCompareAt": 600,
+   "totalOffer": 450,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "d80iHf8O0uoXaH4mc0nG"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض سيرم الوجه: علبة والتانية بنص التمن",
+   "siteTitle": "Whitening serum Parishia Star and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/facial-serum-and-2nd-with-50-off",
+   "siteDetails": "يمنحكِ عرض الإشراقة المزدوجة عبوتين من Parishia Facial Serum بسعر 525 جنيه بدلًا من 700 جنيه.",
+   "items": [
+    {
+     "name": "سيرم الوجه",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 262.5,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    }
+   ],
+   "totalPublic": 700,
+   "siteCompareAt": 700,
+   "totalOffer": 525,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "pokdEeFsHgqnqMIriHrH"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض صن سكرين SPF 50: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Sunscreen Gel SPF +50 and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/كورس-الحماية-المزدوجة",
+   "siteDetails": "يضم عرض الحماية المزدوجة عبوتين من Parishia Star Sunscreen Gel SPF 50+ ، بحجم 60 جم لكل عبوة، بتركيبة جل خفيفة مصممة خصيصًا للبشرة الدهنية والمختلطة، وتوفر حماية واسعة الطيف من أشعة UVA/UVB مع لمسة نهائية مريحة ومضادة لل",
+   "items": [
+    {
+     "name": "صن سكرين SPF 50",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "nXT0yDjVVLnfk8yRby6F",
+     "nameEn": "Sunscreen SPF 50"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "A0BGVSY6NKYlsZD6k7Fx"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض كريم التفتيح: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Whitening cream and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/facial-whiting-cream-and-2nd-with-50-off",
+   "siteDetails": "احصلي على: 2 عبوة Parishia Star Whitening Cream بحجم 50 جم خصم 50% على القطعة الثانية السعر: 600 جنيه بدلًا من 800 جنيه",
+   "items": [
+    {
+     "name": "كريم التفتيح",
+     "qty": 2,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    }
+   ],
+   "totalPublic": 800,
+   "siteCompareAt": 800,
+   "totalOffer": 600,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "3baAQY9EHyXrwaUxcZZ0"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "عرض غسول الوجه: علبة والتانية بنص التمن",
+   "siteTitle": "facial cleanser Parishia Star and  2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/facial-cleanser-and-2nd-with-50-off",
+   "siteDetails": "2 × Parishia Facial Cleanser – 200 مل السعر: 525 جنيه بدلًا من 700 جنيه الشحن: مجاني",
+   "items": [
+    {
+     "name": "غسول الوجه",
+     "qty": 2,
+     "publicPrice": 350,
+     "offerPrice": 262.5,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    }
+   ],
+   "totalPublic": 700,
+   "siteCompareAt": 700,
+   "totalOffer": 525,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "ZNlonGW1yDtA4zKkE1Nm"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "كورس التحلية الطبيعية",
+   "siteTitle": "كورس التحلية الطبيعية",
+   "url": "https://www.parishiapharma.com/products/buy-3-stivia-and-4rd-free",
+   "siteDetails": "3 عبوات و الرابعة مجاناً بسعر 450 بدل 600 الغرض من العرض 4 علب من سكر باريشيا ستيفيا بكمية تكفي لأكثر من 3 شهور عند استخدام كيسين يوميًا، عشان تستمتعي بالتحلية الطبيعية في مشروباتك وأكلاتك المفضلة، وتستمري في تقليل استهل",
+   "items": [
+    {
+     "name": "ستيفيا",
+     "qty": 4,
+     "publicPrice": 150,
+     "offerPrice": 112.5,
+     "productId": "24GeKU710OCAw4pdGGE8",
+     "nameEn": "Stevia"
+    }
+   ],
+   "totalPublic": 600,
+   "siteCompareAt": 600,
+   "totalOffer": 450,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "udPrtX2T5UUwGcjBeQep"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "بشرة",
+   "title": "باندل العناية بالبشرة المتكامل Gold",
+   "siteTitle": "باندل العناية بالبشرة المتكامل Gold",
+   "url": "https://www.parishiapharma.com/products/باندل-العناية-بالبشرة-المتكامل-copy",
+   "siteDetails": "1 × غسول الوجه 1 × مرطب 1 × سيروم التفتيح 1 × كريم التفتيح طريقة الاستخدام يُستخدم غسول الوجه لتنظيف البشرة وإزالة الشوائب والدهون الزائدة.",
+   "items": [
+    {
+     "name": "غسول الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 262,
+     "productId": "ZTBwlDaq7gnhzi1bg72I",
+     "nameEn": "Facial Cleanser"
+    },
+    {
+     "name": "مرطب Water Gel",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 225,
+     "productId": "f8C8VYKYyQfQtm6K3Zcj",
+     "nameEn": "Moisturizer Water Gel"
+    },
+    {
+     "name": "سيرم الوجه",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 263,
+     "productId": "2mTpw3ES0EeOgiFmU2Ew",
+     "nameEn": "Whitening Serum"
+    },
+    {
+     "name": "كريم التفتيح",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "u2D10MU5MUoA4EaWH5vj",
+     "nameEn": "Whitening Cream"
+    }
+   ],
+   "totalPublic": 1400,
+   "siteCompareAt": 1400,
+   "totalOffer": 1050,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "vRU1P09tpBBtFZtSSCLt"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "أطفال",
+   "title": "باندل العناية الكاملة للأطفال Gold",
+   "siteTitle": "باندل العناية الكاملة للأطفال Gold",
+   "url": "https://www.parishiapharma.com/products/باندل-العناية-الكاملة-للأطفال-copy",
+   "siteDetails": "شامبو تاميما كيدز للشعر | 200 مل المكونات الأساسية: كوكاميدوبروبيل بيتايين، كوكو جلوكوزيد، جلسرين، بانثينول، بروفيتامين B5، مستخلص البابونج، الألوفيرا وفيتامين E.",
+   "items": [
+    {
+     "name": "شامبو تميمة للأطفال",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "ti7KkYxuwEYj41O907qT",
+     "nameEn": "Tamima Kids Hair Shampoo"
+    },
+    {
+     "name": "كريم شعر تميمة",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 226,
+     "productId": "oA29xMhmkHtxQ1Y8nSqi",
+     "nameEn": "Tamima Kids Hair Cream"
+    },
+    {
+     "name": "شاور جل تميمة",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "zCTzTimyZRTHUqmX4X3x",
+     "nameEn": "Tamima Kids Shower Gel"
+    },
+    {
+     "name": "مرطب بشرة تميمة",
+     "qty": 1,
+     "publicPrice": 250,
+     "offerPrice": 188,
+     "productId": "2WYvppFc52DdCzjsqEEW",
+     "nameEn": "Tamima Kids Skin Moisturizer"
+    }
+   ],
+   "totalPublic": 1050,
+   "siteCompareAt": 1050,
+   "totalOffer": 790,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "hQUw7tPxiwkWwICJbA8j"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "باندل العناية بالشعر المتكامل Gold",
+   "siteTitle": "باندل العناية بالشعر المتكامل Gold",
+   "url": "https://www.parishiapharma.com/products/باندل-العناية-بالشعر-المتكامل-copy",
+   "siteDetails": "1 × شامبو مضاد للقشرة 1 × لوشن الشعر 1 × سيروم الشعر 1 × هيرسكينو السعر والعرض السعر الحالي: 1,250 جنيه السعر قبل الخصم: 1,670 جنيه وفّر: 420 جنيه 🚚 الشحن مجانًا",
+   "items": [
+    {
+     "name": "شامبو القشرة",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 300,
+     "productId": "unnCiCOvVUfNOyT8FhEG",
+     "nameEn": "Anti-Dandruff Shampoo"
+    },
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 374,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "سيرم الشعر",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 299,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    },
+    {
+     "name": "هيرسكينو",
+     "qty": 1,
+     "publicPrice": 370,
+     "offerPrice": 277,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    }
+   ],
+   "totalPublic": 1670,
+   "siteCompareAt": 1670,
+   "totalOffer": 1250,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "9BlbypmiWHp9XXH3KbDE"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض كيرفي إيست: علبة والتانية بنص التمن",
+   "siteTitle": "Curvy East and 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/curvy-east-and-2nd-with-50-off",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "كيرفي إيست",
+     "qty": 2,
+     "publicPrice": 360,
+     "offerPrice": 270,
+     "productId": "QdWqqxWWHRIg92VFVO2b",
+     "nameEn": "Curvy East"
+    }
+   ],
+   "totalPublic": 720,
+   "siteCompareAt": 720,
+   "totalOffer": 540,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "IZWaqbW9IxJ0AOFNAXFo"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض لوشن الشعر: علبة والتانية بنص التمن",
+   "siteTitle": "Parishia Star Hair Lotion + 2nd with 50% off",
+   "url": "https://www.parishiapharma.com/products/hair-lotion-and-2nd-with-50-off",
+   "siteDetails": "",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 2,
+     "publicPrice": 500,
+     "offerPrice": 375,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    }
+   ],
+   "totalPublic": 1000,
+   "siteCompareAt": 1000,
+   "totalOffer": 750,
+   "discount": 25,
+   "notes": [],
+   "firestoreId": "sTaTPH1l6huMCH4ZYxX7"
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "شعر",
+   "title": "عرض الشعر المتكامل",
+   "url": "https://www.parishiapharma.com/products/عرض-الشعر-المتكامل",
+   "siteDetails": "احصلي على عرض الشعر المتكامل اللي بيضم 1 Hair Lotion + 1 HairSkinO + 1 Hair Serum + 1 Hair Shampoo + 1 Lashes Serum + 1 Leave-In Conditioner بخصم 25% وشحن مجاني للطلبات اللي قيمتها أكتر من 700 جنيه.",
+   "items": [
+    {
+     "name": "لوشن الشعر",
+     "qty": 1,
+     "publicPrice": 500,
+     "offerPrice": 383,
+     "productId": "CfTPNWxr0ZDZalg0wCt0",
+     "nameEn": "Hair Lotion"
+    },
+    {
+     "name": "هيرسكينو",
+     "qty": 1,
+     "publicPrice": 370,
+     "offerPrice": 283,
+     "productId": "6hY32sXRp9AIpnXyHcT8",
+     "nameEn": "Hairskino"
+    },
+    {
+     "name": "سيرم الشعر",
+     "qty": 1,
+     "publicPrice": 400,
+     "offerPrice": 306,
+     "productId": "6eO0qbU8dNQqW5wCZqKZ",
+     "nameEn": "Hair Serum"
+    },
+    {
+     "name": "شامبو الشعر",
+     "qty": 1,
+     "publicPrice": 350,
+     "offerPrice": 268,
+     "productId": "89LEjYZ4D8YaNh0eTUG2",
+     "nameEn": "Hair Shampoo"
+    },
+    {
+     "name": "سيرم الرموش",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 230,
+     "productId": "fG8yrL5Lw5uB62IgaJSW",
+     "nameEn": "Lashes Serum"
+    },
+    {
+     "name": "ليف إن",
+     "qty": 1,
+     "publicPrice": 300,
+     "offerPrice": 230,
+     "productId": "iTETcWfnHBXBlceYeie6",
+     "nameEn": "Leave-In Conditioner"
+    }
+   ],
+   "totalPublic": 2220,
+   "siteCompareAt": 2270,
+   "totalOffer": 1700,
+   "discount": 23,
+   "notes": [
+    "⚠️ مجموع أسعار الجمهور للمنتجات 2220 بينما السعر قبل الخصم على الموقع 2270"
+   ]
+  },
+  {
+   "company": "باريشيا فارما",
+   "category": "وزن ورشاقة",
+   "title": "عرض الستيفيا: علبتين والتالتة بنص التمن",
+   "siteTitle": "Parishia Stivia and 3rd with 50% off",
+   "url": "https://www.parishiapharma.com/products/buy-2-stivia-and-3rd-with-50-off",
+   "siteDetails": "عرض Parishia Stevia من باريشيا فارما: اشتري عبوتين بسعر 150 جنيهًا للعبوة الواحدة، واحصلي على العبوة الثالثة بخصم 50% بسعر 75 جنيهًا فقط، ليصبح إجمالي العرض 375 جنيهًا بدلًا من 450 جنيهًا، بتوفير 75 جنيهًا وخصم إجمالي حو",
+   "items": [
+    {
+     "name": "ستيفيا",
+     "qty": 3,
+     "publicPrice": 150,
+     "offerPrice": 125,
+     "productId": "24GeKU710OCAw4pdGGE8",
+     "nameEn": "Stevia"
+    }
+   ],
+   "totalPublic": 450,
+   "siteCompareAt": 450,
+   "totalOffer": 375,
+   "discount": 17,
+   "notes": [],
+   "firestoreId": "YKtixfuD6TxGW9Kp15V9"
   }
+ ],
+ "firestoreComparison": {
+  "unhiddenFromHidden": [
+   "قوة الأنثى (3 علب هامر شي)",
+   "كورس الرجل المتكامل (3 علب هامر هي)",
+   "عرض الستيفيا: علبتين والتالتة بنص التمن",
+   "عرض برودجو أيزوليت: علبة والتانية بنص التمن",
+   "عرض مساج جل سم النحل: علبة والتانية بنص التمن",
+   "عرض فيرمنج جل: علبة والتانية بنص التمن",
+   "عرض أوركينتا: علبة والتانية بنص التمن",
+   "عرض هيرسكينو: علبة والتانية بنص التمن",
+   "عرض توربوسيتا: علبة والتانية بنص التمن",
+   "عرض فات بوم: علبة والتانية بنص التمن",
+   "عرض إنسويست: علبة والتانية بنص التمن",
+   "عرض ليف إن: علبة والتانية بنص التمن",
+   "عرض شامبو القشرة: علبة والتانية بنص التمن",
+   "عرض شامبو الشعر: علبة والتانية بنص التمن",
+   "عرض رول أون: علبة والتانية بنص التمن",
+   "عرض سيرم الشعر: علبة والتانية بنص التمن",
+   "عرض مرطب Water Gel: علبة والتانية بنص التمن",
+   "عرض سيرم الوجه: علبة والتانية بنص التمن",
+   "عرض صن سكرين SPF 50: علبة والتانية بنص التمن",
+   "عرض كريم التفتيح: علبة والتانية بنص التمن",
+   "عرض غسول الوجه: علبة والتانية بنص التمن",
+   "كورس الصلع الوراثي والإنبات",
+   "كورس وقف التساقط والصلع الوراثي",
+   "كورس وقف التساقط وتقوية الأظافر (3 علب هيرسكينو)",
+   "كورس العظام والمفاصل والخشونة (3 مساج جل سم النحل)",
+   "كورس التحلية الطبيعية",
+   "كورس سد الشهية والحرق",
+   "كورس البشرة الزجاجية",
+   "كورس مقاومة الإنسولين وثبات الوزن",
+   "كورس عملية الحرق والطاقة",
+   "كورس الأنوثة وضبط الهرمونات",
+   "كورس الاسترتش مارك والسيلوليت",
+   "باندل العناية بالبشرة المتكامل Gold",
+   "باندل العناية الكاملة للأطفال Gold",
+   "عرض كيرفي إيست وداجو إيست",
+   "باندل العناية بالشعر المتكامل Gold",
+   "عرض كيرفي إيست: علبة والتانية بنص التمن",
+   "عرض لوشن الشعر: علبة والتانية بنص التمن"
+  ],
+  "newOffers": [
+   "عرض داجو إيست: علبة والتانية بنص التمن",
+   "عرض مرطب بشرة تميمة: علبة والتانية بنص التمن",
+   "عرض شاور جل تميمة: علبة والتانية بنص التمن",
+   "عرض كريم شعر تميمة: علبة والتانية بنص التمن",
+   "عرض شامبو تميمة للأطفال: علبة والتانية بنص التمن",
+   "عرض نادو إيست: علبة والتانية بنص التمن",
+   "عرض هامر شي: علبة والتانية بنص التمن",
+   "عرض هامر هي: علبة والتانية بنص التمن",
+   "عرض بلامبر الشفايف والخدود: علبة والتانية بنص التمن",
+   "عرض سيرم الرموش: علبة والتانية بنص التمن",
+   "عرض النضارة المضاعف",
+   "بكج التفتيح الزجاجي: 2 سيرم الوجه وكريم التفتيح هدية",
+   "عرض التغذية والكثافة"
+  ]
+ }
 }

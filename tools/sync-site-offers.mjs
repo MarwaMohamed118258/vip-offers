@@ -101,7 +101,7 @@ for (const s of site.offers) {
   } else {
     created++;
     const id = Array.from({ length: 20 }, () => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 62)]).join("");
-    writes.push({ update: { name: `${ROOT}/offers/${id}`, fields: fields({ ...data, titleEn: "", imageUrl: "", endDate: "", freeShipping: false }) },
+    writes.push({ update: { name: `${ROOT}/offers/${id}`, fields: fields({ ...data, titleEn: s.titleEn || "", imageUrl: "", endDate: "", freeShipping: false }) },
       currentDocument: { exists: false }, updateTransforms: now("createdAt", "updatedAt") });
   }
 }
