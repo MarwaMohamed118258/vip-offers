@@ -6,7 +6,7 @@ try {
 }
 
 // غيّري الرقم ده مع كل تحديث عشان الكاش القديم يتمسح
-const VERSION = "store-v7";
+const VERSION = "store-v8";
 const SHELL = [
   "/",
   "/index.html",
@@ -25,7 +25,8 @@ const SHELL = [
   "/manifest.json",
   "/icons/icon.svg",
   "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  "/icons/icon-512.png",
+  "/icons/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
