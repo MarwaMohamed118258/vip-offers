@@ -170,3 +170,4 @@ body.store { background: var(--bg); }
 .cart-item + .deal-note, .panel > .deal-note:first-child { margin-top: 0; margin-bottom: 10px; font-size: 14.5px; }
 .deal-note.on { background: #e2f6ea; color: var(--green); border-color: var(--green); }
 .deal-row { color: var(--green); }
+.ship-why { margin: 2px 0 0; font-size: 13px; color: #6b5a7a; line-height: 1.6; }

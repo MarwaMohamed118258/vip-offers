@@ -96,7 +96,8 @@ const round2 = (x) => Math.round(x * 100) / 100;
 // ---------- الحساب والشحن ----------
 // lines: [{ qty, unitPrice, freeShipping, kind: "offer" | "product" }]
 // gross = قبل خصم المنتجات، subtotal = بعده
-// الشحن مجاني لو فيه أي عرض في السلة عليه «شحن مجاني» (الطلب كله)، أو لو subtotal >= الحد
+// الشحن مجاني لو فيه أي عرض في السلة عليه «شحن مجاني» (الطلب كله)، أو لو shipBase >= الحد
+// shipBase = المنتجات بسعرها الأصلي (قبل خصم الـ20%) + العروض بسعر العرض = gross
 export function calcShipping(lines, settings) {
   const s = storeSettings(settings);
   const gross = round2(lines.reduce((sum, l) => sum + num(l.qty) * num(l.unitPrice), 0));
@@ -108,13 +109,14 @@ export function calcShipping(lines, settings) {
     : 0;
   const subtotal = round2(gross - discount);
   const byOffer = lines.some((l) => l.kind !== "product" && l.freeShipping === true);
-  const byTotal = s.freeThreshold > 0 && subtotal >= s.freeThreshold;
+  const shipBase = gross; // حد الشحن المجاني بيتحسب قبل خصم المنتجات
+  const byTotal = s.freeThreshold > 0 && shipBase >= s.freeThreshold;
   const free = lines.length > 0 && (byOffer || byTotal);
   const shipping = !lines.length || free ? 0 : s.shippingFee;
   return {
-    gross, discount, productQty, productDeal, subtotal, shipping, total: round2(subtotal + shipping),
+    gross, shipBase, discount, productQty, productDeal, subtotal, shipping, total: round2(subtotal + shipping),
     free, byOffer, allFree: byOffer, byTotal,
-    remaining: !free && s.freeThreshold > 0 ? Math.max(0, round2(s.freeThreshold - subtotal)) : 0
+    remaining: !free && s.freeThreshold > 0 ? Math.max(0, round2(s.freeThreshold - shipBase)) : 0
   };
 }
 // سعر القطعة بعد خصم المنتجات (لو الخصم شغال)
@@ -297,7 +299,7 @@ export const STARTER_FAQ = [
   },
   {
     question: "الشحن بكام وبياخد قد إيه؟", keywords: "شحن، توصيل، مصاريف الشحن، يوصل امتى، مدة التوصيل، محافظات، دليفري",
-    answer: "بنوصل لكل محافظات مصر 🚚\nمصاريف الشحن {shippingFee} جنيه، والشحن مجاني لو طلبك {freeThreshold} جنيه أو أكتر بعد الخصم.\nولو في طلبك أي عرض عليه علامة «شحن مجاني»، الطلب كله بيتشحن مجاناً مهما كان المبلغ.\nالتوصيل عادة من 2 لـ 5 أيام عمل حسب المحافظة."
+    answer: "بنوصل لكل محافظات مصر 🚚\nمصاريف الشحن {shippingFee} جنيه، والشحن مجاني لو طلبك {freeThreshold} جنيه أو أكتر (المنتجات الفردي بتتحسب بسعرها الأصلي قبل خصم الـ20%، والعروض بسعر العرض).\nولو في طلبك أي عرض عليه علامة «شحن مجاني»، الطلب كله بيتشحن مجاناً مهما كان المبلغ.\nالتوصيل عادة من 2 لـ 5 أيام عمل حسب المحافظة."
   },
   {
     question: "فيه خصم لو اشتريت منتجات بالقطعة؟", keywords: "بالقطعة، قطعة، قطعتين، منتجين، خصم 20، خصم المنتجات، عشرين في الميه، منتج لوحده، اشتري اتنين",

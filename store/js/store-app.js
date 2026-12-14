@@ -728,9 +728,12 @@ function readCartForm() {
 function shipBox(ship) {
   const s = state.settings;
   let hint = "";
-  if (ship.free) hint = `<p class="ship-note free">🎉 ${t(ship.byOffer ? "freeByOffer" : "freeByTotal")}</p>`;
+  if (ship.free) {
+    hint = `<p class="ship-note free">🎉 ${t(ship.byOffer ? "freeByOffer" : "freeByTotal")}</p>`;
+    if (!ship.byOffer) hint += `<p class="ship-why">${esc(t(ship.discount > 0 ? "freeWhyDeal" : "freeWhy", { x: money(ship.shipBase), min: money(s.freeThreshold) }))}</p>`;
+  }
   else if (ship.remaining > 0) {
-    const pct = Math.round(Math.min(1, ship.subtotal / s.freeThreshold) * 100);
+    const pct = Math.round(Math.min(1, ship.shipBase / s.freeThreshold) * 100);
     hint = `<p class="ship-note">🚚 ${esc(t("freeRemaining", { x: money(ship.remaining) }))}</p>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>`;
   }
