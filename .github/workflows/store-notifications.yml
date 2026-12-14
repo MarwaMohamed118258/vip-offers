@@ -1,0 +1,39 @@
+name: Store notifications
+
+on:
+  schedule:
+    # Daily 18:00 UTC = 8 PM Cairo. The script sends only every other day.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the message, don't send"
+        type: boolean
+        default: false
+      force:
+        description: "Send even if today is an off day"
+        type: boolean
+        default: true
+
+concurrency:
+  group: store-notifications
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Send notification
+        env:
+          ONESIGNAL_STORE_REST_KEY: ${{ secrets.ONESIGNAL_STORE_REST_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || 'false' }}
+        run: node tools/send-store-notification.mjs
