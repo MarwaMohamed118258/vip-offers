@@ -13,9 +13,8 @@ export const firebaseConfig = {
 export const STORE_URL = "https://offers-store-961c8.web.app";
 
 // OneSignal للمتجر: تطبيق OneSignal تاني منفصل عن VIP.
-// لما تعمليه (Site URL = رابط المتجر فوق)، حطي الـ App ID هنا من Settings → Keys & IDs واعملي deploy.
-// طول ما هو فاضي: زرار التفعيل بيطلب إذن الإشعارات من المتصفح بس، والاشتراك بيتسجّل أول ما الـ ID يتحط.
-export const ONESIGNAL_APP_ID_STORE = "";
+// نفس إعداد VIP: Native prompt بس، Auto prompt مقفول، ومفيش Slide prompt (الإذن بيتطلب من زرار التفعيل).
+export const ONESIGNAL_APP_ID_STORE = "720b3ebc-0dc5-48fa-a81c-f76bce909188";
 
 // notifications.js (مشترك مع VIP) بيقرا الاسم ده
 export const ONESIGNAL_APP_ID = ONESIGNAL_APP_ID_STORE;
