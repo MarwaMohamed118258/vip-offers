@@ -2,7 +2,7 @@ import { isFirebaseConfigured, WHATSAPP_NUMBER } from "./firebase-config.js";
 import {
   allCategories, esc, safeUrl, safeImage, num, calcTotals, isHotDeal, offerStatus, normTitle,
   YEAR_LEVELS, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
-  programYear, programStarted, monthKey, customerOrderState, SHIPPED, DELIVERED,
+  programYear, inEarlyPeriod, countMonth, customerOrderState, SHIPPED, DELIVERED,
   aboutField, aboutBodyHtml, mergeItems, sortByDiscount, cleanVideos, openVideoPlayer, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
 } from "./utils.js";
 import {
@@ -797,7 +797,7 @@ async function confirmReceived(orderId, btn) {
   btn.disabled = true;
   try {
     const f = await firestore();
-    const month = monthKey(num(r.at) || Date.now());
+    const month = countMonth(num(r.at) || Date.now());
     const total = num(r.t);
     const batch = f.writeBatch(f.db);
     batch.update(f.doc(f.db, "orders", orderId), {
@@ -1010,7 +1010,7 @@ function renderRewards() {
   const nx = info.next;
   const parts = [];
 
-  if (!programStarted()) parts.push(`<div class="lv-soon">🗓️ ${esc(t("lvStartsSoon"))}</div>`);
+  if (inEarlyPeriod()) parts.push(`<div class="lv-soon">🗓️ ${esc(t("lvStartsSoon"))}</div>`);
   parts.push(`
     <div class="panel lv-hero">
       <div class="meta">${esc(t("lvYear", { y: year }))}</div>

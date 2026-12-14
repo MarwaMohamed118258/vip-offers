@@ -48,6 +48,12 @@ service cloud.firestore {
     function monthOf(ts) {
       return string(ts.year()) + "-" + (ts.month() < 10 ? "0" : "") + string(ts.month());
     }
+    // طلبات 15–31 ديسمبر 2026 (القاهرة) بتتحسب في "2027-00" (رصيد 2027) — متطابق مع countMonth في js/utils.js
+    function countedMonths(ts) {
+      return ts >= timestamp.value(1797285600000) && ts < timestamp.value(1798754400000)
+        ? ["2027-00"]
+        : [monthOf(ts + duration.value(2, "h")), monthOf(ts + duration.value(3, "h"))];
+    }
     function orderPath(oid) { return /databases/$(database)/documents/orders/$(oid); }
     function loyaltyPath(cid) { return /databases/$(database)/documents/loyalty/$(cid); }
 
@@ -57,7 +63,7 @@ service cloud.firestore {
       return old.status == "اتشحن"
         && d.diff(old).affectedKeys().hasOnly(["status", "statusAt", "countedMonth", "receivedBy"])
         && d.status == "اتسلّم" && d.receivedBy == "customer" && d.statusAt == request.time
-        && d.countedMonth in [monthOf(old.createdAt + duration.value(2, "h")), monthOf(old.createdAt + duration.value(3, "h"))]
+        && d.countedMonth in countedMonths(old.createdAt)
         && getAfter(loyaltyPath(old.customerId)).data.lastReceived == oid;
     }
 

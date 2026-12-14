@@ -5,7 +5,7 @@ import {
   serverTimestamp, increment, arrayUnion, arrayRemove, updateDoc, deleteField, FieldPath
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
-  esc, money, num, normTitle, toMillis, monthKey, orderProducts, YEAR_LEVELS, yearKey, yearLevelInfo, topOffers,
+  esc, money, num, normTitle, toMillis, monthKey, countMonth, orderProducts, YEAR_LEVELS, yearKey, yearLevelInfo, topOffers,
   ORDER_STATUSES, SHIPPED, DELIVERED, PROGRAM_START_YEAR, SUGGESTION_TYPES, SUGGESTION_STATUSES
 } from "./utils.js";
 
@@ -104,7 +104,7 @@ async function setStatus(order, status) {
   if (order.status === status) { renderOrders(); return; }
   const was = order.status === DELIVERED, will = status === DELIVERED;
   const batch = writeBatch(db);
-  const month = order.countedMonth || monthKey(order.createdAt || Date.now());
+  const month = order.countedMonth || countMonth(order.createdAt || Date.now());
   const total = num(order.total);
   const patch = { status, statusAt: serverTimestamp() };
   if (!was && will) { patch.countedMonth = month; patch.receivedBy = "admin"; patch.rateSynced = true; }
@@ -172,7 +172,7 @@ async function maybeRefreshBestsellers() {
 // مجموع السنة = الطلبات اللي «اتسلّمت» واتحسبت في السنة دي، والمكافآت تراكمية.
 // الصرف بيتسجّل في loyalty/{customerId}.paid.{year}.{level} (العميل بيشوفه «اتصرفت»)
 // =====================================================================
-const orderYear = (o) => (o.countedMonth || monthKey(o.createdAt)).slice(0, 4);
+const orderYear = (o) => (o.countedMonth || countMonth(o.createdAt)).slice(0, 4);
 
 function renderLevelsTable() {
   let cum = 0;
@@ -218,7 +218,7 @@ function yearCustomers(year) {
 function renderYearCustomers() {
   const box = $("#year-customers");
   const cur = yearKey() < PROGRAM_START_YEAR ? PROGRAM_START_YEAR : yearKey();
-  // البرنامج بيبدأ 1 يناير 2027: السنين اللي قبل كده مش بتتعرض
+  // البرنامج بدأ 15 ديسمبر 2026 وأول فترة بتتحسب على 2027: السنين اللي قبل كده مش بتتعرض
   const years = [...new Set([cur, ...orders.filter((o) => o.status === DELIVERED).map(orderYear)])]
     .filter((y) => y >= PROGRAM_START_YEAR).sort().reverse();
   if (!lvYear) lvYear = cur;
@@ -288,7 +288,7 @@ async function loadStats() {
   // الأرقام السريعة
   const customers = new Set(orders.map((o) => o.customerId || o.phone)).size;
   const monthOrders = active.filter((o) => monthKey(o.createdAt) === cur);
-  const monthSales = delivered.filter((o) => (o.countedMonth || monthKey(o.createdAt)) === cur).reduce((s, o) => s + num(o.total), 0);
+  const monthSales = delivered.filter((o) => monthKey(o.createdAt) === cur).reduce((s, o) => s + num(o.total), 0);
 
   // الأكثر مشاهدة
   const topViewed = views.filter((v) => v.count > 0).sort((a, b) => b.count - a.count).slice(0, 10);

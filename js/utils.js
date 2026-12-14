@@ -275,11 +275,22 @@ export const YEAR_LEVELS = [
 
 export const yearKey = (ms = Date.now()) => String(new Date(ms).getFullYear());
 
-// البرنامج بيبدأ 1 يناير 2027: الطلبات اللي قبل كده مش بتتحسب
+// البرنامج بيبدأ 15 ديسمبر 2026 (بتوقيت القاهرة): الطلبات اللي قبل كده مش بتتحسب.
+// أول فترة من 15 ديسمبر 2026 لـ 31 ديسمبر 2027، وبعد كده بيبدأ من الصفر كل 1 يناير.
+// طلبات 15–31 ديسمبر 2026 بتتحسب في شهر خاص "2027-00" عشان تدخل في رصيد 2027.
+// (لازم يفضل متطابق مع countedMonths في firestore.rules)
 export const PROGRAM_START_YEAR = "2027";
-export const programStarted = (ms = Date.now()) => yearKey(ms) >= PROGRAM_START_YEAR;
-// السنة اللي بتتعرض في صفحة المستويات (2027 لحد ما البرنامج يبدأ)
-export const programYear = (ms = Date.now()) => (programStarted(ms) ? yearKey(ms) : PROGRAM_START_YEAR);
+export const PROGRAM_START_MS = Date.UTC(2026, 11, 14, 22); // 15 ديسمبر 2026 00:00 القاهرة
+export const PROGRAM_YEAR1_MS = Date.UTC(2026, 11, 31, 22); // 1 يناير 2027 00:00 القاهرة
+export const EARLY_MONTH = "2027-00";
+export const programStarted = (ms = Date.now()) => ms >= PROGRAM_START_MS;
+// لسه قبل 1 يناير 2027: بنعرض رسالة «ابتداءً من النهارده»
+export const inEarlyPeriod = (ms = Date.now()) => ms < PROGRAM_YEAR1_MS;
+// السنة اللي بتتعرض في صفحة المستويات (2027 لحد آخر 2027، وبعدها السنة الحالية)
+export const programYear = (ms = Date.now()) => (yearKey(ms) < PROGRAM_START_YEAR ? PROGRAM_START_YEAR : yearKey(ms));
+// الشهر اللي الطلب بيتحسب فيه في المستويات (من وقت إنشاء الطلب)
+export const countMonth = (ms = Date.now()) =>
+  ms >= PROGRAM_START_MS && ms < PROGRAM_YEAR1_MS ? EARLY_MONTH : monthKey(ms);
 
 // مجموع السنة من loyalty.months ({ "2027-01": 12000, ... }) — صفر لأي سنة قبل بداية البرنامج
 export function yearTotal(months, year = yearKey()) {
