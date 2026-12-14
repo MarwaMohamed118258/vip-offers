@@ -1,7 +1,7 @@
 // متجر العروض (Offers Store): تطبيق العملاء (الجمهور)
 import { isFirebaseConfigured, STORE_URL } from "./firebase-config.js";
 import {
-  esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle, mergeItems, distinctProducts,
+  esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle, mergeItems,
   lineQty, lineOffer, linePublic, randomId, toMillis, sortByDiscount
 } from "./core.js";
 import {
@@ -22,7 +22,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const ALL = "__all";
 const K = {
-  welcome: "store_welcomed", cache: "store_cache_v1", kind: "store_kind", cart: "store_cart",
+  welcome: "store_welcomed", cache: "store_cache_v1", cart: "store_cart",
   customer: "store_customer", last: "store_last_order", followSeen: "store_followup_seen",
   reviewed: "store_reviewed"
 };
@@ -35,7 +35,7 @@ const state = {
   names: { categories: {}, companies: {} },
   settings: brandSettings(null),
   faqs: null,
-  company: "", category: ALL, search: "", productSearch: "", kind: null,
+  company: "", category: ALL, search: "", productSearch: "",
   installPrompt: null, followup: null,
   chat: [], chatSuggestions: [], pendingAsk: "",
   reviews: new Map(), reviewStars: 0
@@ -273,8 +273,6 @@ function thumbs(o) {
   return `<div class="thumbs">${imgs.slice(0, 4).map((src) => lazyImg(src, "", "", 58)).join("")}${imgs.length > 4 ? `<span class="more">+${imgs.length - 4}</span>` : ""}</div>`;
 }
 
-const offerKind = (o) => (distinctProducts(o.products) >= 2 ? "bundle" : "single");
-
 function haystack(o) {
   return normTitle([
     o.name, o.titleEn, o.company, companyName(o.company), o.category, state.names.categories[o.category],
@@ -340,29 +338,14 @@ function renderHome() {
     `<button type="button" class="chip${c === state.category ? " active" : ""}" data-cat="${esc(c)}" role="tab" aria-selected="${c === state.category}">${esc(c === ALL ? t("all") : categoryName(c))}</button>`).join("") : "";
   $("#category-chips").hidden = cats.length <= 1;
 
-  if (!state.kind) {
-    const saved = store.get(K.kind);
-    if (saved === "single" || saved === "bundle") state.kind = saved;
-    else if (state.loaded) state.kind = offers.some((o) => offerKind(o) === "single") ? "single" : "bundle";
-  }
   const filtered = byCompany.filter((o) => (state.category === ALL || o.category === state.category) && matches(haystack(o), state.search));
-  const counts = { single: 0, bundle: 0 };
-  filtered.forEach((o) => counts[offerKind(o)]++);
-  if (state.search.trim() && state.kind && !counts[state.kind]) {
-    const other = state.kind === "single" ? "bundle" : "single";
-    if (counts[other]) state.kind = other;
-  }
-  $("#kind-tabs").setAttribute("aria-label", t("kindTabs"));
-  $("#kind-tabs").innerHTML = [["single", "tabSingle"], ["bundle", "tabBundles"]].map(([k, key]) =>
-    `<button type="button" role="tab" data-kind="${k}" class="${state.kind === k ? "active" : ""}" aria-selected="${state.kind === k}">${t(key)}<span class="count">${counts[k]}</span></button>`).join("");
 
   const list = $("#offers-list");
   if (!state.loaded) {
     if (state.error) list.innerHTML = `<p class="state-msg">${esc(t(state.error))}</p>`;
     return;
   }
-  const items = filtered.filter((o) => offerKind(o) === (state.kind || "single"));
-  list.innerHTML = items.length ? items.map(offerCard).join("")
+  list.innerHTML = filtered.length ? filtered.map(offerCard).join("")
     : `<p class="state-msg">${esc(state.search.trim() ? t("noResults") : t("noOffers"))}</p>`;
 }
 
@@ -1292,8 +1275,6 @@ document.addEventListener("click", async (e) => {
   if (e.target.closest("[data-install]")) { installApp(); return; }
   if (e.target.closest("[data-follow-reorder]")) { followupReorder(); return; }
 
-  const kindBtn = e.target.closest("[data-kind]");
-  if (kindBtn) { state.kind = kindBtn.dataset.kind; store.set(K.kind, state.kind); renderHome(); return; }
   const co = e.target.closest("[data-company]");
   if (co) { state.company = co.dataset.company; renderRoute(); return; }
   const chip = e.target.closest("[data-cat]");

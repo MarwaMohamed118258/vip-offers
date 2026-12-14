@@ -102,9 +102,12 @@ export function calcTotals(products) {
   return { totalPublic, totalOffer, discount, items };
 }
 
-// ترتيب العروض: الخصم الأعلى الأول، ولو الخصم واحد الأحدث الأول
-export const sortByDiscount = (offers) => [...offers].sort((a, b) =>
-  calcTotals(b.products).discount - calcTotals(a.products).discount || (num(b.createdAt) - num(a.createdAt)));
+// ترتيب العروض: العروض الأول من الخصم الأعلى للأقل، وبعدها المنتجات بالقطعة (قطعة واحدة) برضه من الخصم الأعلى للأقل؛
+// ولو الخصم واحد الأحدث الأول
+export const sortByDiscount = (offers) => offers
+  .map((o) => { const tt = calcTotals(o.products); return { o, piece: tt.items <= 1 ? 1 : 0, d: tt.discount }; })
+  .sort((a, b) => a.piece - b.piece || b.d - a.d || (num(b.o.createdAt) - num(a.o.createdAt)))
+  .map((x) => x.o);
 
 // ---------- التواريخ: "جديد" وتاريخ الانتهاء ----------
 const DAY = 86400000;

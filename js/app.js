@@ -3,7 +3,7 @@ import {
   allCategories, esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle,
   YEAR_LEVELS, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
   programYear, programStarted, monthKey, customerOrderState, SHIPPED, DELIVERED,
-  aboutField, aboutBodyHtml, mergeItems, sortByDiscount, distinctProducts, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
+  aboutField, aboutBodyHtml, mergeItems, sortByDiscount, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
 } from "./utils.js";
 import {
   getCart, addToCart, setQty, removeFromCart, clearCart, cartCount,
@@ -26,7 +26,6 @@ const PRODUCTS_KEY = "vip_products_v2";
 const CATS_KEY = "vip_categories";
 const NAMES_KEY = "vip_names_en";
 const ALL = "__all";
-const KIND_KEY = "vip_kind";
 const RATINGS_KEY = "vip_ratings";
 const LOYALTY_KEY = "vip_loyalty";
 const MY_ORDERS_KEY = "vip_my_orders"; // طلباتي من الجهاز ده: [{ id, at, total, n }]
@@ -38,7 +37,6 @@ const APP_URL = "https://vip-offers-961c8.web.app";
 
 const state = {
   offers: [], loaded: false, fresh: false, company: "", category: ALL, search: "",
-  kind: null, // "single" = عروض منتج واحد، "bundle" = مجموعات مشكّلة
   about: null,
   products: [], productsLoaded: false, productSearch: "",
   productById: new Map(), productByName: new Map(),
@@ -390,49 +388,21 @@ function offerCard(o) {
   </article>`;
 }
 
-// عرض منتج واحد = كل سطوره نفس المنتج (بأي كمية وأي عدد سطور)، ومجموعة مشكّلة = منتجين مختلفين أو أكتر
-const offerKind = (o) => (distinctProducts(o.products) >= 2 ? "bundle" : "single");
-
-function renderKindTabs(counts) {
-  $("#kind-tabs").setAttribute("aria-label", t("kindTabs"));
-  $("#kind-tabs").innerHTML = [["single", "tabSingle"], ["bundle", "tabBundles"]].map(([k, key]) =>
-    `<button type="button" role="tab" data-kind="${k}" class="${state.kind === k ? "active" : ""}" aria-selected="${state.kind === k}">${t(key)}<span class="count">${counts[k]}</span></button>`
-  ).join("");
-}
-
 function renderHome() {
   const offers = visibleOffers();
   renderFilters(offers);
   const list = $("#offers-list");
-  if (!state.kind) {
-    // أول مرة: التبويب اللي اختاره العميل قبل كده، وإلا «عروض منتج واحد» لو فيها عروض
-    const saved = store.get(KIND_KEY);
-    if (saved === "single" || saved === "bundle") state.kind = saved;
-    else if (state.loaded) state.kind = offers.some((o) => offerKind(o) === "single") ? "single" : "bundle";
-  }
   const filtered = offers.filter((o) =>
     (!state.company || o.company === state.company) &&
     (state.category === ALL || o.category === state.category) &&
     matchesSearch(o)
   );
-  // الأرقام على التبويبات بتتبع الفلاتر والبحث، عشان يبان لو فيه نتايج في التبويب التاني
-  const counts = {
-    single: filtered.filter((o) => offerKind(o) === "single").length,
-    bundle: filtered.filter((o) => offerKind(o) === "bundle").length
-  };
-  // وإنتي بتدوّري: لو النتايج كلها في التبويب التاني ننقل عليه
-  if (state.search.trim() && state.kind && !counts[state.kind]) {
-    const other = state.kind === "single" ? "bundle" : "single";
-    if (counts[other]) state.kind = other;
-  }
-  renderKindTabs(counts);
   if (!state.loaded) {
     if (state.error) list.innerHTML = `<p class="state-msg">${esc(t(state.error))}</p>`;
     return;
   }
-  const items = filtered.filter((o) => offerKind(o) === (state.kind || "single"));
-  list.innerHTML = items.length
-    ? items.map(offerCard).join("")
+  list.innerHTML = filtered.length
+    ? filtered.map(offerCard).join("")
     : `<p class="state-msg">${esc(state.search.trim() ? t("noResults") : t("noOffers"))}</p>`;
 }
 
@@ -1397,9 +1367,6 @@ document.addEventListener("click", async (e) => {
   if (e.target.closest("[data-rate]")) { openRatingModal(); return; }
   const recv = e.target.closest("[data-received]");
   if (recv) { confirmReceived(recv.dataset.received, recv); return; }
-
-  const kindBtn = e.target.closest("[data-kind]");
-  if (kindBtn) { state.kind = kindBtn.dataset.kind; store.set(KIND_KEY, state.kind); renderHome(); return; }
 
   const chip = e.target.closest("[data-cat]");
   if (chip) { state.category = chip.dataset.cat; renderHome(); return; }
