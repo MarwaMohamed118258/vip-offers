@@ -130,7 +130,8 @@ function mapProduct(id, p) {
   return {
     id, name: str(p.name), nameEn: str(p.nameEn), company: str(p.company), category: str(p.category),
     publicPrice: num(p.publicPrice), image: safeImage(p.image),
-    usage: str(p.usage), warnings: str(p.warnings), notFor: str(p.notFor), dietTips: str(p.dietTips)
+    // التحذيرات و«مين ميستخدموش» مش بتتعرض في المتجر (فيه سطر صحي عام واحد بس في صفحة المنتج)
+    usage: str(p.usage), warnings: "", notFor: "", dietTips: str(p.dietTips)
   };
 }
 
@@ -488,7 +489,7 @@ function offersWithProduct(p) {
   return visibleOffers().filter((o) => (o.products || []).some((it) => it.productId === p.id || normTitle(it.name) === key));
 }
 
-const INFO_ORDER = ["usage", "warnings", "notFor", "dietTips"];
+const INFO_ORDER = ["usage", "dietTips"];
 
 // ---------- معلومات المنتج من موقع الشركة (product-details.js) ----------
 const DETAIL_BY_ID = new Map(PRODUCT_DETAILS.flatMap((d) => d.ids.map((id) => [id, d])));
@@ -499,8 +500,7 @@ const DETAIL_SECTIONS = [
   { key: "what", label: "pdWhat" },
   { key: "ingredients", label: "pdIngredients" },
   { key: "benefits", label: "pdBenefits" },
-  { key: "usage", label: "pdUsage" },
-  { key: "warnings", label: "pdWarnings" }
+  { key: "usage", label: "pdUsage" }
 ];
 const asList = (v) => (Array.isArray(v) ? v : String(v || "").split("\n")).map((x) => String(x).trim()).filter(Boolean);
 
@@ -517,19 +517,19 @@ const detailBody = (v) => {
   return l.length === 1 ? `<p>${esc(l[0])}</p>` : `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 };
 
-// أقسام صفحة المنتج: كلام الموقع، وكلام الأدمن (طريقة الاستخدام / التحذيرات) بيتعرض بداله لو اتكتب
+// أقسام صفحة المنتج: كلام الموقع، وكلام الأدمن (طريقة الاستخدام) بيتعرض بداله لو اتكتب
 function productSections(p) {
   const d = productDetail(p);
   const secs = [];
   if (d) {
     for (const s of DETAIL_SECTIONS) {
-      const admin = (s.key === "usage" || s.key === "warnings") && str(p[s.key]).trim();
+      const admin = s.key === "usage" && str(p.usage).trim();
       const v = admin || d[s.key];
       if (asList(v).length) secs.push({ key: s.key, title: t(s.label), body: admin ? `<p>${nl2br(admin)}</p>` : detailBody(v) });
     }
   }
   for (const k of INFO_ORDER) {
-    if (d && (k === "usage" || k === "warnings")) continue;
+    if (d && k === "usage") continue;
     const i = PRODUCT_INFO.find((x) => x.key === k);
     if (i && str(p[k]).trim()) secs.push({ key: k, title: isEn() ? i.labelEn : i.label, body: `<p>${nl2br(p[k])}</p>` });
   }
@@ -569,12 +569,12 @@ function renderProduct(id) {
         <div class="pd-body" dir="auto">${s.body}</div>
       </details>`).join("")}
       ${detail ? `<p class="pd-source">${t("pdSource")}</p>` : ""}
-      <p class="health-note">${t("healthNote")}</p>
     </div>` : ""}
     <button type="button" class="btn btn-ghost btn-block" style="margin-top:12px" data-ask-product="${esc(p.id)}"><svg><use href="#i-chat"/></svg>${t("askAbout")}</button>
     <div id="reviews-box" data-pid="${esc(p.id)}"></div>
     <h2 class="section-title" style="margin-top:18px">${t("productOffers")} <span class="meta">(${offers.length})</span></h2>
-    ${offers.length ? `<div class="offers-list">${offers.map(offerCard).join("")}</div>` : `<p class="state-msg">${t("noProductOffers")}</p>`}`;
+    ${offers.length ? `<div class="offers-list">${offers.map(offerCard).join("")}</div>` : `<p class="state-msg">${t("noProductOffers")}</p>`}
+    <p class="health-note">${t("healthNote")}</p>`;
   renderReviews(p.id);
 }
 
@@ -911,11 +911,13 @@ function renderChat() {
   requestAnimationFrame(() => { log.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" }); });
 }
 
-// المساعد بيرد على أسئلة المنتج (هو إيه، مكوناته، فوايده، طريقة استخدامه، تحذيراته) من product-details.js
+// المساعد بيرد على أسئلة المنتج (هو إيه، مكوناته، فوايده، طريقة استخدامه) من product-details.js
+// مفيش تحذيرات لكل منتج: أسئلة الحمل والرضاعة والأمراض المزمنة ليها رد عام واحد (CARE_TEXT) ومش بتتقترح
+const CARE_TEXT = "منتجاتنا معمولة علشان تدعمك وتدلّعك 🤍 وأثناء الحمل والرضاعة، أو لو عندك مرض مزمن وبتاخدي علاج ليه، يكون الاستخدام تحت إشراف الدكتور. صحتك تهمنا.";
+const CARE_WORDS = ["تحذير", "تحذيرات", "اضرار", "ضرر", "اعراض", "جانبيه", "ممنوع", "مينفعش", "ميستخدمش", "ميستخدموش", "حامل", "حمل",
+  "رضاعه", "مرضعه", "امان", "امن", "خطر", "حساسيه", "مزمن", "مرضي", "مريض", "مريضه", "warning", "warnings", "side", "safe", "pregnant"];
 const DETAIL_INTENTS = [
-  { key: "warnings", label: "تحذيرات ومين ميستخدموش", q: (n) => `تحذيرات ${n}؟`,
-    words: ["تحذير", "تحذيرات", "اضرار", "ضرر", "اعراض", "جانبيه", "ممنوع", "مينفعش", "ميستخدمش", "ميستخدموش", "حامل", "حمل",
-      "رضاعه", "مرضعه", "امان", "امن", "خطر", "حساسيه", "مزمن", "مرضي", "مريض", "مريضه", "warning", "warnings", "side", "safe", "pregnant"] },
+  { key: "care", label: "الاستخدام بأمان", hidden: true, words: CARE_WORDS },
   { key: "ingredients", label: "المكونات الأساسية", q: (n) => `مكونات ${n} إيه؟`,
     words: ["مكونات", "مكون", "تركيبه", "محتوي", "يحتوي", "بيحتوي", "ingredients", "ingredient", "contains"] },
   { key: "usage", label: "طريقة الاستخدام", q: (n) => `طريقة استخدام ${n}؟`,
@@ -951,24 +953,20 @@ function detailAnswer(text) {
   if (!m) return null;
   const { d, p } = m;
   const toks = arTokens(text);
+  const shown = DETAIL_INTENTS.filter((i) => !i.hidden);
   if (isResultsQ(text)) {
     return {
       intent: "results",
       answer: { text: resultsText(d), title: `${RESULTS_LABEL}: ${d.name}`, company: p.company || "", product: d.name },
-      suggestions: DETAIL_INTENTS.filter((i) => i.key !== "warnings" || asList(d.warnings).length || str(p.warnings).trim()).map((i) => i.q(d.name))
+      suggestions: shown.map((i) => i.q(d.name))
     };
   }
   const intent = DETAIL_INTENTS.find((i) => i.words.some((w) => toks.some((u) => tokHit(u, w))));
   let body;
-  if (intent) {
-    const admin = (intent.key === "usage" || intent.key === "warnings") && str(p[intent.key]).trim();
-    body = admin || bullets(d[intent.key]);
-    if (!body) body = "وصف المنتج على موقع الشركة مذكرش تحذيرات خاصة بيه.\nأثناء الحمل والرضاعة، أو لو عندك مرض مزمن وبتاخدي علاج ليه، يكون الاستخدام تحت إشراف الدكتور. صحتك تهمنا.";
-  } else {
-    body = `${d.what}\n\n▪️ الفوايد:\n${bullets(d.benefits)}`;
-  }
-  const suggestions = DETAIL_INTENTS.filter((i) => i !== intent && (i.key !== "warnings" || asList(d.warnings).length || str(p.warnings).trim()))
-    .map((i) => i.q(d.name));
+  if (intent?.key === "care") body = CARE_TEXT;
+  else if (intent) body = (intent.key === "usage" && str(p.usage).trim()) || bullets(d[intent.key]);
+  else body = `${d.what}\n\n▪️ الفوايد:\n${bullets(d.benefits)}`;
+  const suggestions = shown.filter((i) => i !== intent).map((i) => i.q(d.name));
   return {
     intent: intent?.key || "",
     answer: { text: body, title: intent ? `${intent.label}: ${d.name}` : d.name, company: p.company || "", product: d.name },
@@ -983,7 +981,7 @@ const Q_DIET = "محتاجة نظام أكل؟";
 const Q_GOALS = "إيه العروض المتاحة حسب الهدف؟";
 const BUILTIN_QS = [Q_GOALS, Q_RESULTS, Q_DIET];
 const DIET_WA = "01288237454";
-const COURSE_TIP = "النتيجة بتختلف من حد للتاني حسب طبيعة الجسم والانتظام في الاستخدام، والأفضل تكمّلي الكورس كامل بانتظام علشان توصلي لأحسن نتيجة.";
+const COURSE_TIP = "النتيجة بتختلف من حد للتاني حسب طبيعة الجسم، بس السر الحقيقي في الاستمرار 🤍 كمّلي الكورس كامل بانتظام، وكل يوم بتهتمي فيه بنفسك بيقرّبك من النتيجة اللي تستاهليها.";
 
 // كل كلمة ومعاها نفسها من غير «ال / بال / لل / ل / ب / و» في أولها
 const PREFIXES = ["وبال", "وال", "بال", "فال", "كال", "لل", "ال", "ل", "ب", "و"];
@@ -1009,15 +1007,16 @@ ${COURSE_TIP}`;
   if (d) return `وصف ${d.name} على موقع الشركة مذكرش مدة معيّنة للنتيجة.
 ${COURSE_TIP}`;
   return `${COURSE_TIP}
-لو كتبتيلي اسم المنتج، أقولك لو وصفه على موقع الشركة ذكر مدة معيّنة.`;
+ولو كتبتيلي اسم المنتج، أقولك لو وصفه على موقع الشركة ذكر مدة معيّنة.`;
 }
 
-const DIET_TEXT = "مش لازم نظام معيّن، بس شوية عادات بسيطة بتفرق كتير:\n" +
+const DIET_TEXT = "الجمال الحقيقي بيبدأ من جوّه 🤍 ومش لازم نظام صعب، شوية عادات صحية بسيطة بتحمي جسمك ومناعتك وبتفرق كتير:\n" +
   "• اشربي مية كفاية طول اليوم.\n" +
   "• خلّي وجباتك متوازنة: بروتين وخضار وفاكهة، ونشويات باعتدال.\n" +
-  "• قلّلي السكريات والمقليات والمشروبات المحلّاة.\n" +
+  "• خلّي السكريات والمقليات والمشروبات المحلّاة على الخفيف.\n" +
   "• اتحرّكي كل يوم، ولو مشي نص ساعة.\n" +
-  "• نامي كويس.\n\n" +
+  "• ادّي جسمك حقه في النوم.\n" +
+  "• وكمّلي على فيتاميناتك ومكمّلاتك بانتظام.\n\n" +
   `ولو حابة متابعة ونصايح تناسبك إنتي، كلّمينا واتساب على ${DIET_WA} 💬`;
 
 // كل هدف: كلمات بتدوّر في اسم العرض وقسمه، أو منتجات بتحدده
@@ -1048,7 +1047,7 @@ async function showGoalOffers(key, asked = "") {
   const g = GOALS.find((x) => x.key === key);
   if (!g) return;
   state.chat.push({ from: "user", html: esc(asked || `عروض ${g.label}`) });
-  const msg = { from: "bot", html: esc("ثواني بجيبلك أحدث العروض…") };
+  const msg = { from: "bot", html: esc("ثواني وأجيبلك أحدث العروض 🤍") };
   state.chat.push(msg);
   renderChat();
   try { await refreshOffers(); } catch (e) { console.warn("offers refresh failed, using saved copy", e); }
@@ -1058,8 +1057,8 @@ async function showGoalOffers(key, asked = "") {
         const tt = calcTotals(o.products);
         return `<li><a href="#/offer/${encodeURIComponent(o.id)}">${esc(offerTitle(o))}</a>
           <span class="goal-price"><b>${esc(money(tt.totalOffer))}</b>${tt.totalPublic > tt.totalOffer ? ` <s>${esc(money(tt.totalPublic))}</s>` : ""}</span></li>`;
-      }).join("")}</ul>${esc("اضغطي على اسم العرض علشان تشوفي التفاصيل وتضيفيه للسلة.")}`
-    : `${esc(`مفيش عروض ${g.label} متاحة دلوقتي. تقدري تشوفي باقي العروض أو تكلّمينا واتساب.`)}`;
+      }).join("")}</ul>${esc("اضغطي على اسم العرض تشوفي تفاصيله وتضيفيه للسلة. استثمري في نفسك، إنتي تستاهلي 🤍")}`
+    : `${esc(`مفيش عروض ${g.label} متاحة دلوقتي، بس عروض جديدة بتنزل على طول 🤍 تقدري تشوفي باقي العروض أو تكلّمينا واتساب.`)}`;
   state.chatSuggestions = [Q_GOALS, ...BUILTIN_QS.filter((q) => q !== Q_GOALS)];
   renderChat();
 }
@@ -1076,11 +1075,15 @@ function builtinAnswer(q, pd, res) {
   const offersQ = exact === Q_GOALS || hasAny(q, OFFER_WORDS);
   if (offersQ && !named && (exact === Q_GOALS || goal || !res.answer)) {
     if (goal && exact !== Q_GOALS) return { goal: goal.key };
-    return { html: `${esc("اختاري الهدف وأنا أوريكي العروض المتاحة دلوقتي بأسعارها:")}${goalButtons()}`, suggestions: others(Q_GOALS) };
+    return { html: `${esc("إيه الهدف اللي حابة تهتمي بيه؟ اختاري وأنا أوريكي العروض المتاحة دلوقتي بأسعارها 🤍")}${goalButtons()}`, suggestions: others(Q_GOALS) };
   }
   // إمتى هحس بالنتيجة (من غير اسم منتج؛ لو فيه منتج detailAnswer بيرد)
   if (isResultsQ(q) && !(pd && pd.intent === "results")) {
     return { html: `<b>${esc(RESULTS_LABEL)}</b><br>${nl2br(resultsText(null))}`, suggestions: others(Q_RESULTS) };
+  }
+  // الحمل والرضاعة والأمراض المزمنة من غير اسم منتج: السطر العام بس
+  if (!pd && !res.answer && hasAny(q, CARE_WORDS)) {
+    return { html: nl2br(CARE_TEXT), suggestions: others("") };
   }
   // نظام أكل (لو الأدمن كاتبة نصايح أكل للمنتج، إجابتها بتفضل)
   const adminDiet = res.answer && res.answer.title === PRODUCT_INFO.find((i) => i.key === "dietTips").label;

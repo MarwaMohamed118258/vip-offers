@@ -88,13 +88,10 @@ body.store { background: var(--bg); }
 .pd-body { padding: 0 14px 12px; line-height: 1.8; }
 .pd-body p { margin: 0; }
 .pd-body ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
-.pd-warnings, .pd-notFor { background: #fff7f0; border-color: #f6dcc5; }
 .pd-source { margin: 4px 2px 0; font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .pd-sec > summary::after { transition: none; } }
-.health-note {
-  margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.7;
-  background: #fff8e6; color: #6a5420; border: 1px solid #f5e2b0;
-}
+/* سطر صحي عام واحد، صغير، في آخر صفحة المنتج */
+.health-note { margin: 18px 4px 4px; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
 
 /* المساعد (شات) */
 .chat-log { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; min-height: 120px; }
