@@ -31,7 +31,7 @@ const STR = {
     resetSent: "If this email has an account, a reset link was sent to it",
     linkSent: "Link sent ✅", notYet: "Not confirmed yet. Open the link in your email first.",
     created: "Account created. Check your email to confirm it.",
-    of5: "{n} of 5"
+    of5: "{n} of 5", kindOffer: "Offer", kindProduct: "Product"
   },
   ar: {
     title: "مراجعة التقييمات", signInFirst: "سجّل دخول الأول", logout: "خروج",
@@ -50,7 +50,7 @@ const STR = {
     resetSent: "لو الإيميل ده ليه حساب، اتبعتله لينك تغيير الباسورد",
     linkSent: "اللينك اتبعت ✅", notYet: "لسه متأكدش. افتح اللينك اللي في الإيميل الأول.",
     created: "الحساب اتعمل. شوف إيميلك عشان تأكّده.",
-    of5: "{n} من 5"
+    of5: "{n} من 5", kindOffer: "عرض", kindProduct: "منتج"
   }
 };
 
@@ -164,7 +164,7 @@ function renderReviews() {
   if (!reviews.length) { box.innerHTML = `<p class="state-msg">${t("none")}</p>`; return; }
   box.innerHTML = reviews.map((r) => `
     <article class="panel mod-card">
-      <h3 dir="auto">${esc(r.productName || r.productId)}</h3>
+      <h3 dir="auto"><span class="mod-kind">${t(String(r.productId).startsWith("offer:") ? "kindOffer" : "kindProduct")}</span> ${esc(r.productName || r.productId)}</h3>
       <div class="rev-meta">${stars(r.stars)}<b dir="auto">${esc(r.name || t("anon"))}</b><span class="meta">${esc(fmtDate(toMillis(r.createdAt)))}</span></div>
       <p class="comment${r.comment ? "" : " empty"}" dir="auto">${esc(r.comment || t("noComment"))}</p>
       <div class="mod-actions">

@@ -390,6 +390,7 @@ function renderOffer(id) {
     </tr>`;
   }).join("");
   const prevQty = body.dataset.offerId === o.id ? Number(body.dataset.qty) || 1 : 1;
+  if (body.dataset.offerId !== o.id) state.reviewStars = 0;
   body.dataset.offerId = o.id;
   body.innerHTML = `
     ${img ? `<img src="${esc(img)}" alt="" class="offer-hero">` : ""}
@@ -428,7 +429,9 @@ function renderOffer(id) {
       <button type="button" id="add-cart-btn" class="btn btn-yellow btn-block"><svg><use href="#i-cart"/></svg>${t("addToCart")}</button>
       <button type="button" id="buy-btn" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>${t("orderNow")}</button>
       <button type="button" class="btn btn-ghost btn-block" data-share="${esc(o.id)}"><svg><use href="#i-share"/></svg>${t("share")}</button>
-    </div>`;
+    </div>
+    <div class="reviews-box" data-pid="${esc(offerReviewKey(o.id))}"></div>`;
+  renderReviews(offerReviewKey(o.id));
   let qty = prevQty;
   const update = () => {
     body.dataset.qty = qty;
@@ -569,7 +572,7 @@ function renderProduct(id) {
       ${detail ? `<p class="pd-source">${t("pdSource")}</p>` : ""}
     </div>` : ""}
     <button type="button" class="btn btn-ghost btn-block" style="margin-top:12px" data-ask-product="${esc(p.id)}"><svg><use href="#i-chat"/></svg>${t("askAbout")}</button>
-    <div id="reviews-box" data-pid="${esc(p.id)}"></div>
+    <div class="reviews-box" data-pid="${esc(p.id)}"></div>
     <h2 class="section-title" style="margin-top:18px">${t("productOffers")} <span class="meta">(${offers.length})</span></h2>
     ${offers.length ? `<div class="offers-list">${offers.map(offerCard).join("")}</div>` : `<p class="state-msg">${t("noProductOffers")}</p>`}
     <p class="health-note">${t("healthNote")}</p>`;
@@ -580,6 +583,17 @@ const nl2br = (s) => esc(s).replace(/\n/g, "<br>");
 
 // ---------- مراجعات المنتجات ----------
 // المراجعة الجديدة بتتبعت «pending» ومبتظهرش لحد غير المشرفين؛ هنا بنعرض «approved» بس
+// المنتج: productId = id المنتج. العرض: productId = "offer:" + id العرض
+const offerReviewKey = (id) => `offer:${id}`;
+const isOfferKey = (key) => key.startsWith("offer:");
+function reviewTarget(key) {
+  if (isOfferKey(key)) {
+    const o = findAvailable(key.slice(6));
+    return o ? { name: o.name || offerTitle(o) || "" } : null;
+  }
+  const p = state.productById.get(key);
+  return p ? { name: p.name || "" } : null;
+}
 const starsHtml = (n, cls = "") => `<span class="stars ${cls}" aria-label="${esc(t("revStarN", { n }))}">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
 const myReviews = () => readJSON(K.reviewed, {});
 
@@ -599,8 +613,8 @@ async function loadReviews(pid) {
 }
 
 function renderReviews(pid) {
-  const box = $("#reviews-box");
-  if (!box || box.dataset.pid !== pid) return;
+  const box = [...document.querySelectorAll(".reviews-box")].find((b) => b.dataset.pid === pid);
+  if (!box) return;
   const list = state.reviews.get(pid);
   if (!list) { box.innerHTML = ""; loadReviews(pid); return; }
   const avg = list.length ? list.reduce((s, r) => s + r.stars, 0) / list.length : 0;
@@ -619,18 +633,18 @@ function renderReviews(pid) {
       ${list.length ? `<ul class="rev-list">${list.map((r) => `
         <li><div class="rev-meta">${starsHtml(r.stars, "sm")}<b>${esc(r.name || t("revAnon"))}</b><span class="meta">${esc(fmtDay(r.at))}</span></div>
         ${r.comment ? `<p dir="auto">${nl2br(r.comment)}</p>` : ""}</li>`).join("")}</ul>`
-        : `<p class="meta">${t("revNone")}</p>`}
+        : `<p class="meta">${t(isOfferKey(pid) ? "revNoneOffer" : "revNone")}</p>`}
       ${mine ? `<p class="rev-pending">${t("revPendingMine")}</p>` : `
       <details class="pd-sec rev-form-wrap">
-        <summary>${t("revWrite")}</summary>
+        <summary>${t(isOfferKey(pid) ? "revWriteOffer" : "revWrite")}</summary>
         <form class="form-grid rev-form" data-review="${esc(pid)}" autocomplete="off">
           <div class="field"><label>${t("revStars")}</label>
             <div class="star-pick" role="radiogroup" aria-label="${esc(t("revStars"))}">
               ${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${state.reviewStars === n}" data-star="${n}" class="${n <= state.reviewStars ? "on" : ""}" aria-label="${esc(t("revStarN", { n }))}">★</button>`).join("")}
             </div>
           </div>
-          <div class="field"><label for="rev-name">${t("revName")}</label><input id="rev-name" name="name" class="input" maxlength="60" value="${esc(getCustomer().name)}"></div>
-          <div class="field"><label for="rev-comment">${t("revComment")}</label><textarea id="rev-comment" name="comment" class="textarea" maxlength="1000" placeholder="${esc(t("revCommentPh"))}"></textarea></div>
+          <div class="field"><label for="rev-name${isOfferKey(pid) ? "-o" : ""}">${t("revName")}</label><input id="rev-name${isOfferKey(pid) ? "-o" : ""}" name="name" class="input" maxlength="60" value="${esc(getCustomer().name)}"></div>
+          <div class="field"><label for="rev-comment${isOfferKey(pid) ? "-o" : ""}">${t("revComment")}</label><textarea id="rev-comment${isOfferKey(pid) ? "-o" : ""}" name="comment" class="textarea" maxlength="1000" placeholder="${esc(t(isOfferKey(pid) ? "revCommentPhOffer" : "revCommentPh"))}"></textarea></div>
           <button type="submit" class="btn btn-purple btn-block">${t("revSend")}</button>
         </form>
       </details>`}
@@ -645,7 +659,7 @@ function renderReviews(pid) {
 
 async function submitReview(form) {
   const pid = form.dataset.review;
-  const p = state.productById.get(pid);
+  const p = reviewTarget(pid);
   if (!p) return;
   if (!state.reviewStars) { toast(t("revPickStars")); return; }
   const btn = form.querySelector("[type=submit]");
@@ -1339,7 +1353,7 @@ document.addEventListener("click", async (e) => {
 });
 
 $("#cart-body").addEventListener("submit", (e) => { e.preventDefault(); submitOrder(e.target); });
-$("#product-body").addEventListener("submit", (e) => {
+for (const sel of ["#product-body", "#d-body"]) $(sel).addEventListener("submit", (e) => {
   if (!e.target.matches("[data-review]")) return;
   e.preventDefault();
   submitReview(e.target);
