@@ -1,5 +1,6 @@
 // لوحة الأدمن: Offers Store (الطلبات، المتابعة الشهرية، الأسئلة والإجابات، الشركات، الإعدادات)
-import { db } from "./firebase.js";
+import { db, auth } from "./firebase.js";
+import { setOrderStatus } from "./store-orders.js";
 import {
   collection, getDocs, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, writeBatch, query, orderBy, limit,
   serverTimestamp, deleteField, where, getCountFromServer
@@ -250,6 +251,7 @@ function storeOrderCard(o) {
         <div class="meta">📍 ${esc(o.governorate)} · 🕒 ${esc(fmtDate(o.createdAt))}</div>
       </div>
       <span class="status-pill">${esc(o.status)}</span>
+      ${o.status === STORE_DELIVERED && o.receivedBy === "customer" ? `<span class="meta">✅ العميل أكّد الاستلام</span>` : ""}
     </div>
     <p class="addr">🏠 ${esc(o.address)}</p>
     ${o.notes ? `<p class="addr">📝 ${esc(o.notes)}</p>` : ""}
@@ -268,30 +270,12 @@ function storeOrderCard(o) {
   </div>`;
 }
 
-// «اتسلّم» → storeFollowups/{customerId} (العميل بيقراه بالكود بتاعه بس) عشان رسالة المتابعة بعد 30 يوم
+// «اتسلّم» → storeFollowups/{customerId} (رسالة المتابعة بعد 30 يوم) + reorderReminders (إشعار إعادة الطلب بعد 25 يوم)
 async function setStoreStatus(order, status) {
   const was = order.status === STORE_DELIVERED, will = status === STORE_DELIVERED;
-  const batch = writeBatch(db);
-  const patch = { status, statusAt: serverTimestamp() };
-  if (will && !was) patch.deliveredAt = serverTimestamp();
-  if (was && !will) { patch.deliveredAt = deleteField(); patch.followedUpAt = deleteField(); }
-  batch.update(doc(db, "consumerOrders", order.id), patch);
-  const cid = String(order.customerId || "");
-  if (/^[A-Za-z0-9]{24,64}$/.test(cid)) {
-    const ref = doc(db, "storeFollowups", cid);
-    if (will && !was) {
-      batch.set(ref, {
-        orderId: order.id, deliveredAt: serverTimestamp(),
-        items: (order.items || []).slice(0, 50).map((it) => ({ offerId: String(it.offerId || ""), qty: Math.max(1, num(it.qty)), name: String(it.name || "") }))
-      });
-    } else if (was && !will) {
-      const cur = await getDoc(ref);
-      if (cur.exists() && cur.data().orderId === order.id) batch.delete(ref);
-    }
-  }
-  await batch.commit();
+  await setOrderStatus(db, order, status, auth.currentUser?.email);
   order.status = status;
-  if (will && !was) order.deliveredAt = Date.now();
+  if (will && !was) { order.deliveredAt = Date.now(); }
   if (was && !will) { order.deliveredAt = 0; order.followedUpAt = 0; }
   renderStoreOrders();
   renderFollowups();

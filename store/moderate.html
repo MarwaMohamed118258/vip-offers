@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Review moderation</title>
+  <title>Store moderation</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14a394">
   <meta name="color-scheme" content="only light">
@@ -20,7 +20,7 @@
   <header class="app-header">
     <div class="container row">
       <div class="brand-badge mod-badge-wrap">★<span id="pending-badge" class="nav-badge" hidden>0</span></div>
-      <div class="grow"><h1 data-t="title">Review moderation</h1><p id="who" data-t="signInFirst">Sign in first</p></div>
+      <div class="grow"><h1 data-t="title">Store moderation</h1><p id="who" data-t="signInFirst">Sign in first</p></div>
       <button type="button" class="lang-btn" id="lang">ع</button>
       <button type="button" id="logout" class="btn btn-sm btn-yellow" data-t="logout" hidden>Sign out</button>
     </div>
@@ -56,13 +56,23 @@
       <p data-t="deniedText">This email is not a moderator. Ask the store owner to add it.</p>
     </section>
 
-    <!-- المراجعات المعلّقة -->
+    <!-- المراجعات المعلّقة + الطلبات -->
     <section id="mod-view" hidden>
-      <div class="mod-summary">
-        <span data-t="pending">Pending reviews</span>
-        <span id="pending-count" class="mod-count">0</span>
+      <div class="mod-tabs" role="tablist">
+        <button type="button" class="btn btn-sm btn-purple" data-tab="reviews" data-t="tabReviews">Reviews</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-tab="orders" data-t="tabOrders">Orders</button>
       </div>
-      <div id="reviews" aria-live="polite"></div>
+      <div id="tab-reviews">
+        <div class="mod-summary">
+          <span data-t="pending">Pending reviews</span>
+          <span id="pending-count" class="mod-count">0</span>
+        </div>
+        <div id="reviews" aria-live="polite"></div>
+      </div>
+      <div id="tab-orders" hidden>
+        <div class="mod-filters" id="order-filters"></div>
+        <div id="orders" aria-live="polite"></div>
+      </div>
     </section>
   </main>
 

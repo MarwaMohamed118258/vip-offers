@@ -147,3 +147,13 @@ body.store { background: var(--bg); }
 .goal-offers a { color: var(--purple-dark); font-weight: 700; text-decoration: underline; }
 .goal-price { white-space: nowrap; }
 .goal-price s { color: var(--muted); font-size: 13px; }
+
+/* طلباتي */
+#orders-body { display: grid; gap: 12px; margin-top: 16px; padding-bottom: 24px; }
+.order-track { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+.order-track::before { content: ""; position: absolute; top: 15px; inset-inline: 16.6%; height: 3px; background: var(--line); }
+.order-track li { position: relative; display: grid; justify-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
+.order-track .dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--line); font-weight: 800; position: relative; z-index: 1; }
+.order-track li.done { color: var(--green); }
+.order-track li.done .dot { background: var(--green); border-color: var(--green); color: #fff; }
+.order-track li.current { color: var(--purple-dark); }

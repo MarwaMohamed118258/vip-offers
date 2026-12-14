@@ -36,10 +36,13 @@ npx serve .
 | `js/core.js` | أدوات عامة مشتركة بين VIP والمتجر (الأسعار، التواريخ…) |
 | `js/store-shared.js` | منطق المتجر: المحافظات، الشحن، رسالة واتساب، ظهور الشركات، المساعد (الأسئلة والإجابات) |
 | `js/admin-store.js` | تبويبات Offers Store في لوحة الأدمن |
+| `js/store-orders.js` | حالة الطلب (الأدمن والمشرفين من `/moderate`)، «استلمت طلبي» للعميل، وتذكير إعادة الطلب |
+| `tools/send-reorder-reminders.mjs` | GitHub Actions كل يوم 7 بالليل: إشعار OneSignal للعميل بعد 25 يوم من التسليم، مرة واحدة لكل طلب |
 | `tools/sync-store.mjs` | بينسخ الملفات المشتركة لـ `store/` (بيشتغل لوحده قبل deploy المتجر) |
 
 - الملفات اللي في `store/` وأولها «نسخة تلقائية» متعدّليهاش هناك: عدّلي الأصل في `js/` أو `css/` وشغّلي `node tools/sync-store.mjs`.
-- Firestore: `companies`، `faq`، `consumerOrders`، `storeFollowups`، و `settings/store`.
+- Firestore: `companies`، `faq`، `consumerOrders`، `storeFollowups`، `reorderReminders`، و `settings/store`.
+- «طلباتي» في المتجر: أرقام الطلبات محفوظة على موبايل العميل، وكل طلب بيتجاب بالـ ID بتاعه (مفيش list).
 
 ### الـ deploy
 ```

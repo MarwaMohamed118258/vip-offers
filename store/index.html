@@ -144,10 +144,23 @@
         <div class="container row">
           <div class="brand-badge"><svg><use href="#i-cart"/></svg></div>
           <div class="grow"><h1 data-i18n="cartTitle">السلة</h1><p data-i18n="cartSub">راجع طلبك واطلبه على واتساب</p></div>
+          <a class="btn btn-sm btn-yellow" href="#/orders" data-i18n="myOrders">طلباتي</a>
           <button type="button" class="lang-btn" data-lang-toggle>EN</button>
         </div>
       </header>
       <div class="container" id="cart-body"></div>
+    </section>
+
+    <!-- طلباتي -->
+    <section id="view-orders" class="view">
+      <header class="app-header">
+        <div class="container row">
+          <button class="back-btn" type="button" data-back="#/cart" data-i18n-aria="back" aria-label="رجوع"><svg><use href="#i-back"/></svg></button>
+          <div class="grow"><h1 data-i18n="myOrders">طلباتي</h1><p data-i18n="ordersSub">تابع حالة طلباتك</p></div>
+          <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+        </div>
+      </header>
+      <div class="container" id="orders-body" aria-live="polite"></div>
     </section>
 
     <!-- المساعد -->

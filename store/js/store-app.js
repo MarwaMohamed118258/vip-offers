@@ -10,6 +10,7 @@ import {
   askAssistant, fillAnswer, STARTER_FAQ, PRODUCT_INFO, FOLLOWUP_DAYS, normAr, arTokens
 } from "./store-shared.js";
 import { PRODUCT_DETAILS } from "./product-details.js";
+import { customerStage, customerReceived, pushIdFor } from "./store-orders.js";
 import {
   initNotifications, enableNotifications, getStatus, onNotifChange, needsIOSInstall,
   registerAppServiceWorker, reloadOnNewServiceWorker
@@ -24,7 +25,7 @@ const ALL = "__all";
 const K = {
   welcome: "store_welcomed", cache: "store_cache_v1", cart: "store_cart",
   customer: "store_customer", last: "store_last_order", followSeen: "store_followup_seen",
-  reviewed: "store_reviewed"
+  reviewed: "store_reviewed", orders: "store_orders"
 };
 const DAY = 86400000;
 
@@ -38,7 +39,8 @@ const state = {
   company: "", category: ALL, search: "", productSearch: "",
   installPrompt: null, followup: null,
   chat: [], chatSuggestions: [], pendingAsk: "",
-  reviews: new Map(), reviewStars: 0
+  reviews: new Map(), reviewStars: 0,
+  myOrders: null, myOrdersBusy: new Set(), pendingReorder: null
 };
 
 // إعدادات المتجر + نص «من نحن» الافتراضي لوضع الشركة الواحدة (لو الأدمن ما كتبتش نص بنفسها)
@@ -201,6 +203,7 @@ async function loadAll() {
   }
   rerender();
   checkFollowup();
+  applyReorder();
 }
 
 function saveCache() {
@@ -820,6 +823,7 @@ function submitOrder(form) {
   saveCustomer(customer);
   saveOrder(orderId, customer, lines, ship);
   writeJSON(K.last, { orderId, items: lines.map((l) => ({ id: l.id, qty: l.qty })), at: Date.now() });
+  rememberOrder(orderId);
   saveCart([]);
   draft.notes = "";
   renderCart();
@@ -829,6 +833,7 @@ function submitOrder(form) {
       <p>${t("thanks")}</p>
       <p class="meta">${esc(t("orderCode", { code }))}</p>
       <button type="button" class="btn btn-purple btn-block" data-close>${t("ok")}</button>
+      <a class="btn btn-ghost btn-block" href="#/orders" data-close style="margin-top:8px">${t("trackOrder")}</a>
     </div>`);
 }
 
@@ -894,6 +899,138 @@ function followupReorder() {
   if (!added) { toast(t("reorderNone")); return; }
   toast(added < f.items.length ? t("reorderPartial") : t("reorderAdded"));
   location.hash = "#/cart";
+}
+
+// ---------- طلباتي ----------
+// الطلبات بتتحفظ IDs على الموبايل؛ كل طلب بنجيبه من Firestore بالـ ID بتاعه (get بس، القواعد بتمنع list)
+const ORDER_ID_RE = /^[A-Za-z0-9]{10,40}$/;
+function myOrderIds() {
+  const ids = readJSON(K.orders, []);
+  const list = Array.isArray(ids) ? ids.filter((x) => typeof x === "string" && ORDER_ID_RE.test(x)) : [];
+  // الطلبات اللي اتعملت قبل «طلباتي»: آخر طلب بس كان محفوظ
+  const last = readJSON(K.last, null);
+  if (last && ORDER_ID_RE.test(String(last.orderId || "")) && !list.includes(last.orderId)) list.push(last.orderId);
+  return list;
+}
+function rememberOrder(id) {
+  const list = myOrderIds().filter((x) => x !== id);
+  list.unshift(id);
+  writeJSON(K.orders, list.slice(0, 50));
+  state.myOrders = null;
+}
+
+async function loadMyOrders() {
+  const ids = myOrderIds();
+  const { db, doc, getDoc } = await firestore();
+  const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, "consumerOrders", id)).catch(() => null)));
+  return snaps.filter((s) => s && s.exists()).map((s) => {
+    const d = s.data();
+    return { id: s.id, ...d, createdMs: toMillis(d.createdAt) || Date.now(), deliveredMs: toMillis(d.deliveredAt), statusMs: toMillis(d.statusAt) };
+  }).sort((a, b) => b.createdMs - a.createdMs);
+}
+
+let ordersLoading = null;
+async function renderOrders(force = false) {
+  const body = $("#orders-body");
+  if (!myOrderIds().length) {
+    body.innerHTML = `
+      <div class="panel state-msg">
+        <svg width="56" height="56" style="color:var(--purple)"><use href="#i-box"/></svg>
+        <p style="margin:8px 0 14px">${t("noOrders")}</p>
+        <a class="btn btn-purple btn-block" href="#/">${t("seeOffers")}</a>
+      </div>`;
+    return;
+  }
+  if (state.myOrders && !force) { body.innerHTML = state.myOrders.map(myOrderCard).join("") || `<p class="state-msg">${t("noOrders")}</p>`; }
+  else if (!state.myOrders) body.innerHTML = `<div class="skeleton" style="margin-top:16px"></div>`;
+  if (ordersLoading) return;
+  ordersLoading = loadMyOrders()
+    .then((list) => { state.myOrders = list; })
+    .catch((e) => { console.warn("orders", e); if (!state.myOrders) body.innerHTML = `<div class="panel state-msg"><p>${t("ordersError")}</p><button type="button" class="btn btn-purple" data-orders-retry>${t("retry")}</button></div>`; })
+    .finally(() => {
+      ordersLoading = null;
+      if (state.myOrders && currentRoute().name === "orders") body.innerHTML = state.myOrders.map(myOrderCard).join("") || `<p class="state-msg">${t("noOrders")}</p>`;
+    });
+}
+
+const STAGES = ["received", "shipped", "delivered"];
+const fmtDay = (ms) => ms ? new Date(ms).toLocaleDateString(isEn() ? "en-GB" : "ar-EG", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+function myOrderCard(o) {
+  const stage = customerStage(o.status);
+  const cancelled = stage === "cancelled";
+  const at = STAGES.indexOf(stage);
+  const items = (o.items || []).map((it) => {
+    const offer = findAvailable(String(it.offerId || ""));
+    return `<li>${esc(offer ? offerTitle(offer) : it.name)} <span class="meta">× ${num(it.qty)}</span></li>`;
+  }).join("");
+  const steps = STAGES.map((s, i) => `
+    <li class="${!cancelled && i <= at ? "done" : ""}${!cancelled && i === at ? " current" : ""}">
+      <span class="dot">${!cancelled && i <= at ? "✓" : i + 1}</span><span>${t("st_" + s)}</span>
+    </li>`).join("");
+  const busy = state.myOrdersBusy.has(o.id);
+  return `
+  <article class="order-card my-order st-${cancelled ? "cancel" : { received: "new", shipped: "shipped", delivered: "done" }[stage]}">
+    <div class="order-head">
+      <div class="grow"><b>${esc(t("orderCode", { code: o.id.slice(0, 6).toUpperCase() }))}</b>
+        <div class="meta">🕒 ${esc(fmtDay(o.createdMs))}</div></div>
+      <span class="status-pill">${esc(t("st_" + stage))}</span>
+    </div>
+    ${cancelled ? `<p class="meta">${t("cancelledNote")}</p>` : `<ol class="order-track">${steps}</ol>`}
+    <ul class="order-items">${items}</ul>
+    <div class="order-foot"><span>${t("total")}</span><b class="price-new">${money(o.total)}</b></div>
+    ${stage === "shipped" ? `
+      <p class="meta">${t("shippedNote")}</p>
+      <button type="button" class="btn btn-green btn-block" data-received="${esc(o.id)}"${busy ? " disabled" : ""}>📦 ${t("iReceived")}</button>` : ""}
+    ${stage === "delivered" && o.deliveredMs ? `<p class="meta">✅ ${esc(t("deliveredOn", { date: fmtDay(o.deliveredMs) }))}</p>` : ""}
+  </article>`;
+}
+
+async function markReceived(id) {
+  const o = (state.myOrders || []).find((x) => x.id === id);
+  if (!o || state.myOrdersBusy.has(id) || !confirm(t("receivedConfirm"))) return;
+  state.myOrdersBusy.add(id);
+  renderOrders(true);
+  try {
+    const { db } = await firestore();
+    await customerReceived(db, o);
+    o.status = "اتسلّم"; o.deliveredMs = Date.now(); o.receivedBy = "customer";
+    toast(t("receivedThanks"));
+  } catch (e) {
+    console.warn("received", e);
+    toast(t("receivedFail"));
+  } finally {
+    state.myOrdersBusy.delete(id);
+    state.myOrders = null;
+    renderOrders();
+  }
+}
+
+// ---------- إعادة الطلب من إشعار التذكير: #/reorder/offerId:qty,offerId:qty ----------
+function applyReorder() {
+  const raw = state.pendingReorder;
+  if (raw == null || !state.loaded) return;
+  state.pendingReorder = null;
+  const items = decodeURIComponent(raw).split(",").map((p) => p.split(":"))
+    .filter(([id]) => /^[A-Za-z0-9]{1,64}$/.test(id || "")).slice(0, 30)
+    .map(([id, q]) => ({ id, qty: clampQty(Number(q) || 1) }));
+  let added = 0;
+  for (const it of items) if (findAvailable(it.id)) { addToCart(it.id, it.qty); added++; }
+  if (!items.length) return;
+  if (!added) toast(t("reorderNone"));
+  else toast(added < items.length ? t("reorderPartial") : t("reorderAdded"));
+  if (currentRoute().name === "cart") renderCart();
+}
+
+// OneSignal: نربط الاشتراك بالعميل (external_id = sha256 من كوده) عشان إشعار إعادة الطلب يوصله هو بس
+async function linkPushUser() {
+  try {
+    const pid = await pushIdFor(getCustomer().id);
+    (window.OneSignalDeferred = window.OneSignalDeferred || []).push(async (OneSignal) => {
+      try { if (OneSignal.User?.externalId !== pid) await OneSignal.login(pid); }
+      catch (e) { console.warn("OneSignal login", e); }
+    });
+  } catch (e) { console.warn("push link", e); }
 }
 
 // ---------- المساعد ----------
@@ -1260,7 +1397,8 @@ function currentRoute() {
   const h = location.hash.replace(/^#\/?/, "");
   if (h.startsWith("offer/")) return { name: "offer", id: decodeURIComponent(h.slice(6)) };
   if (h.startsWith("product/")) return { name: "product", id: decodeURIComponent(h.slice(8)) };
-  if (["cart", "products", "assistant", "about", "notifications"].includes(h)) return { name: h };
+  if (h.startsWith("reorder/")) return { name: "cart", reorder: h.slice(8) };
+  if (["orders", "cart", "products", "assistant", "about", "notifications"].includes(h)) return { name: h };
   return { name: "home" };
 }
 
@@ -1270,6 +1408,7 @@ function renderRoute(r = currentRoute()) {
   if (r.name === "products") renderCatalog();
   if (r.name === "product") renderProduct(r.id);
   if (r.name === "cart") renderCart();
+  if (r.name === "orders") renderOrders();
   if (r.name === "assistant") renderChat();
   if (r.name === "about") renderAbout();
   if (r.name === "notifications") renderNotif();
@@ -1285,10 +1424,12 @@ function rerender() {
 
 function route() {
   const r = currentRoute();
+  if (r.reorder !== undefined) { state.pendingReorder = r.reorder; history.replaceState(null, "", "#/cart"); applyReorder(); }
   $$(".view").forEach((v) => v.classList.remove("active"));
   $(`#view-${r.name}`).classList.add("active");
   $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === r.name ||
-    (r.name === "offer" && a.dataset.nav === "home") || (r.name === "product" && a.dataset.nav === "products")));
+    (r.name === "offer" && a.dataset.nav === "home") || (r.name === "product" && a.dataset.nav === "products") ||
+    (r.name === "orders" && a.dataset.nav === "cart")));
   renderRoute(r);
   if (r.name === "assistant" && state.pendingAsk) { const q = state.pendingAsk; state.pendingAsk = ""; ask(q); }
   window.scrollTo(0, 0);
@@ -1305,6 +1446,9 @@ document.addEventListener("click", async (e) => {
   if (vidBtn) { playVideos(vidBtn); return; }
   if (e.target.closest("[data-install]")) { installApp(); return; }
   if (e.target.closest("[data-follow-reorder]")) { followupReorder(); return; }
+  const recv = e.target.closest("[data-received]");
+  if (recv) { markReceived(recv.dataset.received); return; }
+  if (e.target.closest("[data-orders-retry]")) { state.myOrders = null; renderOrders(); return; }
 
   const co = e.target.closest("[data-company]");
   if (co) { state.company = co.dataset.company; renderRoute(); return; }
@@ -1400,7 +1544,7 @@ if (!store.get(K.welcome)) {
 route();
 updateCartBadge();
 loadAll();
-initNotifications();
+initNotifications().then(linkPushUser);
 
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); state.installPrompt = e; renderHomeAlerts(); if (currentRoute().name === "about") renderAbout(); });
 window.addEventListener("appinstalled", () => { state.installPrompt = null; rerender(); toast(t("installDone")); });

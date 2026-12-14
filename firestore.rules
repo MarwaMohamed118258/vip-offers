@@ -175,15 +175,87 @@ service cloud.firestore {
         && d.status == "جديد"
         && d.createdAt == request.time;
     }
-    match /consumerOrders/{orderId} {
-      allow create: if validConsumerOrder(request.resource.data);
-      allow read, update, delete: if isAdmin();
+    // «طلباتي»: العميل بيجيب طلبه بالـ ID بتاعه (20 حرف عشوائي محفوظ على موبايله) — get بس، مش list
+    // الأدمن والمشرفين بيشوفوا كل الطلبات ويغيّروا الحالة. العميل بيأكّد الاستلام بس (من «اتشحن» لـ «اتسلّم»).
+    function consumerOrderPath(oid) { return /databases/$(database)/documents/consumerOrders/$(oid); }
+
+    function modUpdatesStoreOrder() {
+      let d = request.resource.data;
+      let old = resource.data;
+      let changed = d.diff(old).affectedKeys();
+      return isModerator()
+        && changed.hasOnly(["status", "statusAt", "deliveredAt", "followedUpAt", "updatedBy"])
+        && d.status in ["جديد", "تم التأكيد", "اتشحن", "اتسلّم", "ملغي"]
+        && d.statusAt == request.time
+        && d.updatedBy == request.auth.token.email
+        && (!changed.hasAny(["deliveredAt"]) || !("deliveredAt" in d) || d.deliveredAt == request.time)
+        && (!changed.hasAny(["followedUpAt"]) || !("followedUpAt" in d));
     }
 
-    // المتابعة الشهرية: الأدمن بتكتبه لما الطلب يبقى «اتسلّم»، والعميل بيقرا مستنده بالكود بتاعه بس (get مش list)
+    function customerReceivesStoreOrder() {
+      let d = request.resource.data;
+      let old = resource.data;
+      return old.status == "اتشحن"
+        && d.diff(old).affectedKeys().hasOnly(["status", "statusAt", "deliveredAt", "receivedBy"])
+        && d.status == "اتسلّم" && d.receivedBy == "customer"
+        && d.statusAt == request.time && d.deliveredAt == request.time;
+    }
+
+    match /consumerOrders/{orderId} {
+      allow create: if validConsumerOrder(request.resource.data);
+      allow get: if true;
+      allow list: if isAdmin() || isModerator();
+      allow update: if isAdmin() || modUpdatesStoreOrder() || customerReceivesStoreOrder();
+      allow delete: if isAdmin();
+    }
+
+    // المتابعة الشهرية: الأدمن أو المشرف بيكتبه لما الطلب يبقى «اتسلّم»، أو العميل لما يضغط «استلمت طلبي».
+    // العميل بيقرا مستنده بالكود بتاعه بس (get مش list)
+    function customerFollowup(cid) {
+      let d = request.resource.data;
+      let oid = d.orderId;
+      return oid is string && oid.matches("^[A-Za-z0-9]{10,40}$")
+        && d.keys().hasOnly(["orderId", "deliveredAt", "items"])
+        && d.deliveredAt == request.time
+        && d.items is list && d.items.size() <= 50
+        && get(consumerOrderPath(oid)).data.status == "اتشحن"
+        && getAfter(consumerOrderPath(oid)).data.status == "اتسلّم"
+        && getAfter(consumerOrderPath(oid)).data.receivedBy == "customer"
+        && getAfter(consumerOrderPath(oid)).data.customerId == cid;
+    }
     match /storeFollowups/{customerId} {
       allow get: if true;
-      allow list, write: if isAdmin();
+      allow list: if isAdmin();
+      allow write: if isAdmin() || isModerator();
+      allow create, update: if customerFollowup(customerId);
+    }
+
+    // ---------- تذكير إعادة الطلب (إشعار OneSignal بعد 25 يوم من التسليم، مرة واحدة لكل طلب) ----------
+    // ID = sha256 لرقم الطلب، وpushId = sha256 لكود العميل: مفيش بيانات شخصية، فالكل يقرأ
+    // (GitHub Actions بيقراها من غير تسجيل دخول). بيتعمل لما الطلب يبقى «اتسلّم».
+    // GitHub Actions بيعلّمه «اتبعت» (sent) بس، وبس بعد ما الـ 25 يوم يعدّوا، ومرة واحدة.
+    function validReminder(d) {
+      return d.keys().hasAll(["pushId", "items", "deliveredAt", "sent"])
+        && d.keys().hasOnly(["pushId", "items", "deliveredAt", "sent"])
+        && d.pushId is string && d.pushId.matches("^[0-9a-f]{64}$")
+        && d.items is list && d.items.size() > 0 && d.items.size() <= 50
+        && d.deliveredAt == request.time
+        && d.sent == false;
+    }
+    function markReminderSent() {
+      let d = request.resource.data;
+      return resource.data.sent == false
+        && d.diff(resource.data).affectedKeys().hasOnly(["sent", "sentAt", "result"])
+        && d.sent == true && d.sentAt == request.time
+        && request.time >= resource.data.deliveredAt + duration.value(25, "d")
+        && (!("result" in d) || isStr(d.result, 0, 300));
+    }
+    match /reorderReminders/{id} {
+      allow read: if true;
+      allow create: if id.matches("^[0-9a-f]{64}$") && validReminder(request.resource.data);
+      allow update: if ((isAdmin() || isModerator()) && resource.data.sent == false && validReminder(request.resource.data))
+        || markReminderSent();
+      allow delete: if (isAdmin() || isModerator()) && resource.data.sent == false;
     }
 
     // ---------- مراجعات المنتجات في المتجر (تقييم 1-5 + تعليق) ----------

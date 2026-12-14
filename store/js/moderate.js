@@ -1,21 +1,24 @@
-// صفحة المشرفين (/moderate): مراجعات المنتجات المعلّقة → موافقة (تظهر للجمهور) أو رفض
+// صفحة المشرفين (/moderate): مراجعات المنتجات المعلّقة → موافقة (تظهر للجمهور) أو رفض،
+// والطلبات: المشرف بيغيّر حالة الطلب (جديد / تم التأكيد / اتشحن / اتسلّم / ملغي)
 // الصلاحية الحقيقية في firestore.rules: المشرف = إيميل مأكّد موجود في moderators/{email}
 import { db, auth } from "./firebase.js";
 import {
-  collection, doc, updateDoc, query, where, limit, onSnapshot, serverTimestamp
+  collection, doc, updateDoc, query, where, limit, orderBy, onSnapshot, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { STORE_STATUSES, STORE_DELIVERED } from "./store-shared.js";
+import { setOrderStatus } from "./store-orders.js";
 import {
   onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification,
   sendPasswordResetEmail, signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { esc, toMillis } from "./core.js";
+import { esc, toMillis, num } from "./core.js";
 
 const $ = (s) => document.querySelector(s);
 const LANG_KEY = "store_lang";
 
 const STR = {
   en: {
-    title: "Review moderation", signInFirst: "Sign in first", logout: "Sign out",
+    title: "Store moderation", signInFirst: "Sign in first", logout: "Sign out",
     email: "Email", password: "Password", signIn: "Sign in",
     firstTime: "First time? Create a password", forgot: "Forgot password",
     verifyTitle: "Confirm your email",
@@ -31,10 +34,13 @@ const STR = {
     resetSent: "If this email has an account, a reset link was sent to it",
     linkSent: "Link sent ✅", notYet: "Not confirmed yet. Open the link in your email first.",
     created: "Account created. Check your email to confirm it.",
-    of5: "{n} of 5", kindOffer: "Offer", kindProduct: "Product"
+    of5: "{n} of 5", kindOffer: "Offer", kindProduct: "Product",
+    tabReviews: "Reviews", tabOrders: "Orders", all: "All", open: "Not delivered yet", noOrders: "No orders here",
+    shipping: "Shipping", free: "Free", byCustomer: "✅ The customer confirmed receipt",
+    statusSaved: "Status updated ✅", order: "Order #{code}"
   },
   ar: {
-    title: "مراجعة التقييمات", signInFirst: "سجّل دخول الأول", logout: "خروج",
+    title: "لوحة المشرفين", signInFirst: "سجّل دخول الأول", logout: "خروج",
     email: "الإيميل", password: "الباسورد", signIn: "دخول",
     firstTime: "أول مرة؟ اعمل باسورد", forgot: "نسيت الباسورد",
     verifyTitle: "أكّد إيميلك",
@@ -50,7 +56,10 @@ const STR = {
     resetSent: "لو الإيميل ده ليه حساب، اتبعتله لينك تغيير الباسورد",
     linkSent: "اللينك اتبعت ✅", notYet: "لسه متأكدش. افتح اللينك اللي في الإيميل الأول.",
     created: "الحساب اتعمل. شوف إيميلك عشان تأكّده.",
-    of5: "{n} من 5", kindOffer: "عرض", kindProduct: "منتج"
+    of5: "{n} من 5", kindOffer: "عرض", kindProduct: "منتج",
+    tabReviews: "التقييمات", tabOrders: "الطلبات", all: "الكل", open: "لسه موصلش", noOrders: "مفيش طلبات هنا",
+    shipping: "الشحن", free: "مجاني", byCustomer: "✅ العميل أكّد الاستلام",
+    statusSaved: "الحالة اتغيّرت ✅", order: "طلب #{code}"
   }
 };
 
@@ -67,6 +76,7 @@ function applyLang() {
   if (auth.currentUser) $("#who").textContent = auth.currentUser.email;
   updateBadge();
   renderReviews();
+  renderOrders();
 }
 $("#lang").addEventListener("click", () => {
   lang = lang === "ar" ? "en" : "ar";
@@ -99,13 +109,18 @@ function show(view) {
   for (const v of ["login", "verify", "denied", "mod"]) $(`#${v}-view`).hidden = v !== view;
 }
 
-let unsub = null;
+let unsub = null, unsubOrders = null;
+let orders = null; // null = لسه بيحمّل
+let orderFilter = "open";
+let tab = "reviews";
 let reviews = null; // null = لسه بيحمّل
 const busy = new Set();
 
 function stopListening() {
   if (unsub) { unsub(); unsub = null; }
+  if (unsubOrders) { unsubOrders(); unsubOrders = null; }
   reviews = null;
+  orders = null;
   updateBadge();
 }
 
@@ -137,7 +152,98 @@ function start() {
       if (e?.code !== "permission-denied") $("#reviews").innerHTML = `<p class="error">${esc(t("failed"))}</p>`;
     }
   );
+  unsubOrders = onSnapshot(
+    query(collection(db, "consumerOrders"), orderBy("createdAt", "desc"), limit(300)),
+    (snap) => {
+      orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderOrders();
+    },
+    (e) => {
+      console.warn(e);
+      $("#orders").innerHTML = `<p class="error">${esc(t("failed"))}</p>`;
+    }
+  );
 }
+
+// ---------- التبويبات ----------
+function showTab(name) {
+  tab = name;
+  document.querySelectorAll(".mod-tabs [data-tab]").forEach((b) => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle("btn-purple", on);
+    b.classList.toggle("btn-ghost", !on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  $("#tab-reviews").hidden = name !== "reviews";
+  $("#tab-orders").hidden = name !== "orders";
+  renderOrders();
+}
+document.querySelector(".mod-tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tab]");
+  if (b) showTab(b.dataset.tab);
+});
+
+// ---------- الطلبات ----------
+// «open» = كل اللي لسه موصلش (جديد / تم التأكيد / اتشحن)
+const OPEN = ["جديد", "تم التأكيد", "اتشحن"];
+const statusClass = (s) => ({ "جديد": "st-new", "تم التأكيد": "st-contacted", "اتشحن": "st-shipped", [STORE_DELIVERED]: "st-done", "ملغي": "st-cancel" }[s] || "");
+const orderBusy = new Set();
+
+function renderOrders() {
+  const box = $("#orders");
+  if ($("#mod-view").hidden || tab !== "orders") return;
+  if (!orders) { $("#order-filters").innerHTML = ""; box.innerHTML = `<p class="state-msg">${t("loading")}</p>`; return; }
+  const filters = [["open", `⏳ ${t("open")}`], ...STORE_STATUSES.map((s) => [s, s]), ["all", t("all")]];
+  const count = (f) => orders.filter((o) => f === "all" || (f === "open" ? OPEN.includes(o.status) : o.status === f)).length;
+  $("#order-filters").innerHTML = filters.map(([f, label]) =>
+    `<button type="button" class="chip${f === orderFilter ? " active" : ""}" data-ofilter="${esc(f)}">${esc(label)} <span class="meta">${count(f)}</span></button>`).join("");
+  const list = orders.filter((o) => orderFilter === "all" || (orderFilter === "open" ? OPEN.includes(o.status) : o.status === orderFilter));
+  if (!list.length) { box.innerHTML = `<p class="state-msg">${t("noOrders")}</p>`; return; }
+  box.innerHTML = list.map((o) => {
+    const busy = orderBusy.has(o.id);
+    const items = (o.items || []).map((it) => `<li dir="auto">${esc(it.name)} <span class="meta">× ${num(it.qty)}</span></li>`).join("");
+    return `
+    <article class="order-card ${statusClass(o.status)}">
+      <div class="order-head">
+        <div class="grow"><b dir="auto">${esc(o.name)}</b> <span class="meta">${esc(t("order", { code: o.id.slice(0, 6).toUpperCase() }))}</span>
+          <div class="meta">📍 ${esc(o.governorate)} · 🕒 ${esc(fmtDate(toMillis(o.createdAt)))}</div></div>
+        <span class="status-pill">${esc(o.status)}</span>
+      </div>
+      <p class="addr" dir="auto">🏠 ${esc(o.address)}</p>
+      ${o.notes ? `<p class="addr" dir="auto">📝 ${esc(o.notes)}</p>` : ""}
+      <p class="addr" dir="ltr">📞 ${esc(o.phone)}</p>
+      <ul class="order-items">${items}</ul>
+      <div class="order-foot"><span class="meta">${t("shipping")}: ${num(o.shipping) > 0 ? num(o.shipping) : t("free")}</span><b class="price-new">${num(o.total)}</b></div>
+      ${o.status === STORE_DELIVERED && o.receivedBy === "customer" ? `<p class="meta">${t("byCustomer")}</p>` : ""}
+      <div class="status-btns">${STORE_STATUSES.map((s) =>
+        `<button type="button" class="btn btn-sm ${s === o.status ? "btn-purple" : "btn-ghost"}" data-ostatus="${esc(s)}" data-oid="${esc(o.id)}"${s === o.status || busy ? " disabled" : ""}>${esc(s)}</button>`).join("")}
+      </div>
+    </article>`;
+  }).join("");
+}
+
+$("#order-filters").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ofilter]");
+  if (b) { orderFilter = b.dataset.ofilter; renderOrders(); }
+});
+$("#orders").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-ostatus]");
+  if (!b) return;
+  const order = (orders || []).find((o) => o.id === b.dataset.oid);
+  if (!order || orderBusy.has(order.id)) return;
+  orderBusy.add(order.id);
+  renderOrders();
+  try {
+    await setOrderStatus(db, order, b.dataset.ostatus, auth.currentUser.email);
+    toast(t("statusSaved"));
+  } catch (err) {
+    console.warn(err);
+    toast(t("failed"));
+  } finally {
+    orderBusy.delete(order.id);
+    renderOrders();
+  }
+});
 
 function updateBadge() {
   const n = reviews ? reviews.length : 0;

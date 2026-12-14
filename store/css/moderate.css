@@ -17,3 +17,9 @@
 .mod-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mod-actions .btn { min-height: 52px; }
 .mod-kind { display: inline-block; padding: 2px 8px; margin-inline-end: 4px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 12px; vertical-align: middle; }
+.mod-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.mod-tabs .btn { min-height: 44px; }
+.mod-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 10px; }
+#orders { display: grid; gap: 10px; }
+#orders .status-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+#orders .addr { margin: 0; font-size: 15px; overflow-wrap: anywhere; }

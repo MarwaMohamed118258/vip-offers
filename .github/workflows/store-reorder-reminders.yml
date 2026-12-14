@@ -1,0 +1,34 @@
+name: Store reorder reminders
+
+on:
+  schedule:
+    # Daily 17:00 UTC = 7 PM Cairo. Pushes customers whose order was delivered 25+ days ago (once per order).
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be sent, don't send"
+        type: boolean
+        default: true
+
+concurrency:
+  group: store-reorder-reminders
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Send due reminders
+        env:
+          ONESIGNAL_STORE_REST_KEY: ${{ secrets.ONESIGNAL_STORE_REST_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: node tools/send-reorder-reminders.mjs

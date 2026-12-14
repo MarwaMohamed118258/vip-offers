@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILES = [
   "js/core.js",
   "js/store-shared.js",
+  "js/store-orders.js",
   "js/firebase.js",
   "js/voice.js",
   "js/notifications.js",
