@@ -1,6 +1,6 @@
 import { isFirebaseConfigured, WHATSAPP_NUMBER } from "./firebase-config.js";
 import {
-  allCategories, esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle,
+  allCategories, esc, safeUrl, safeImage, num, calcTotals, isHotDeal, offerStatus, normTitle,
   YEAR_LEVELS, yearTotal, yearLevelInfo, ratingsIndex, MIN_RATINGS,
   programYear, programStarted, monthKey, customerOrderState, SHIPPED, DELIVERED,
   aboutField, aboutBodyHtml, mergeItems, sortByDiscount, cleanVideos, openVideoPlayer, lineQty, lineOffer, linePublic, SUGGESTION_TYPES, SUGGESTION_OTHER, SUGGESTION_MAX
@@ -309,6 +309,7 @@ function rerender() {
 function badges(o) {
   const s = offerStatus(o);
   const out = [];
+  if (isHotDeal(calcTotals(o.products))) out.push(`<span class="badge badge-hot">${esc(t("hotDeal"))}</span>`);
   if (state.bestsellers.includes(o.id)) out.push(`<span class="badge badge-best">${t("bestseller")}</span>`);
   if (s.isNew) out.push(`<span class="badge badge-new">${t("badgeNew")}</span>`);
   if (s.endingSoon) {
@@ -460,6 +461,7 @@ function renderOffer(id) {
         <div class="company"><svg><use href="#i-check"/></svg>${esc(companyName(o.company))}</div>
         ${tt.discount > 0 ? `<span class="discount-badge" style="position:static">${t("discount", { n: tt.discount })}</span>` : ""}
       </div>
+      ${isHotDeal(tt) ? `<p class="hot-line">${esc(t("hotDealLine"))}</p>` : ""}
       <div class="table-wrap">
         <table class="items">
           <thead><tr><th>${t("thProduct")}</th><th>${t("thQty")}</th><th>${t("thPublic")}</th><th>${t("thOffer")}</th></tr></thead>

@@ -564,3 +564,20 @@ table.items tfoot td { font-weight: 900; background: #fbf8fe; border-bottom: 0; 
 .mo-steps span { flex: 1; text-align: center; padding: 4px 2px; border-radius: 8px; background: #f1f1f4; color: #888; }
 .mo-steps span.on { background: var(--purple-soft); color: var(--purple); }
 .lv-soon { background: #fff8e1; border: 2px dashed var(--yellow); border-radius: 14px; padding: 12px; font-weight: 800; text-align: center; margin-bottom: 12px; }
+
+/* «فرصة مش هتتكرر» (خصم 38%+) وشريط «العروض لفترة محدودة» */
+.badge-hot {
+  background: linear-gradient(135deg, #ffe27a, #f5b301 55%, #ffd34d); color: #5a3a00;
+  box-shadow: 0 0 0 1px #e0a000, 0 0 10px rgba(245,179,1,.75);
+  animation: hot-glow 1.8s ease-in-out infinite;
+}
+@keyframes hot-glow { 50% { box-shadow: 0 0 0 1px #e0a000, 0 0 18px 3px rgba(245,179,1,.9); } }
+.hot-line { margin: 10px 0 2px; padding: 8px 12px; border-radius: 12px; background: #fff7d6; color: #7a4d00; font-weight: 800; text-align: center; }
+.urgency-banner {
+  margin: 10px 0 0; padding: 8px 12px; border-radius: 12px;
+  background: var(--red); color: #fff; font-size: 14px; font-weight: 800; text-align: center;
+  box-shadow: 0 2px 8px rgba(200,30,58,.35);
+  animation: urgency-pulse 2.2s ease-in-out infinite;
+}
+@keyframes urgency-pulse { 50% { transform: scale(1.015); box-shadow: 0 2px 14px rgba(200,30,58,.55); } }
+@media (prefers-reduced-motion: reduce) { .badge-hot, .urgency-banner { animation: none; } }

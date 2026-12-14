@@ -102,6 +102,10 @@ export function calcTotals(products) {
   return { totalPublic, totalOffer, discount, items };
 }
 
+// «فرصة مش هتتكرر»: أي عرض خصمه 38% أو أكتر (بيتحسب لوحده لأي عرض جديد)
+export const HOT_DISCOUNT = 38;
+export const isHotDeal = (tt) => num(tt?.discount) >= HOT_DISCOUNT;
+
 // ترتيب العروض: العروض الأول من الخصم الأعلى للأقل، وبعدها المنتجات بالقطعة (قطعة واحدة) برضه من الخصم الأعلى للأقل؛
 // ولو الخصم واحد الأحدث الأول
 export const sortByDiscount = (offers) => offers

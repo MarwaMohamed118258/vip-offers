@@ -1,7 +1,7 @@
 // متجر العروض (Offers Store): تطبيق العملاء (الجمهور)
 import { isFirebaseConfigured, STORE_URL } from "./firebase-config.js";
 import {
-  esc, safeUrl, safeImage, num, calcTotals, offerStatus, normTitle, mergeItems,
+  esc, safeUrl, safeImage, num, calcTotals, isHotDeal, offerStatus, normTitle, mergeItems,
   lineQty, lineOffer, linePublic, randomId, toMillis, sortByDiscount, cleanVideos, openVideoPlayer
 } from "./core.js";
 import {
@@ -261,6 +261,7 @@ function lazyImg(src, cls = "", alt = "", size = 200) {
 function badges(o) {
   const s = offerStatus(o);
   const out = [];
+  if (isHotDeal(calcTotals(o.products))) out.push(`<span class="badge badge-hot">${esc(t("hotDeal"))}</span>`);
   if (o.freeShipping) out.push(`<span class="badge badge-free">🚚 ${t("freeShipping")}</span>`);
   if (s.isNew) out.push(`<span class="badge badge-new">${t("badgeNew")}</span>`);
   if (s.endingSoon) out.push(`<span class="badge badge-ending">⏳ ${esc(s.daysLeft === 0 ? t("lastDay") : t("endsIn", { n: s.daysLeft }))}</span>`);
@@ -399,6 +400,7 @@ function renderOffer(id) {
         ${companyBadge(o.company)}
         ${tt.discount > 0 ? `<span class="discount-badge" style="position:static">${t("discount", { n: tt.discount })}</span>` : ""}
       </div>
+      ${isHotDeal(tt) ? `<p class="hot-line">${esc(t("hotDealLine"))}</p>` : ""}
       <div class="table-wrap">
         <table class="items">
           <thead><tr><th>${t("thProduct")}</th><th>${t("thQty")}</th><th>${t("thPublic")}</th><th>${t("thOffer")}</th></tr></thead>
