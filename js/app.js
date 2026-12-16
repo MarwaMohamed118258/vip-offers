@@ -16,7 +16,7 @@ import {
 } from "./notifications.js";
 import { t, isEn, fmtMoney as money, applyStatic, toggleLang } from "./i18n.js";
 import { setupVoiceSearch } from "./voice.js";
-import { companyIndex, offerInVip, companyVisible } from "./store-shared.js";
+import { companyIndex, offerInVip, companyVisible, GOVERNORATES } from "./store-shared.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -369,6 +369,12 @@ function renderFilters(offers) {
   }).join("");
 }
 
+// نسبة الخصم «-40%» (بتظهر على كل كارت عرض وصفحة العرض)
+const offBadge = (tt, cls = "") => tt.discount > 0
+  ? `<span class="off-badge ${cls}" dir="ltr" role="img" aria-label="${esc(t("discount", { n: tt.discount }))}">-${tt.discount}%</span>` : "";
+// السطر الصغير تحت زرار تأكيد الطلب
+const waNote = () => `<p class="wa-note">${esc(t("waNote"))}</p>`;
+
 function offerCard(o) {
   const tt = calcTotals(o.products);
   const products = (o.products || []).map(itemName).filter(Boolean);
@@ -377,8 +383,8 @@ function offerCard(o) {
   return `
   <article class="offer-card">
     ${img ? `<img class="img" src="${esc(img)}" alt="" loading="lazy">` : ""}
-    ${tt.discount > 0 && !img ? `<span class="discount-badge">${t("discount", { n: tt.discount })}</span>` : ""}
     <div class="body">
+      ${offBadge(tt, "on-card")}
       ${badges(o)}
       <div class="company"><svg><use href="#i-check"/></svg>${esc(companyName(o.company))}</div>
       <div class="meta">${esc(categoryName(o.category))} · ${t("items", { n: tt.items })}</div>
@@ -459,7 +465,7 @@ function renderOffer(id) {
       ${badges(o)}
       <div class="price-row" style="justify-content:space-between">
         <div class="company"><svg><use href="#i-check"/></svg>${esc(companyName(o.company))}</div>
-        ${tt.discount > 0 ? `<span class="discount-badge" style="position:static">${t("discount", { n: tt.discount })}</span>` : ""}
+        ${offBadge(tt)}
       </div>
       ${isHotDeal(tt) ? `<p class="hot-line">${esc(t("hotDealLine"))}</p>` : ""}
       <div class="table-wrap">
@@ -492,6 +498,7 @@ function renderOffer(id) {
     <div class="form-grid" style="margin-top:16px">
       <button type="button" id="add-cart-btn" class="btn btn-yellow btn-block"><svg><use href="#i-cart"/></svg>${t("addToCart")}</button>
       <button type="button" id="wa-btn" class="btn btn-green btn-block"><svg><use href="#i-wa"/></svg>${t("orderWa")}</button>
+      ${waNote()}
       <button type="button" class="btn btn-ghost btn-block" data-share="${esc(o.id)}"><svg><use href="#i-share"/></svg>${t("share")}</button>
     </div>`;
 
@@ -648,13 +655,15 @@ function renderCart() {
               <b>${esc(offerTitle(l.offer))}</b>
               <div class="meta">${esc(companyName(l.offer.company))} · ${t("perCourse", { x: money(l.unitPrice) })}</div>
             </div>
-            <button type="button" class="remove-btn" data-remove="${esc(l.id)}">${t("remove")}</button>
+            ${l.qty > 1 ? `<button type="button" class="trash-btn" data-remove="${esc(l.id)}" aria-label="${esc(t("removeItem"))}"><svg><use href="#i-trash"/></svg></button>` : ""}
           </div>
           <div class="line">
             <div class="stepper sm">
               <button type="button" data-cart-step="1" data-id="${esc(l.id)}" aria-label="${esc(t("increase"))}">+</button>
               <output>${l.qty}</output>
-              <button type="button" data-cart-step="-1" data-id="${esc(l.id)}" aria-label="${esc(t("decrease"))}">−</button>
+              ${l.qty > 1
+                ? `<button type="button" data-cart-step="-1" data-id="${esc(l.id)}" aria-label="${esc(t("decrease"))}">−</button>`
+                : `<button type="button" class="trash-btn" data-remove="${esc(l.id)}" aria-label="${esc(t("removeItem"))}"><svg><use href="#i-trash"/></svg></button>`}
             </div>
             <span class="price-new" style="font-size:20px">${money(l.qty * l.unitPrice)}</span>
           </div>
@@ -667,6 +676,7 @@ function renderCart() {
     </div>
     ${pharmBox}
     <button type="button" id="send-order" class="btn btn-green btn-block" style="margin-top:16px"><svg><use href="#i-wa"/></svg>${t("send")}</button>
+    ${waNote()}
     ${reorderBtn}`;
   $("#send-order").addEventListener("click", () => startOrder(getCart(), true));
   updateReorder();
@@ -1092,31 +1102,37 @@ function openModal(html) {
 }
 
 function openPharmacyModal(onSaved, sending = false) {
-  const p = getCustomer() || { name: "", area: "", phone: "" };
+  const p = getCustomer() || { name: "", governorate: "", address: "", phone: "" };
   const m = openModal(`
     <h2>${t("pharmTitle")}</h2>
     <p>${t("pharmIntro")}</p>
     <form class="form-grid">
       <div class="field"><label for="ph-name">${t("pharmName")}</label><input id="ph-name" class="input" required value="${esc(p.name)}" autocomplete="organization"></div>
-      <div class="field"><label for="ph-area">${t("area")}</label><input id="ph-area" class="input" required value="${esc(p.area)}"></div>
       <div class="field"><label for="ph-phone">${t("phone")}</label><input id="ph-phone" class="input" type="tel" inputmode="tel" dir="ltr" required autocomplete="tel" value="${esc(p.phone)}" placeholder="01xxxxxxxxx"></div>
-      <p class="error" id="ph-error" hidden></p>
+      <div class="field"><label for="ph-gov">${t("governorate")}</label><select id="ph-gov" class="select" required>
+        <option value="">${t("governoratePick")}</option>
+        ${GOVERNORATES.map((g) => `<option value="${esc(g)}"${g === p.governorate ? " selected" : ""}>${esc(g)}</option>`).join("")}
+      </select></div>
+      <div class="field"><label for="ph-address">${t("address")}</label><textarea id="ph-address" class="textarea" rows="2" style="min-height:76px" required maxlength="300" autocomplete="street-address" placeholder="${esc(t("addressHint"))}">${esc(p.address)}</textarea></div>
+      <p class="error" id="ph-error" role="alert" hidden></p>
       <button type="submit" class="btn ${sending ? "btn-green" : "btn-purple"} btn-block">${sending ? `<svg><use href="#i-wa"/></svg>${t("saveSend")}` : t("save")}</button>
+      ${sending ? waNote() : ""}
       <button type="button" class="btn btn-ghost btn-block" data-close>${t("cancel")}</button>
     </form>`);
   $("#ph-name", m).focus();
   $("form", m).addEventListener("submit", (e) => {
     e.preventDefault();
     const name = $("#ph-name", m).value.trim();
-    const area = $("#ph-area", m).value.trim();
+    const governorate = $("#ph-gov", m).value;
+    const address = $("#ph-address", m).value.replace(/\s+/g, " ").trim();
     const phone = cleanPhone($("#ph-phone", m).value);
-    if (!name || !area) return;
-    if (!PHONE_RE.test(phone) || phone.replace(/\D/g, "").length < 8) {
-      const err = $("#ph-error", m); err.hidden = false; err.textContent = t("phoneInvalid");
-      return;
-    }
+    const fail = (key) => { const err = $("#ph-error", m); err.hidden = false; err.textContent = t(key); };
+    if (!name) return fail("nameRequired");
+    if (!PHONE_RE.test(phone) || phone.replace(/\D/g, "").length < 8) return fail("phoneInvalid");
+    if (!governorate) return fail("governorateRequired");
+    if (!address) return fail("addressRequired");
     const isNew = !getCustomer();
-    saveCustomer(name, area, phone);
+    saveCustomer({ name, phone, governorate, address });
     if (isNew) loadLoyalty();
     m.remove();
     if (onSaved) onSaved(getCustomer());

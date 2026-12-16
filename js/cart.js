@@ -1,5 +1,6 @@
 // سلة الطلبات وبيانات الصيدلية وآخر طلب — كله محفوظ في localStorage على جهاز العميل بس
 import { money, randomId } from "./utils.js";
+import { GOVERNORATES } from "./store-shared.js";
 
 const CART_KEY = "vip_cart";
 const LAST_KEY = "vip_last_order";
@@ -39,24 +40,29 @@ export function clearCart() { saveCart([]); }
 export const cartCount = () => getCart().reduce((s, x) => s + x.qty, 0);
 
 // ---------- بيانات العميل (الصيدلية / المخزن) ----------
-// { id, name, area, phone } — الـ id كود عشوائي طويل بيتعمل مرة واحدة ويتبعت مع كل طلب
+// { id, name, phone, governorate, address } — العملاء القدام عندهم area بس، فبنسألهم عن المحافظة والعنوان مع أول طلب
+// الـ id كود عشوائي طويل بيتعمل مرة واحدة ويتبعت مع كل طلب
 export const PHONE_RE = /^[+0-9 ]{8,20}$/;
 export const cleanPhone = (v) => String(v || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^+0-9 ]/g, "").trim();
 
 export function getCustomer() {
   const p = read(PHARM_KEY, null);
-  if (!p || !p.name || !p.area) return null;
+  if (!p || !p.name || !(p.area || p.address)) return null;
   // العملاء القدام (قبل الكود): نعملهم كود ونحفظه
   if (!p.id || !/^[A-Za-z0-9]{24,64}$/.test(p.id)) { p.id = randomId(); write(PHARM_KEY, p); }
-  return { id: p.id, name: String(p.name), area: String(p.area), phone: String(p.phone || "") };
+  const governorate = GOVERNORATES.includes(p.governorate) ? p.governorate : "";
+  const address = String(p.address || "");
+  // area = سطر واحد للعرض ولسجل الطلبات في لوحة الأدمن
+  const area = governorate && address ? `${governorate} - ${address}` : String(p.area || address);
+  return { id: p.id, name: String(p.name), area, governorate, address, phone: String(p.phone || "") };
 }
-// بيانات كاملة = فيها الموبايل كمان
-export const customerComplete = (c) => !!(c && c.name && c.area && PHONE_RE.test(c.phone));
+// بيانات كاملة = فيها الموبايل والمحافظة والعنوان كمان
+export const customerComplete = (c) => !!(c && c.name && c.governorate && c.address && PHONE_RE.test(c.phone));
 
-export function saveCustomer(name, area, phone) {
+export function saveCustomer({ name, phone, governorate, address }) {
   const old = read(PHARM_KEY, null) || {};
   const id = old.id && /^[A-Za-z0-9]{24,64}$/.test(old.id) ? old.id : randomId();
-  write(PHARM_KEY, { id, name: String(name).trim(), area: String(area).trim(), phone: cleanPhone(phone) });
+  write(PHARM_KEY, { id, name: String(name).trim(), phone: cleanPhone(phone), governorate, address: String(address).trim() });
   return getCustomer();
 }
 export const customerId = () => getCustomer()?.id || "";
@@ -82,8 +88,9 @@ export function buildOrderMessage(customer, lines) {
     "طلب جديد من عروض VIP 🛒",
     "",
     `🏪 الصيدلية / المخزن: ${customer.name}`,
-    `📍 المنطقة: ${customer.area}`,
     ...(customer.phone ? [`📞 الموبايل: ${customer.phone}`] : []),
+    `📍 المحافظة: ${customer.governorate}`,
+    `🏠 العنوان: ${customer.address}`,
     ...(customer.id ? [`🆔 كود العميل: ${customer.id.slice(0, 8)}`] : []),
     "",
     body,
