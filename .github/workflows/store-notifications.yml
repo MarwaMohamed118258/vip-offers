@@ -2,14 +2,15 @@ name: Store notifications
 
 on:
   schedule:
-    # Daily 18:00 UTC = 8 PM Cairo. The script sends only every other day.
-    - cron: "0 18 * * *"
+    # Daily 12:00 UTC (GitHub often starts hours late). The script queues the push with
+    # OneSignal send_after for 20:00 Cairo, and sends only every other day.
+    - cron: "0 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Only print the message, don't send"
         type: boolean
-        default: false
+        default: true
       force:
         description: "Send even if today is an off day"
         type: boolean
